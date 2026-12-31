@@ -123,8 +123,6 @@ The private ledger at `.swarm/ledger.json` stores assignments, notices, receipt 
 
 ## Our prompt techniques
 
-The lead selects the techniques that fit the task and uses them to write the assignment. You only need the short prompt above.
-
 <details>
 <summary><strong>Ten techniques with links to nine original posts</strong></summary>
 

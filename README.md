@@ -120,8 +120,6 @@ https://github.com/hweiei/dot-swarm/blob/main/DEPLOY.md
 
 ## 我们的小技巧
 
-部署时，主 Dot 会读取这十项技巧。说“我们的小技巧”即可，主力按问题选用。
-
 <details>
 <summary><strong>展开查看十项英文技巧与九条原帖链接</strong></summary>
 
