@@ -50,23 +50,17 @@ https://github.com/hweiei/dot-swarm/blob/main/DEPLOY.md
 
 <a id="ultra-luna"></a>
 
-## 日常续接 · Ultra 主研，Luna 陪跑
+## 让 Ultra 做主力，Luna 陪跑
 
-在支持指定模型和续接会话的 Dot 里，**把这段发给正在负责研究的 Dot**。它会先查已有分工，避免同一件事做两遍。
+**[第一次派发](docs/ultra-luna.md#new)** 时，把派发指令放在你的任务原文前。**继续已有任务**时，直接发下面这段，后面可以接着写你这次的新想法。
 
 ```text
-继续当前已授权的任务。请让本 Dot 已有的 GPT-6.2 Astra Ultra 主研，
-GPT-6 Luna Low 轻量陪跑，整理证据和待核实的问题。
-
-先查原任务和两个会话的状态。运行中的不要重派，暂停的从原断点续接，
-已完成的直接取回成果。外层 Dot 负责协调和回传，不替 Ultra 做研究。
-Ultra 根据已有证据决定下一步。重要发现按原授权及时回传，留下研究断点。
-
-请告诉我实际续接了谁、谁仍在运行、谁已完成。
-找不到原会话或无法确认模型时，说明卡点，不要另开或换模型。
+让本 Dot 已有的主力 GPT-6.2 Astra Ultra 继续做，GPT-6 Luna Low 陪跑。
+把我的原话直接交给原主力，从实际断点接着推进。
+不重复派发已有任务，不让外层智能体替代主力。
 ```
 
-[首次派发新任务](docs/ultra-luna.md#new) · [只做推导，不跑实验](docs/ultra-luna.md#readonly)
+[算法研究版](docs/ultra-luna.md#research) · [只读研究版](docs/ultra-luna.md#readonly)
 
 <a id="check"></a>
 
