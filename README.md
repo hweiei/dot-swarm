@@ -67,9 +67,9 @@ https://github.com/hweiei/dot-swarm/blob/main/DEPLOY.md
 
 <a id="ultra-luna"></a>
 
-## 每轮只用两句话
+## 每轮怎么用？
 
-**1. 生成提示词。** 部署时，主 Dot 会读取下方的[十项技巧](#tips)。有了任务目标，每轮只要对它说这句话。
+**生成提示词。** 部署时，主 Dot 会读取下方的[十项技巧](#tips)。有了任务目标，每轮只要对它说这句话。
 
 ```text
 结合我们的小技巧，给我下一轮蜂群主力提示词
@@ -77,13 +77,14 @@ https://github.com/hweiei/dot-swarm/blob/main/DEPLOY.md
 
 新对话里，附上[本页的小技巧链接](https://github.com/hweiei/dot-swarm/blob/main/README.md#tips)和你的任务目标即可。
 
-**2. 指定主力和陪跑。** 把生成的整段提示词粘贴到引号里，发给负责派发的 Dot。
+**已指定主力和陪跑时，直接把生成的提示词发给主力。** 沿用原来的会话，无需重新派发。
+
+**还没指定主力或陪跑？** 把生成的提示词粘贴到引号里，发给负责派发的 Dot。
 
 ```text
-请实际派发 GPT-6.2 Astra Ultra 做主力，传话“”，另派 GPT-6 Luna Low 陪跑。
+若未指定主力，请派发 GPT-6.2 Astra Ultra 做主力。若未指定陪跑，请另派 GPT-6 Luna Low 陪跑。
+请向主力传话“”。
 ```
-
-第一句只生成提示词。第二句指定同一个 Dot 内的模型分工，能否实际派发取决于运行环境。跨 Dot 的任务和结果仍由 GitHub 传递。
 
 <a id="tips"></a>
 
