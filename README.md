@@ -2,12 +2,12 @@
 
 <p align="center">
   <strong>用 GitHub PR 连接多个独立的 ChatGPT Dot，组成异步研究蜂群。</strong><br>
-  你把目标交给总主力。各 Dot 用自己的会话和工具并行研究，谁先有发现，谁先唤醒主力复核。
+  你把目标交给总主力。各 Dot 用自己的会话和工具并行研究，谁先有发现，谁先回传证据。
 </p>
 
 <p align="center">
-  <a href="#start"><strong>首次接入</strong></a>　·　
-  <a href="#ultra-luna">已接通，直接用</a>　·　
+  <a href="#ultra-luna"><strong>日常使用</strong></a>　·　
+  <a href="#start">首次接入</a>　·　
   <a href="#protocol">运行原理</a>　·　
   <a href="#tips">我们的小技巧</a>　·　
   <a href="docs/english.md">English</a>
@@ -16,54 +16,17 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="docs/assets/dot-swarm-mobile.svg">
-    <img src="docs/assets/dot-swarm.svg" width="960" alt="主 Dot 把分工写入私有仓库。一条任务 PR 触发两个研究 Dot 各自的监听器。Amber 提交证据后创建结果 PR，唤醒主 Dot 复核，Blue 继续工作。">
+    <img src="docs/assets/dot-swarm.svg" width="960" alt="自动唤醒模式下，主 Dot 把分工写入私有仓库。一条任务 PR 触发两个研究 Dot 各自的监听器。Amber 提交证据后创建结果 PR，唤醒主 Dot 复核，Blue 继续工作。">
   </picture>
 </p>
 
-**总主力做判断，中枢管传递。** 两个角色都可以在主 Dot 里。总主力决定研究什么、证据够不够、接下来怎么做。中枢查重、核对授权，把任务和结果送到对应会话。远端每个 Dot 都保留自己的主力、陪跑和工作区。
-
-<a id="start"></a>
-
-## 首次接入
-
-你需要两个能使用 GitHub 和运行工具的独立 Dot。选一个当主 Dot，**只把这段发给它**。
-
-```text
-请把本 Dot 和我指定的其他 Dot 接成研究蜂群，由本 Dot 担任中枢。
-请读完这份指南并实际接入：
-https://github.com/hweiei/dot-swarm/blob/main/DEPLOY.md
-
-沿用现有主力、会话和有效监听。没有专用私有仓库时，帮我准备。
-已有节点不要重复接入。新节点请逐个生成完整邀请，让我能直接转发。
-首次接入时，等双方监听就绪，再验证一次派发、独立回传和主力复核。
-告诉我谁已接通、谁还需要手动唤醒，附上可核对的记录。
-```
-
-**你只需处理必要的授权和邀请。** 如果主 Dot 无法直接联系节点，把邀请原样发给对方，再把对方的接入回执带回来。仓库地址、节点代号和监听规则由主 Dot 填好。
-
-<a id="check"></a>
-
-<details>
-<summary><strong>怎样确认接通了？已有节点需要重新测试吗？</strong></summary>
-
-已有双向回调和复核记录的节点直接复用。首次接入或配置变化时再验证。历史记录只能说明当时接通过。
-
-| 主 Dot 找到的记录 | 能确认什么 |
-| --- | --- |
-| 任务 PR | GitHub 已发布通知，接收状态仍未知 |
-| 节点登记的事件和任务 ID | 节点已接收，实际研究进度要看节点记录 |
-| 结果 PR、证据版本和主力复核意见 | 已完成一次协作，节点仍可能在研究 |
-| 同一次协作两端的自动触发记录 | 双向自动唤醒已验证 |
-
-自动唤醒依赖各自平台把新建 PR 事件交给已有会话。任一端需要手动提醒时，主 Dot 应明确说明。不要合并通知 PR。
-
-</details>
+**图中展示的是自动唤醒模式。** 总主力决定研究问题，中枢核对授权、记录任务和接收结果。已有蜂群沿用原会话和平台的 PR 事件入口，无需重新配置。没有自动唤醒时，各 Dot 仍可在会话中查账本、取任务、交结果。
 
 <a id="ultra-luna"></a>
 
-## 接通后的日常用法
+## 日常使用
 
-**让主力写下一轮任务。** 有了目标，直接说下面这句。主力会选用[十项技巧](#tips)，先写提示词，等你发出后再执行。
+**已有蜂群直接对主力说这句。** 主力会按目标选用[十项技巧](#tips)，先写提示词，等你发出后再执行。
 
 ```text
 主力，结合我们的小技巧，给我下一轮蜂群主力提示词
@@ -71,7 +34,7 @@ https://github.com/hweiei/dot-swarm/blob/main/DEPLOY.md
 
 新对话里，可以附上[技巧链接](https://github.com/hweiei/dot-swarm/blob/main/README.md#tips)和任务目标，无需补写聊天记录。
 
-**已有分工就直接发给主力。** 各研究节点沿用自己的会话，无需你逐个转发。
+**已有分工就直接发给主力。** 各节点从共享账本领取任务，无需你逐个转发。
 
 <details>
 <summary><strong>还没指定 Ultra 主力或 Luna 陪跑？</strong></summary>
@@ -84,6 +47,39 @@ https://github.com/hweiei/dot-swarm/blob/main/DEPLOY.md
 ```
 
 **每个 Dot 都有自己的主力。** 跨 Dot 派发时，PR 标题按节点代号路由。采用 Ultra / Luna 分工的节点按[接收端约定](docs/dots.md#worker-roles)把研究交给本 Dot 已有的 Ultra，Luna 做轻量辅助。具体模型由各自平台提供。
+
+</details>
+
+<a id="start"></a>
+
+## 首次接入
+
+选两个能使用 GitHub、运行工具的独立 Dot，把这段发给主 Dot。还没建专用私有仓库也可以先发。
+
+```text
+请按指南把我指定的独立 Dot 接成研究蜂群，由本 Dot 担任中枢。
+https://github.com/hweiei/dot-swarm/blob/main/DEPLOY.md
+
+先查已有工作区、节点和任务记录，复用现有配置，不重复接入或派发。
+缺少必要信息或授权时一次问清。告诉我哪些节点能自动接收任务，
+哪些需要在会话中查看，以及判断依据。
+```
+
+<a id="check"></a>
+
+<details>
+<summary><strong>怎样确认接通了？已有节点需要重新测试吗？</strong></summary>
+
+先看已有任务和复核记录。已接通的节点无需另发测试 PR。新节点可用首次授权任务验证，手动查看的记录不能证明自动唤醒。
+
+| 主 Dot 找到的记录 | 能确认什么 |
+| --- | --- |
+| 任务 PR | GitHub 已发布通知，接收状态仍未知 |
+| 节点登记的事件和任务 ID | 节点已接收，实际研究进度要看节点记录 |
+| 结果 PR、证据版本和主力复核意见 | 已完成一次协作，节点仍可能在研究 |
+| 同一次协作两端的自动触发记录 | 双向自动唤醒已验证 |
+
+自动唤醒依赖各自平台把新建 PR 事件交给已有会话。任一端需要手动提醒时，主 Dot 应明确说明。不要合并通知 PR。
 
 </details>
 
@@ -156,9 +152,9 @@ Dot Swarm 连接你已有的独立 Dot。它不会创建新助手，至少需要
 </details>
 
 <details>
-<summary><strong>为什么有时还得手动叫醒 Dot？</strong></summary>
+<summary><strong>需要自己创建监听、发送邀请吗？</strong></summary>
 
-自动唤醒依赖 Dot 所在平台支持 GitHub 新建 PR 事件，并能把事件交给指定会话。哪一端缺少这项能力，就需要手动提醒那一端查看任务或结果。
+已有节点不用。自动唤醒需要平台把新建 PR 事件交给对应会话。如果没有事件入口，在会话里让 Dot 查一次任务或结果即可。只有新增节点缺少接入信息、主 Dot 又无法直接联系它时，才可能需要你转发一次接入说明。
 
 </details>
 

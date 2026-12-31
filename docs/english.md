@@ -6,8 +6,8 @@
 </p>
 
 <p align="center">
-  <a href="#start"><strong>First setup</strong></a> ·
-  <a href="#ultra-luna">Everyday use</a> ·
+  <a href="#ultra-luna"><strong>Everyday use</strong></a> ·
+  <a href="#start">First setup</a> ·
   <a href="#protocol">Protocol</a> ·
   <a href="#tips">Prompt techniques</a> ·
   <a href="../README.md">简体中文</a>
@@ -16,51 +16,11 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="assets/dot-swarm-mobile-en.svg">
-    <img src="assets/dot-swarm-en.svg" width="960" alt="The lead records tasks in a private GitHub repository. A task PR triggers two independent listeners. Amber commits evidence and opens a result PR to wake the lead while Blue keeps working.">
+    <img src="assets/dot-swarm-en.svg" width="960" alt="With automatic wake-up, the lead records tasks in a private GitHub repository. A task PR triggers two independent listeners. Amber commits evidence and opens a result PR to wake the lead while Blue keeps working.">
   </picture>
 </p>
 
-**The lead decides what to investigate. The coordinator handles delivery.** One Dot can fill both roles. The coordinator checks permissions and prevents duplicate assignments. Each research Dot keeps its own team and workspace. The lead reviews incoming evidence and chooses the next step.
-
-<a id="start"></a>
-
-## First setup
-
-Choose two independent Dots that can run tools and access GitHub. **Send this to the lead Dot only.**
-
-```text
-Connect this Dot to the independent Dots I choose. Coordinate the team
-from here. Follow this setup guide and reply in English.
-https://github.com/hweiei/dot-swarm/blob/main/DEPLOY.md
-
-Keep existing leads, sessions and listeners. Help me prepare a dedicated
-private repository if needed. Skip connected workers. For each new worker,
-write a complete invitation I can forward unchanged.
-
-Once both listeners are ready, verify a new connection with one task,
-the worker's own evidence and the lead's review. Show me the records
-and tell me which sessions woke automatically and which needed help.
-```
-
-If the lead cannot reach a worker directly, forward the invitation and bring back the worker's reply. The lead fills in the repository, worker ID and event filters.
-
-<a id="check"></a>
-
-<details>
-<summary><strong>How do I know the connection works?</strong></summary>
-
-Keep working connections. Check previous receipts and reviews before sending a new test. Verify new connections or changed routes.
-
-| Available record | What it confirms |
-| --- | --- |
-| Task PR | GitHub has the notification. Delivery is still unknown. |
-| Event and task IDs at the worker | The worker received the assignment. Execution is a separate step. |
-| Result PR, evidence revision and review | One round trip is complete. Research may still be in progress. |
-| Automatic triggers at both ends of that round trip | Both sessions woke automatically. |
-
-The host must route PR-opened events to existing sessions. Report any manual intervention. Leave notification PRs unmerged.
-
-</details>
+**The diagram shows automatic wake-up.** The lead sets the research questions. The coordinator checks permissions, records assignments and receives results. An existing swarm reuses its sessions and PR event routes. Without event delivery, each Dot can still check the ledger, pick up its assignment and return evidence during an active session.
 
 <a id="ultra-luna"></a>
 
@@ -88,6 +48,41 @@ Pass “ ” to the lead verbatim.
 ```
 
 **Each Dot manages its own research session.** The task PR addresses a worker by ID. In the [Ultra and Luna setup](dots.md#worker-roles), that Dot hands the research to its own Ultra agent and uses Luna for light support. Model availability depends on each host.
+
+</details>
+
+<a id="start"></a>
+
+## First setup
+
+Choose two independent Dots that can use GitHub and run tools. Send this to the lead Dot, even if you still need a private workspace.
+
+```text
+Connect the independent Dots I choose. Coordinate from this Dot.
+Follow this guide and reply in English.
+https://github.com/hweiei/dot-swarm/blob/main/DEPLOY.md
+
+Check the existing workspace, workers and task history first.
+Reuse working connections and avoid duplicate assignments.
+Ask for missing details or permissions together. Tell me which Dots
+receive tasks automatically, which need a manual check, and how you know.
+```
+
+<a id="check"></a>
+
+<details>
+<summary><strong>How do I know the connection works?</strong></summary>
+
+Use existing receipts and review records for connected workers. The first authorized assignment can verify a new connection. Manual checks cannot confirm automatic wake-up.
+
+| Available record | What it confirms |
+| --- | --- |
+| Task PR | GitHub has the notification. Delivery is still unknown. |
+| Event and task IDs at the worker | The worker received the assignment. Execution is a separate step. |
+| Result PR, evidence revision and review | One round trip is complete. Research may still be in progress. |
+| Automatic triggers at both ends of that round trip | Both sessions woke automatically. |
+
+The host must route PR-opened events to existing sessions. Report any manual intervention. Leave notification PRs unmerged.
 
 </details>
 
@@ -158,9 +153,9 @@ You need at least two independent Dots to share work. Dot Swarm connects existin
 </details>
 
 <details>
-<summary><strong>What if my host cannot wake a session?</strong></summary>
+<summary><strong>Do I need to create listeners or send invitations?</strong></summary>
 
-Ask the receiving Dot to check for the task or result manually. A PR by itself cannot start a session.
+Connected Dots need neither step. Automatic wake-up depends on existing event delivery from the host. Otherwise ask the Dot to check the ledger from its session. You may need to relay setup details once if a new worker lacks them and the lead cannot contact it directly.
 
 </details>
 
