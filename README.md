@@ -6,6 +6,13 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/topics/chatgpt"><code>ChatGPT</code></a>
+  <a href="https://github.com/topics/multi-agent"><code>多智能体协作 · Multi-Agent Collaboration</code></a>
+  <a href="https://github.com/topics/agent-swarm"><code>智能体蜂群 · Agent Swarm</code></a>
+  <a href="https://github.com/topics/ai-research"><code>AI 科研 · AI Research</code></a>
+</p>
+
+<p align="center">
   <a href="docs/sessions.md"><strong>两个普通会话试跑</strong></a>　·　
   <a href="#ultra-luna">日常使用</a>　·　
   <a href="#start">首次接入</a>　·　
