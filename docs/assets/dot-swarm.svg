@@ -1,50 +1,76 @@
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="1120" height="286" viewBox="0 0 1120 286" role="img" aria-labelledby="title desc">
-  <title id="title">Dot Swarm</title>
-  <desc id="desc">A lead sends one task PR to Amber and Blue. Blue returns a result PR while Amber continues.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="424" viewBox="0 0 800 424" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">Dot Swarm 如何分工与回传结果</title>
+  <desc id="desc">你向主 Dot 提出目标，主 Dot 分配任务。助手并行工作，先完成的助手先回传。主 Dot 随时复核并向你汇报，其他助手可以继续工作。</desc>
   <defs>
-    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="11" cy="11" r="1.15" fill="#344252"/>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1.4" fill="#cbd2e7"/>
     </pattern>
-    <linearGradient id="fade">
-      <stop stop-color="#0e1621" offset="0.33"/>
-      <stop stop-color="#0e1621" stop-opacity="0" offset="0.68"/>
-    </linearGradient>
-    <g id="agent">
-      <rect x="-18" y="-13" rx="8" width="36" height="26" fill="currentColor"/>
-      <path d="M-6 -3v6 M6 -3v6" stroke="#101926" stroke-width="4" stroke-linecap="round"/>
+    <g id="bot" stroke="#172541" stroke-width="3" stroke-linejoin="round">
+      <path d="M0-26v-11" fill="none"/>
+      <circle cy="-37" r="5" fill="currentColor"/>
+      <rect x="-37" y="-8" width="74" height="19" rx="7" fill="currentColor"/>
+      <rect x="-31" y="-25" width="62" height="52" rx="19" fill="currentColor"/>
+      <rect x="-23" y="-16" width="46" height="32" rx="12" fill="#172541" stroke="none"/>
+      <path d="M-10-4v8M10-4v8" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <path d="M-18-21h12" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75"/>
     </g>
+    <path id="arrow" d="M-7-7 0 0 7-7" fill="none" stroke="#52628c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
   </defs>
-  <rect width="1120" height="286" rx="20" fill="#0e1621"/>
-  <rect width="1120" height="286" rx="20" fill="url(#grid)"/>
-  <rect width="1120" height="286" rx="20" fill="url(#fade)"/>
-  <g fill="#ffbf47">
-    <circle cx="60" cy="70" r="7"/><circle cx="82" cy="70" r="7"/>
-    <circle cx="71" cy="51" r="7"/><circle cx="93" cy="51" r="7"/>
-    <circle cx="104" cy="70" r="7"/><circle cx="71" cy="89" r="7"/>
-    <circle cx="93" cy="89" r="7" fill="#5be1ce"/>
+  <rect width="800" height="424" rx="24" fill="#eff2ff"/>
+  <rect width="800" height="424" rx="24" fill="url(#dots)"/>
+  <g stroke="#52628c" stroke-width="3" fill="none">
+    <path d="M400 84v22H211q-12 0-12 12v17M400 106h189q12 0 12 12v17"/>
+    <path d="M199 254v17q0 12 12 12h189v21"/>
+    <path stroke-dasharray="6 6" d="M601 254v17q0 12-12 12H400"/>
+    <circle cx="400" cy="106" r="4" fill="#52628c"/>
+    <circle cx="400" cy="283" r="4" fill="#52628c"/>
   </g>
-  <g font-family="Arial, Helvetica, sans-serif">
-    <text x="50" y="175" font-size="82" font-weight="700" letter-spacing="-4" fill="#f5f8fc">Dot <tspan fill="#ffbf47">Swarm</tspan></text>
-    <text x="55" y="226" font-size="24" fill="#b8c7db">Async agents over GitHub PRs</text>
-  </g>
-  <g fill="none" stroke-width="3.5">
-    <path stroke="#ffbf47" d="M607 131H766Q786 131 786 111V85Q786 65 806 65H911M786 111Q786 158 806 158H911"/>
-    <circle cx="786" cy="111" r="6" fill="#ffbf47" stroke="#0e1621"/>
-    <path stroke="#5be1ce" stroke-dasharray="8 6" d="M1000 188V212Q1000 232 980 232H586Q566 232 566 212V179"/>
-  </g>
-  <path fill="#ffbf47" d="M916 65l-15 -8v16zM916 158l-15 -8v16z"/>
-  <path fill="#5be1ce" d="M566 174l-8 15h16z"/>
-  <g font-family="ui-monospace,monospace" font-size="18" font-weight="bold">
-    <text x="649" y="116" fill="#ffbf47">TASK PR</text>
-    <text x="714" y="217" fill="#5be1ce">RESULT PR</text>
-    <rect x="523" y="90" width="86" height="82" rx="19" stroke="#73859d" stroke-width="2" fill="#182537"/>
-    <use xlink:href="#agent" x="566" y="118" color="#f5f8fc"/>
-    <text x="566" y="156" text-anchor="middle" fill="#f5f8fc">LEAD</text>
-    <rect x="922" y="36" width="154" height="58" rx="16" stroke="#ffbf47" stroke-width="2" fill="#29251f"/>
-    <rect x="922" y="129" width="154" height="58" rx="16" stroke="#5be1ce" stroke-width="2" fill="#112e33"/>
-    <use xlink:href="#agent" x="958" y="65" color="#ffbf47"/>
-    <use xlink:href="#agent" x="958" y="158" color="#5be1ce"/>
-    <text x="993" y="71" fill="#ffdf9b">AMBER</text>
-    <text x="993" y="164" fill="#9ef5e6">BLUE</text>
+  <use xlink:href="#arrow" x="199" y="135"/>
+  <use xlink:href="#arrow" x="601" y="135"/>
+  <use xlink:href="#arrow" x="400" y="304"/>
+  <g font-family="Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" fill="#172541">
+    <rect x="107" y="22" width="586" height="64" rx="32" fill="#ced6f2"/>
+    <rect x="107" y="18" width="586" height="64" rx="32" fill="#fff" stroke="#172541" stroke-width="2.5"/>
+    <circle cx="144" cy="50" r="22" fill="#dedeff"/>
+    <path d="M131 63a13 11 0 0 1 26 0" fill="#5c50c4"/>
+    <circle cx="144" cy="44" r="7.5" fill="#5c50c4"/>
+    <text x="181" y="59" font-size="26" fill="#5847bc" font-weight="700">你说出目标</text>
+    <path d="M335 50h42m-9-9 9 9-9 9" fill="none" stroke="#52628c" stroke-width="3"/>
+    <text x="404" y="60" font-size="28" font-weight="700">主 Dot 分配任务</text>
+    <g stroke="#172541" stroke-width="2.5">
+      <rect x="18" y="144" width="362" height="110" rx="20" fill="#fff0bf"/>
+      <rect x="420" y="144" width="362" height="110" rx="20" fill="#cbf6e9"/>
+    </g>
+    <g transform="translate(75 201) rotate(-8)" color="#ffbd44">
+      <use xlink:href="#bot"/>
+      <g transform="translate(26 18) rotate(20)" stroke="#172541" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M-5 -14h21v28H-5Z" fill="#fff"/>
+        <path d="M-1-8h13M-1 0h2m4 0h2m4 0h1M-1 6h2m4 0h2m4 0h1"/>
+      </g>
+    </g>
+    <g transform="translate(477 201) rotate(7)" color="#56dcb1">
+      <use xlink:href="#bot"/>
+      <path d="m32 21 13 13" stroke="#172541" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="24" cy="13" r="13" fill="#d8f6ff" fill-opacity=".85" stroke="#172541" stroke-width="3.5"/>
+      <path d="M18 12q1-5 6-6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g font-size="25" font-weight="700">
+      <text x="133" y="190">助手 Dot A</text>
+      <text x="535" y="190">助手 Dot B</text>
+    </g>
+    <circle cx="302" cy="181" r="14" fill="#fff" stroke="#172541" stroke-width="2"/>
+    <path d="m295 181 5 5 9-10" fill="none" stroke="#172541" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#172541">
+      <circle cx="695" cy="182" r="3.5"/><circle cx="707" cy="182" r="3.5"/><circle cx="719" cy="182" r="3.5"/>
+    </g>
+    <g font-size="23">
+      <text x="133" y="228">已发回结果和依据</text>
+      <text x="535" y="228">继续独立工作</text>
+    </g>
+    <rect x="85" y="313" width="630" height="94" rx="22" fill="#172541"/>
+    <use xlink:href="#bot" transform="translate(148 364) rotate(-5)" color="#afa2ff"/>
+    <path d="M181 327v18m-9-9h18M109 369v12m-6-6h12" fill="none" stroke="#ffdb78" stroke-width="3" stroke-linecap="round"/>
+    <text x="214" y="352" font-size="27" font-weight="700" fill="#fff">主 Dot<tspan dx="20" fill="#84f4ce" font-size="28">收到一份，就复核一份</tspan></text>
+    <text x="214" y="388" font-size="23" fill="#e4eaff">向你汇报结论、依据和下一步建议</text>
   </g>
 </svg>
