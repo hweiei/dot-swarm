@@ -16,8 +16,6 @@
 
 **用两个普通 ChatGPT 会话就能开始。** 把 A 当作中枢，把 B 当作研究员。两边都需要 Python 运行环境、同一个专用私库的读写权限，以及通过 GitHub 新建 PR 事件唤醒原会话的能力。[复制第一段提示词开始 →](docs/sessions.md)
 
-我们在两个普通会话中验证了任务送达、成果回调和独立复核。成果发布曾中断，由用户提醒研究员恢复。[查看实测范围与验收步骤](docs/sessions.md#4-如何判断跑通)。
-
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="docs/assets/dot-swarm-mobile.svg">

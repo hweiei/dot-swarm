@@ -74,8 +74,6 @@ Wait for B's readiness report before opening the one authorized task PR.
 
 Forward A’s setup prompt to B. Bring the readiness report back to A and ask it to start the test. For a sample task ID of `trial-01`, B listens for `^SWARM:amber \| trial-01$` and A listens for `^RESULT:amber \| trial-01$`. Scope each listener to the repository and expected author. Only an authenticated human PR-opened event can start work. Keep notification PRs unmerged.
 
-**What we tested.** Two ordinary chats sharing one GitHub account both woke up on native events. Both deliveries used pre-bound heads. A person prompted the worker to recover an interrupted publication before the result PR was opened. The result was independently checked and the task closed. This run did not establish unattended recovery or multi-account support.
-
 <a id="start"></a>
 
 ## First setup
