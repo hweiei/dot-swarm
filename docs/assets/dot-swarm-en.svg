@@ -14,26 +14,27 @@
     <use xlink:href="#nodes" transform="translate(705 43)" color="#142237"/><text x="729" y="50" font-size="21" font-weight="700" fill="#142237">Independent Dots</text>
     <rect x="18" y="79" width="258" height="170" rx="14" fill="#fff" stroke="#cad5e6" stroke-width="1.5"/>
     <circle cx="46" cy="110" r="13" fill="#214db4"/><text x="41" y="116" font-size="17" font-weight="700" fill="white">1</text>
-    <text x="69" y="117" font-size="21" font-weight="700" fill="#214db4">Lead defines tasks</text>
-    <text x="38" y="159" font-size="18" font-weight="500" fill="#40526c">Coordinator records</text>
-    <text x="38" y="186" font-size="18" font-weight="500" fill="#40526c">owners, baselines and</text>
-    <text x="38" y="213" font-size="18" font-weight="500" fill="#40526c">acceptance criteria.</text>
+    <text x="69" y="117" font-size="20" font-weight="700" fill="#214db4">Lead sets the goal</text>
+    <text x="37" y="150" font-size="17" font-weight="500" fill="#40526c">Set baseline and criteria</text>
+    <path d="M36 165H258" fill="none" stroke="#cad5e6" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="37" y="196" font-size="19" font-weight="700" fill="#142237">Coordinator</text>
+    <text x="37" y="227" font-size="17" font-weight="500" fill="#40526c">Check scope and log tasks</text>
     <path d="M283 165h40m-8-7 8 7-8 7" fill="none" stroke="#214db4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
     <rect x="332" y="79" width="296" height="170" rx="14" fill="#15243e" stroke="none" stroke-width="1.5"/>
     <circle cx="360" cy="110" r="13" fill="#214db4"/><text x="355" y="116" font-size="17" font-weight="700" fill="white">2</text>
-    <text x="384" y="117" font-size="21" font-weight="700" fill="#fff">Lead opens a task PR</text>
+    <text x="384" y="117" font-size="21" font-weight="700" fill="#fff">One task PR</text>
     <text x="351" y="157" font-size="17" font-weight="700" fill="#a5c9ff" font-family="Consolas,monospace">SWARM:amber SWARM:blue</text>
     <path d="M352 180H608" fill="none" stroke="#415373" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-    <text x="351" y="218" font-size="17" font-weight="500" fill="#e3eaff">Pins the task ledger revision</text>
+    <text x="351" y="218" font-size="17" font-weight="500" fill="#e3eaff">Each Dot listens for its ID</text>
     <path d="M628 165H655V119H677m-7-6 7 6-7 6 M655 165V210H677m-7-6 7 6-7 6" fill="none" stroke="#214db4" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
     <rect x="684" y="79" width="258" height="80" rx="14" fill="#e8efff" stroke="#b7caef" stroke-width="1.5"/>
     <use xlink:href="#bell" transform="translate(709 104)" color="#214db4"/>
-    <text x="731" y="111" font-size="19" font-weight="700" fill="#214db4">Blue listener</text>
-    <text x="706" y="141" font-size="17" font-weight="500" fill="#40526c">Wakes Dot for task B</text>
+    <text x="731" y="111" font-size="19" font-weight="700" fill="#214db4">Blue · task B</text>
+    <text x="706" y="141" font-size="17" font-weight="500" fill="#40526c">Wake existing session</text>
     <rect x="684" y="169" width="258" height="80" rx="14" fill="#e8efff" stroke="#b7caef" stroke-width="1.5"/>
     <use xlink:href="#bell" transform="translate(709 194)" color="#214db4"/>
-    <text x="731" y="201" font-size="19" font-weight="700" fill="#214db4">Amber listener</text>
-    <text x="706" y="231" font-size="17" font-weight="500" fill="#40526c">Wakes Dot for task A</text>
+    <text x="731" y="201" font-size="19" font-weight="700" fill="#214db4">Amber · task A</text>
+    <text x="706" y="231" font-size="17" font-weight="500" fill="#40526c">Wake existing session</text>
     <path d="M812 249v38m-7-7 7 7 7-7" fill="none" stroke="#006b5d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
     <rect x="684" y="297" width="258" height="132" rx="14" fill="#e2f7f2" stroke="#a7dcd1" stroke-width="1.5"/>
     <circle cx="710" cy="327" r="13" fill="#006b5d"/><text x="705" y="333" font-size="17" font-weight="700" fill="white">3</text>
@@ -43,14 +44,14 @@
     <path d="M677 363h-40m8-7-8 7 8 7" fill="none" stroke="#006b5d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
     <rect x="332" y="297" width="296" height="132" rx="14" fill="#15243e" stroke="none" stroke-width="1.5"/>
     <circle cx="360" cy="327" r="13" fill="#006b5d"/><text x="355" y="333" font-size="17" font-weight="700" fill="white">4</text>
-    <text x="384" y="334" font-size="21" font-weight="700" fill="#fff">Amber opens result PR</text>
+    <text x="384" y="334" font-size="21" font-weight="700" fill="#fff">One result PR</text>
     <text x="352" y="371" font-size="18" font-weight="700" fill="#7ce5c9" font-family="Consolas,monospace">RESULT:amber</text>
     <text x="352" y="406" font-size="17" font-weight="500" fill="#e3eaff">Pins Amber’s result record</text>
     <path d="M324 363h-40m8-7-8 7 8 7" fill="none" stroke="#006b5d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
     <rect x="18" y="297" width="258" height="132" rx="14" fill="#fff" stroke="#cad5e6" stroke-width="1.5"/>
     <circle cx="46" cy="327" r="13" fill="#006b5d"/><text x="41" y="333" font-size="17" font-weight="700" fill="white">5</text>
     <text x="69" y="334" font-size="20" font-weight="700" fill="#006b5d">Wake the lead Dot</text>
-    <text x="38" y="375" font-size="18" font-weight="500" fill="#40526c">Check sender and files.</text>
-    <text x="38" y="405" font-size="17" font-weight="500" fill="#40526c">Lead records a decision.</text>
+    <text x="38" y="375" font-size="18" font-weight="500" fill="#40526c">Verify the source.</text>
+    <text x="38" y="405" font-size="17" font-weight="500" fill="#40526c">Lead reviews and decides.</text>
   </g>
 </svg>

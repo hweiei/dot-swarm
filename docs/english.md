@@ -2,12 +2,12 @@
 
 <p align="center">
   <strong>Asynchronous multi-agent coordination with GitHub pull requests</strong><br>
-  One lead Dot assigns work to independent ChatGPT Dots and reviews results as they arrive.
+  Give the lead a goal. Each Dot works in its own session and sends back evidence as soon as it has a finding.
 </p>
 
 <p align="center">
-  <a href="#start"><strong>Copy the setup prompt</strong></a> ·
-  <a href="#ultra-luna">Assign work</a> ·
+  <a href="#start"><strong>First setup</strong></a> ·
+  <a href="#ultra-luna">Everyday use</a> ·
   <a href="#protocol">Protocol</a> ·
   <a href="#tips">Prompt techniques</a> ·
   <a href="../README.md">简体中文</a>
@@ -20,48 +20,51 @@
   </picture>
 </p>
 
-**The ledger holds assignments. PRs carry notifications. Host listeners wake sessions.** Within the lead Dot, the lead researcher sets the questions and the coordinator records assignments and handles notifications. Each remote Dot checks its own assignment. The first Dot with a finding commits the evidence and opens a result PR so the lead can review it immediately.
+**The lead decides what to investigate. The coordinator handles delivery.** One Dot can fill both roles. The coordinator checks permissions and prevents duplicate assignments. Each research Dot keeps its own team and workspace. The lead reviews incoming evidence and chooses the next step.
 
 <a id="start"></a>
 
-## Connect two Dots
+## First setup
 
-Choose **two existing, independent Dots**. One coordinates the swarm and the other works on research. Both need to run tools and read and write files and PRs in the same private GitHub repository. Automatic wake-up requires each host to route PR-opened events to the right session.
-
-**Send this to your lead Dot.** Include a link to your private workspace if you have one. Otherwise, ask the lead to help set one up.
+Choose two independent Dots that can run tools and access GitHub. **Send this to the lead Dot only.**
 
 ```text
-Use this Dot as my coordinator and connect one independent Dot I choose.
-Follow this guide and report back in English.
+Connect this Dot to the independent Dots I choose. Coordinate the team
+from here. Follow this setup guide and reply in English.
 https://github.com/hweiei/dot-swarm/blob/main/DEPLOY.md
 
-Reuse compatible private workspaces and listeners. Listen for result PRs.
-Prepare a ready-to-send invitation with the workspace, worker ID,
-permissions and instructions to listen for task PRs addressed to that ID.
-If I need to forward it, give me the exact message. Ask only for decisions
-or permissions that require me.
+Keep existing leads, sessions and listeners. Help me prepare a dedicated
+private repository if needed. Skip connected workers. For each new worker,
+write a complete invitation I can forward unchanged.
 
-Wait for the worker to confirm its task listener, then send a small task.
-Have it commit its own evidence and open a result PR. Review the evidence.
-Show me both PR links and the wake-up record at each end. Flag manual steps.
+Once both listeners are ready, verify a new connection with one task,
+the worker's own evidence and the lead's review. Show me the records
+and tell me which sessions woke automatically and which needed help.
 ```
 
-**If you need to relay the invitation**, send it to the worker and return its setup confirmation to the lead. After both automatic triggers are verified, PR events carry assignments and first results. Leave notification PRs unmerged.
+If the lead cannot reach a worker directly, forward the invitation and bring back the worker's reply. The lead fills in the repository, worker ID and event filters.
 
 <a id="check"></a>
 
-### Verify the connection
+<details>
+<summary><strong>How do I know the connection works?</strong></summary>
 
-| What the lead can show | What it establishes |
+Keep working connections. Check previous receipts and reviews before sending a new test. Verify new connections or changed routes.
+
+| Available record | What it confirms |
 | --- | --- |
-| A task PR | GitHub has the notification. Delivery is still unconfirmed. |
-| A recorded event ID and assignment at the worker | The worker received the task. Execution is a separate step. |
-| A result PR, evidence file and review decision | One round trip is complete. |
-| The completed round trip and automatic trigger records at both ends | Both sessions woke automatically. |
+| Task PR | GitHub has the notification. Delivery is still unknown. |
+| Event and task IDs at the worker | The worker received the assignment. Execution is a separate step. |
+| Result PR, evidence revision and review | One round trip is complete. Research may still be in progress. |
+| Automatic triggers at both ends of that round trip | Both sessions woke automatically. |
+
+The host must route PR-opened events to existing sessions. Report any manual intervention. Leave notification PRs unmerged.
+
+</details>
 
 <a id="ultra-luna"></a>
 
-## Assign research
+## Everyday use
 
 **Draft the prompt.** Give the lead a goal. Ask it to use the [ten techniques](#tips) and the evidence so far to draft the next assignment. This step only produces text.
 
@@ -71,7 +74,12 @@ Lead, use our prompt techniques to write the next research prompt for the swarm.
 
 In a new conversation, include your goal and [the techniques](https://github.com/hweiei/dot-swarm/blob/main/docs/english.md#tips).
 
-**If the roles are already assigned, send the prompt straight to the lead.** If either role is missing, paste the prompt between the quotation marks below and send it to the coordinating Dot.
+**If the roles are already assigned, send the prompt straight to the lead.** You can leave the other research sessions in place.
+
+<details>
+<summary><strong>Still need to assign Ultra or Luna?</strong></summary>
+
+Paste the prompt between the quotation marks below and send it to the coordinating Dot. Fill only missing roles.
 
 ```text
 If there is no lead, assign GPT-6.2 Astra Ultra as lead.
@@ -81,9 +89,16 @@ Pass “ ” to the lead verbatim.
 
 **Each Dot manages its own research session.** The task PR addresses a worker by ID. In the [Ultra and Luna setup](dots.md#worker-roles), that Dot hands the research to its own Ultra agent and uses Luna for light support. Model availability depends on each host.
 
+</details>
+
 <a id="protocol"></a>
 
 ## How the protocol works
+
+**One batch, independent results.** The lead checks prior decisions and open tasks before assigning new questions. Each worker takes only its assignment and can return an early finding. Reviewing that finding does not release the worker. The lead closes the task separately.
+
+<details>
+<summary><strong>Dispatch, event routing and evidence tracking</strong></summary>
 
 The task ledger in `.swarm/ledger.json` stores assignments, notifications, receipt records and reviews. Each notification PR points to a pinned ledger commit. The lead can still inspect the submitted version after the working files change.
 
@@ -94,10 +109,14 @@ The task ledger in `.swarm/ledger.json` stores assignments, notifications, recei
 | Asynchronous results | `RESULT:amber` alerts the lead to the first result. Additional evidence enters the review queue for the same task without opening another PR. |
 | Evidence provenance | Commit SHA, file path and blob SHA identify the submitted file. Each item requires its own review decision before the task can close and release the worker. |
 
+</details>
+
 <details>
 <summary><strong>What if the connection drops during dispatch?</strong></summary>
 
 The lead records the assignment before opening the PR. If delivery is marked <code>uncertain</code>, ask the lead to check the original branch and PR and reconcile the record before retrying. Deduplication cannot guarantee delivery.
+
+Check the ledger when a callback arrives or the lead is ready to make another decision. There is no need to poll or open extra PRs for acknowledgments or progress updates.
 
 </details>
 

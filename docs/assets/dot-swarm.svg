@@ -14,43 +14,44 @@
     <use xlink:href="#nodes" transform="translate(705 43)" color="#142237"/><text x="729" y="50" font-size="21" font-weight="700" fill="#142237">独立研究 Dot</text>
     <rect x="18" y="79" width="258" height="170" rx="14" fill="#fff" stroke="#cad5e6" stroke-width="1.5"/>
     <circle cx="46" cy="110" r="13" fill="#214db4"/><text x="41" y="116" font-size="17" font-weight="700" fill="white">1</text>
-    <text x="69" y="117" font-size="21" font-weight="700" fill="#214db4">总主力拆分任务</text>
-    <text x="38" y="159" font-size="18" font-weight="500" fill="#40526c">中枢把分工、基线版本</text>
-    <text x="38" y="186" font-size="18" font-weight="500" fill="#40526c">和验收标准写入任务账本</text>
-    
+    <text x="69" y="117" font-size="20" font-weight="700" fill="#214db4">总主力选定问题</text>
+    <text x="37" y="150" font-size="17" font-weight="500" fill="#40526c">确定基线和验收标准</text>
+    <path d="M36 165H258" fill="none" stroke="#cad5e6" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="37" y="196" font-size="19" font-weight="700" fill="#142237">中枢核对授权</text>
+    <text x="37" y="227" font-size="17" font-weight="500" fill="#40526c">查重后写入任务账本</text>
     <path d="M283 165h40m-8-7 8 7-8 7" fill="none" stroke="#214db4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
     <rect x="332" y="79" width="296" height="170" rx="14" fill="#15243e" stroke="none" stroke-width="1.5"/>
     <circle cx="360" cy="110" r="13" fill="#214db4"/><text x="355" y="116" font-size="17" font-weight="700" fill="white">2</text>
-    <text x="384" y="117" font-size="21" font-weight="700" fill="#fff">主 Dot 开任务 PR</text>
+    <text x="384" y="117" font-size="21" font-weight="700" fill="#fff">一条任务 PR</text>
     <text x="351" y="157" font-size="17" font-weight="700" fill="#a5c9ff" font-family="Consolas,monospace">SWARM:amber SWARM:blue</text>
     <path d="M352 180H608" fill="none" stroke="#415373" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-    <text x="351" y="218" font-size="17" font-weight="500" fill="#e3eaff">指向已提交的任务账本</text>
+    <text x="351" y="218" font-size="17" font-weight="500" fill="#e3eaff">各节点按代号监听新 PR</text>
     <path d="M628 165H655V119H677m-7-6 7 6-7 6 M655 165V210H677m-7-6 7 6-7 6" fill="none" stroke="#214db4" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
     <rect x="684" y="79" width="258" height="80" rx="14" fill="#e8efff" stroke="#b7caef" stroke-width="1.5"/>
     <use xlink:href="#bell" transform="translate(709 104)" color="#214db4"/>
-    <text x="731" y="111" font-size="19" font-weight="700" fill="#214db4">Blue 的监听器</text>
-    <text x="706" y="141" font-size="17" font-weight="500" fill="#40526c">唤醒原会话，领取任务 B</text>
+    <text x="731" y="111" font-size="19" font-weight="700" fill="#214db4">Blue · 任务 B</text>
+    <text x="706" y="141" font-size="17" font-weight="500" fill="#40526c">唤醒本地研究会话</text>
     <rect x="684" y="169" width="258" height="80" rx="14" fill="#e8efff" stroke="#b7caef" stroke-width="1.5"/>
     <use xlink:href="#bell" transform="translate(709 194)" color="#214db4"/>
-    <text x="731" y="201" font-size="19" font-weight="700" fill="#214db4">Amber 的监听器</text>
-    <text x="706" y="231" font-size="17" font-weight="500" fill="#40526c">唤醒原会话，领取任务 A</text>
+    <text x="731" y="201" font-size="19" font-weight="700" fill="#214db4">Amber · 任务 A</text>
+    <text x="706" y="231" font-size="17" font-weight="500" fill="#40526c">唤醒本地研究会话</text>
     <path d="M812 249v38m-7-7 7 7 7-7" fill="none" stroke="#006b5d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
     <rect x="684" y="297" width="258" height="132" rx="14" fill="#e2f7f2" stroke="#a7dcd1" stroke-width="1.5"/>
     <circle cx="710" cy="327" r="13" fill="#006b5d"/><text x="705" y="333" font-size="17" font-weight="700" fill="white">3</text>
-    <text x="733" y="334" font-size="20" font-weight="700" fill="#006b5d">Amber 先提交</text>
-    <text x="704" y="375" font-size="18" font-weight="500" fill="#40526c">提交证据，登记文件版本</text>
+    <text x="733" y="334" font-size="20" font-weight="700" fill="#006b5d">Amber 先有发现</text>
+    <text x="704" y="375" font-size="18" font-weight="500" fill="#40526c">提交证据并登记版本</text>
     <text x="704" y="405" font-size="17" font-weight="500" fill="#40526c">Blue 仍在独立研究</text>
     <path d="M677 363h-40m8-7-8 7 8 7" fill="none" stroke="#006b5d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
     <rect x="332" y="297" width="296" height="132" rx="14" fill="#15243e" stroke="none" stroke-width="1.5"/>
     <circle cx="360" cy="327" r="13" fill="#006b5d"/><text x="355" y="333" font-size="17" font-weight="700" fill="white">4</text>
-    <text x="384" y="334" font-size="21" font-weight="700" fill="#fff">Amber 开结果 PR</text>
+    <text x="384" y="334" font-size="21" font-weight="700" fill="#fff">一条结果 PR</text>
     <text x="352" y="371" font-size="18" font-weight="700" fill="#7ce5c9" font-family="Consolas,monospace">RESULT:amber</text>
     <text x="352" y="406" font-size="17" font-weight="500" fill="#e3eaff">指向 Amber 的证据记录</text>
     <path d="M324 363h-40m8-7-8 7 8 7" fill="none" stroke="#006b5d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
     <rect x="18" y="297" width="258" height="132" rx="14" fill="#fff" stroke="#cad5e6" stroke-width="1.5"/>
     <circle cx="46" cy="327" r="13" fill="#006b5d"/><text x="41" y="333" font-size="17" font-weight="700" fill="white">5</text>
     <text x="69" y="334" font-size="20" font-weight="700" fill="#006b5d">监听器唤醒主 Dot</text>
-    <text x="38" y="375" font-size="18" font-weight="500" fill="#40526c">中枢核验，主力复核证据</text>
-    <text x="38" y="405" font-size="17" font-weight="500" fill="#40526c">记录决定与理由</text>
+    <text x="38" y="375" font-size="18" font-weight="500" fill="#40526c">中枢核验，主力复核</text>
+    <text x="38" y="405" font-size="17" font-weight="500" fill="#40526c">决定跟进、复验或结束</text>
   </g>
 </svg>
