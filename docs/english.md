@@ -64,7 +64,7 @@ Send this to A first.
 
 ```text
 Use this ordinary chat as main and my second chat as amber for one connection test.
-Follow https://github.com/hweiei/dot-swarm/blob/main/docs/sessions.md and reply in English.
+Follow https://github.com/hweiei/dot-swarm/blob/main/docs/session-setup.md and reply in English.
 Check GitHub identity, access, the dedicated private workspace and event support.
 Pin the toolkit to a single full commit for both chats. Confirm scope and whether
 pre-bound heads are allowed if the host omits the original SHA. Configure this chat's
