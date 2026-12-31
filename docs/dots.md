@@ -42,7 +42,7 @@ const sent = await swarm({repo, action: "dispatch", data: assignments, apply: tr
 
 ## 可直接采用的提示词
 
-同一个 Dot 里安排主研与陪跑，请用 [Ultra 和 Luna 的派发与续接提示词](ultra-luna.md)。下面三段用于不同 Dot 之间的分工。
+要让 Ultra 主研、Luna 陪跑，先在当前对话里[生成本轮主力蜂群提示词](ultra-luna.md)，再将生成的整段内容粘贴给负责派发的 Dot。下面三段用于不同 Dot 之间的分工。
 
 ### 总主力
 

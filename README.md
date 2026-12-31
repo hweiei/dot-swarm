@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="#start"><strong>复制部署提示词</strong></a>　·　
-  <a href="#ultra-luna"><strong>Ultra 主研 · Luna 陪跑</strong></a>　·　
+  <a href="#ultra-luna"><strong>生成主力蜂群提示词</strong></a>　·　
   <a href="#check">确认接通</a>　·　
   <a href="#help">常见问题</a>
 </p>
@@ -23,7 +23,7 @@
 
 - **同时推进多个方向。** 每个助手保留自己的会话、文件和工具，可以独立研究，也可以复查另一个助手的发现。
 - **先有发现，先做判断。** 谁先交回成果，主 Dot 就能先核对那一份，决定下一步，不用等所有助手做完。
-- **中断后接着做。** 任务分给了谁、交回了哪些证据、哪些结果还没复核，都有记录。主 Dot 可以从上次停下的地方继续。
+- **随时查看进度。** 任务分给了谁、交回了哪些证据、哪些结果还没复核，都有记录。
 
 <a id="start"></a>
 
@@ -50,17 +50,17 @@ https://github.com/hweiei/dot-swarm/blob/main/DEPLOY.md
 
 <a id="ultra-luna"></a>
 
-## 让 Ultra 做主力，Luna 陪跑
+## 每轮怎么用？
 
-**[第一次派发](docs/ultra-luna.md#new)** 时，把派发指令放在你的任务原文前。**继续已有任务**时，直接发下面这段，后面可以接着写你这次的新想法。
+**1. 在刚才讨论研究问题的对话里，发这句话。**
 
 ```text
-让本 Dot 已有的主力 GPT-6.2 Astra Ultra 继续做，GPT-6 Luna Low 陪跑。
-把我的原话直接交给原主力，从实际断点接着推进。
-不重复派发已有任务，不让外层智能体替代主力。
+结合我们上面提到的土豆姐的十个提示词，给我下一个主力蜂群提示词
 ```
 
-[算法研究版](docs/ultra-luna.md#research) · [只读研究版](docs/ultra-luna.md#readonly)
+**2. 复制生成的完整提示词，粘贴给负责派发的 Dot。** 它按这轮的目标安排 **Ultra 主研、Luna 陪跑**。下一轮有了新进展，再用同一句话生成新的提示词。
+
+这句简写适合上文已经聊过十个提示词和模型分工的对话。[查看如何把 Ultra 和 Luna 的分工写进生成结果](docs/ultra-luna.md)
 
 <a id="check"></a>
 
