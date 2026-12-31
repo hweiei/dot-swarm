@@ -6,10 +6,9 @@
 </p>
 
 <p align="center">
-  <a href="DEPLOY.md"><code>多 Dot 协作 · Multi-Dot Collaboration</code></a>
-  <a href="docs/sessions.md"><code>ChatGPT 跨会话通信 · Cross-Chat Messaging</code></a><br>
-  <a href="docs/dots.md"><code>会话双向唤醒 · Two-Way Chat Triggers</code></a>
-  <a href="#protocol"><code>成果自动回传 · Automatic Result Delivery</code></a>
+  <a href="DEPLOY.md"><code>多 Dot 协作 · Dots working together</code></a>
+  <a href="docs/sessions.md"><code>两个聊天窗口互发消息 · Chats messaging each other</code></a>
+  <a href="#protocol"><code>做完自动汇报 · Automatic updates when done</code></a>
 </p>
 
 <p align="center">
