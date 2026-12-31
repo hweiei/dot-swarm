@@ -1,0 +1,50 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="1120" height="286" viewBox="0 0 1120 286" role="img" aria-labelledby="title desc">
+  <title id="title">Dot Swarm</title>
+  <desc id="desc">A lead sends one task PR to Amber and Blue. Blue returns a result PR while Amber continues.</desc>
+  <defs>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="11" r="1.15" fill="#344252"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop stop-color="#0e1621" offset="0.33"/>
+      <stop stop-color="#0e1621" stop-opacity="0" offset="0.68"/>
+    </linearGradient>
+    <g id="agent">
+      <rect x="-18" y="-13" rx="8" width="36" height="26" fill="currentColor"/>
+      <path d="M-6 -3v6 M6 -3v6" stroke="#101926" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="1120" height="286" rx="20" fill="#0e1621"/>
+  <rect width="1120" height="286" rx="20" fill="url(#grid)"/>
+  <rect width="1120" height="286" rx="20" fill="url(#fade)"/>
+  <g fill="#ffbf47">
+    <circle cx="60" cy="70" r="7"/><circle cx="82" cy="70" r="7"/>
+    <circle cx="71" cy="51" r="7"/><circle cx="93" cy="51" r="7"/>
+    <circle cx="104" cy="70" r="7"/><circle cx="71" cy="89" r="7"/>
+    <circle cx="93" cy="89" r="7" fill="#5be1ce"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="50" y="175" font-size="82" font-weight="700" letter-spacing="-4" fill="#f5f8fc">Dot <tspan fill="#ffbf47">Swarm</tspan></text>
+    <text x="55" y="226" font-size="24" fill="#b8c7db">Async agents over GitHub PRs</text>
+  </g>
+  <g fill="none" stroke-width="3.5">
+    <path stroke="#ffbf47" d="M607 131H766Q786 131 786 111V85Q786 65 806 65H911M786 111Q786 158 806 158H911"/>
+    <circle cx="786" cy="111" r="6" fill="#ffbf47" stroke="#0e1621"/>
+    <path stroke="#5be1ce" stroke-dasharray="8 6" d="M1000 188V212Q1000 232 980 232H586Q566 232 566 212V179"/>
+  </g>
+  <path fill="#ffbf47" d="M916 65l-15 -8v16zM916 158l-15 -8v16z"/>
+  <path fill="#5be1ce" d="M566 174l-8 15h16z"/>
+  <g font-family="ui-monospace,monospace" font-size="18" font-weight="bold">
+    <text x="649" y="116" fill="#ffbf47">TASK PR</text>
+    <text x="714" y="217" fill="#5be1ce">RESULT PR</text>
+    <rect x="523" y="90" width="86" height="82" rx="19" stroke="#73859d" stroke-width="2" fill="#182537"/>
+    <use xlink:href="#agent" x="566" y="118" color="#f5f8fc"/>
+    <text x="566" y="156" text-anchor="middle" fill="#f5f8fc">LEAD</text>
+    <rect x="922" y="36" width="154" height="58" rx="16" stroke="#ffbf47" stroke-width="2" fill="#29251f"/>
+    <rect x="922" y="129" width="154" height="58" rx="16" stroke="#5be1ce" stroke-width="2" fill="#112e33"/>
+    <use xlink:href="#agent" x="958" y="65" color="#ffbf47"/>
+    <use xlink:href="#agent" x="958" y="158" color="#5be1ce"/>
+    <text x="993" y="71" fill="#ffdf9b">AMBER</text>
+    <text x="993" y="164" fill="#9ef5e6">BLUE</text>
+  </g>
+</svg>
