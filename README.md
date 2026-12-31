@@ -55,12 +55,12 @@ https://github.com/hweiei/dot-swarm/blob/main/DEPLOY.md
 **1. 在刚才讨论研究问题的对话里，发这句话。**
 
 ```text
-结合我们上面提到的土豆姐的十个提示词，给我下一个主力蜂群提示词
+结合我们刚才的讨论，帮我写好下一轮可以直接发给主力蜂群的提示词。
 ```
 
 **2. 复制生成的完整提示词，粘贴给负责派发的 Dot。** 它按这轮的目标安排 **Ultra 主研、Luna 陪跑**。下一轮有了新进展，再用同一句话生成新的提示词。
 
-这句简写适合上文已经聊过十个提示词和模型分工的对话。[查看如何把 Ultra 和 Luna 的分工写进生成结果](docs/ultra-luna.md)
+还没约定模型分工？[复制带 Ultra 和 Luna 分工的版本](docs/ultra-luna.md#roles)
 
 <a id="check"></a>
 
