@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="400" height="402" viewBox="0 0 400 402" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
   <title id="title">Dot Swarm 如何分工与回传结果</title>
-  <desc id="desc">你向主 Dot 提出目标，主 Dot 分配任务。助手并行工作，先完成的助手先回传。主 Dot 随时复核并向你汇报，其他助手可以继续工作。</desc>
+  <desc id="desc">你向主 Dot 提出目标，主 Dot 批量派发。助手并行工作，先完成的助手先回传。主 Dot 随时复核并向你汇报，其他助手可以继续工作。</desc>
   <defs>
     <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
       <circle cx="10" cy="10" r="1.4" fill="#cbd2e7"/>
@@ -37,7 +37,7 @@
     </g>
     <text x="68" y="48" font-size="20" fill="#5847bc" font-weight="700">你说出目标</text>
     <path d="M179 41h26m-6-6 6 6-6 6" fill="none" stroke="#52628c" stroke-width="2.5"/>
-    <text x="218" y="48" font-size="20" font-weight="700">主 Dot 分配任务</text>
+    <text x="218" y="48" font-size="20" font-weight="700">主 Dot 批量派发</text>
     <g stroke="#172541" stroke-width="2.5">
       <rect x="12" y="112" width="182" height="158" rx="18" fill="#fff0bf"/>
       <rect x="206" y="112" width="182" height="158" rx="18" fill="#cbf6e9"/>
@@ -61,13 +61,13 @@
         <text x="297" y="217">助手 Dot B</text>
       </g>
       <g font-size="18">
-        <text x="103" y="249">已发回结果和依据</text>
-        <text x="297" y="249">继续独立工作</text>
+        <text x="103" y="249">已发出结果 PR</text>
+        <text x="297" y="249">仍在独立运行</text>
       </g>
     </g>
     <rect x="12" y="314" width="376" height="76" rx="20" fill="#172541"/>
     <use xlink:href="#bot" transform="translate(56 358) scale(.82) rotate(-5)" color="#afa2ff"/>
-    <text x="99" y="346" font-size="20" font-weight="700" fill="#fff">主 Dot<tspan dx="10" fill="#84f4ce">收到一份，就复核一份</tspan></text>
-    <text x="99" y="375" font-size="18" fill="#e4eaff">向你汇报结论、依据和下一步建议</text>
+    <text x="99" y="346" font-size="20" font-weight="700" fill="#fff">主 Dot<tspan dx="10" fill="#84f4ce">先复核 A 的结果</tspan></text>
+    <text x="99" y="375" font-size="18" fill="#e4eaff">核对证据版本，记录结论和理由</text>
   </g>
 </svg>

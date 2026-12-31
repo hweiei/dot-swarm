@@ -42,7 +42,7 @@ const sent = await swarm({repo, action: "dispatch", data: assignments, apply: tr
 
 ## 可直接采用的提示词
 
-要让 Ultra 主研、Luna 陪跑，先在当前对话里[生成本轮主力蜂群提示词](ultra-luna.md)，再将生成的整段内容粘贴给负责派发的 Dot。下面三段用于不同 Dot 之间的分工。
+在同一个 Dot 内派发 Ultra 和 Luna，请看[如何用“我们的小技巧”生成蜂群主力提示词](ultra-luna.md)。下面三段用于不同 Dot 之间的分工。
 
 ### 总主力
 
