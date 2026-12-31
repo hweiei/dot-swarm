@@ -6,9 +6,9 @@
 </p>
 
 <p align="center">
+  <a href="#protocol"><code>让 Dot 自动推进长期目标 · Automate long-term goals with Dot</code></a>
   <a href="DEPLOY.md"><code>多 Dot 协作 · Dots working together</code></a>
-  <a href="docs/sessions.md"><code>两个聊天窗口互发消息 · Chats messaging each other</code></a>
-  <a href="#protocol"><code>做完自动汇报 · Automatic updates when done</code></a>
+  <a href="docs/dots.md"><code>多智能体 · Multi-agent AI</code></a>
 </p>
 
 <p align="center">
