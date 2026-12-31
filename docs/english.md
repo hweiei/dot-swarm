@@ -1,12 +1,13 @@
 <h1 align="center">Dot Swarm</h1>
 
 <p align="center">
-  <strong>Talk to one lead. Let independent ChatGPT Dots research in parallel.</strong><br>
+  <strong>Talk to one lead. Let independent ChatGPT chats or Dots research in parallel.</strong><br>
   The lead divides the work. GitHub pull request (PR) events wake workers and bring findings back for review.
 </p>
 
 <p align="center">
-  <a href="#ultra-luna"><strong>Everyday use</strong></a> ·
+  <a href="#chats"><strong>Two-chat quick start</strong></a> ·
+  <a href="#ultra-luna">Everyday use</a> ·
   <a href="#start">First setup</a> ·
   <a href="#protocol">Protocol</a> ·
   <a href="#tips">Prompt techniques</a> ·
@@ -53,11 +54,33 @@ Pass “ ” to the lead verbatim.
 
 </details>
 
+<a id="chats"></a>
+
+## Start with two ordinary ChatGPT chats
+
+Label the chats **A · coordinator** and **B · worker**. Each needs access to the same dedicated private GitHub repository, a compatible runtime, and a host that can route new PR events to that existing chat with a trusted delivery ID. The tools do not install listeners. For an offline test, use the [local demo](cli.en.md#try-it-offline).
+
+Send this to A first.
+
+```text
+Use this ordinary chat as main and my second chat as amber for one connection test.
+Follow https://github.com/hweiei/dot-swarm/blob/main/docs/sessions.md and reply in English.
+Check GitHub identity, access, the dedicated private workspace and event support.
+Pin the toolkit to a single full commit for both chats. Confirm scope and whether
+pre-bound heads are allowed if the host omits the original SHA. Configure this chat's
+result listener first. Give me a complete setup prompt to forward to B.
+Wait for B's readiness report before opening the one authorized task PR.
+```
+
+Forward A’s setup prompt to B. Bring the readiness report back to A and ask it to start the test. For a sample task ID of `trial-01`, B listens for `^SWARM:amber \| trial-01$` and A listens for `^RESULT:amber \| trial-01$`. Scope each listener to the repository and expected author. Only an authenticated human PR-opened event can start work. Keep notification PRs unmerged.
+
+**What we tested.** Two ordinary chats sharing one GitHub account both woke up on native events. Both deliveries used pre-bound heads. A person prompted the worker to recover an interrupted publication before the result PR was opened. The result was independently checked and the task closed. This run did not establish unattended recovery or multi-account support.
+
 <a id="start"></a>
 
 ## First setup
 
-Choose a lead Dot and at least one independent research Dot. Both hosts must be able to wake existing sessions on GitHub PR-opened events. Send this to the lead only if you are setting up a new connection.
+For ordinary chats use the [two-chat quick start](#chats). For a Dot team, choose a lead Dot and at least one independent research Dot. Both hosts must be able to wake existing sessions on GitHub PR-opened events. Send this to the lead only if you are setting up a new connection.
 
 ```text
 Connect the independent Dots I choose. Use this Dot as the coordinator.
@@ -94,7 +117,7 @@ If either event record is missing, report that part of the route as unverified. 
 
 **The diagram shows four independent Dots.** The lead researcher and coordinator both belong to the lead Dot. The researcher makes decisions and the coordinator routes tasks and verifies evidence. The other three Dots each have their own lead, session and workspace. Team size and models can vary.
 
-**What wakes a session?** The Dot platform routes GitHub PR-opened events by title. The private repository stores tasks, code, experiment data and decisions. Notification PRs stay unmerged. The agents don’t need to poll the repository.
+**What wakes a session?** The host routes GitHub PR-opened events by title. The private repository stores tasks, code, experiment data and decisions. Notification PRs stay unmerged. The agents don’t need to poll the repository.
 
 | When | What happens |
 | --- | --- |
@@ -150,7 +173,7 @@ Adapted from [Lauren Tan (@poteto)](https://x.com/poteto). Quotation marks ident
 <details>
 <summary><strong>Can I start with one Dot?</strong></summary>
 
-You need at least two independent Dots. Ultra and Luna are roles within one Dot. Available models depend on the host.
+Two ordinary chats can also participate if both support the required tools and event routing. Ultra and Luna are roles within one Dot. Available models depend on the host.
 
 </details>
 

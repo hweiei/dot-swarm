@@ -1,6 +1,6 @@
 // Reviewed local Dot Swarm adapter. The host provides tools or injects a call function.
 (async function swarm(options, invoke, execute) {
-  const {repo, action, data, apply = false} = options
+  const {repo, action, data, policy, apply = false} = options
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || repo.includes("..")) throw Error("bad repo")
   const call = invoke || (async (name, args) => {
     const r = await tools["mcp__codex_apps__github_" + name](args)
@@ -15,11 +15,29 @@
       if (path === "") {
         const meta = await gh("get_repo")
         base = meta.default_branch
-        return {private: meta.visibility === "private",
+        return {id:meta.id, private: meta.visibility === "private",
                 full_name: meta.repository_full_name || meta.full_name, default_branch: base}
+      }
+      if (action === "resume_result" && (path.startsWith("/git/matching-refs/heads/dot-swarm/result-")
+          || path.startsWith("/pulls?state=all&head="))) {
+        const {content} = await call("fetch", {url: "https://api.github.com/repos/" + repo + path})
+        const records = JSON.parse(content)
+        if (!Array.isArray(records)) throw Error("cannot verify branch or PR history")
+        return records.length ? [true] : []
       }
       if (!/^\/(git\/(ref\/heads|commits|trees)|contents|compare|pulls)\//.test(path))
         throw Error("unexpected lookup")
+      // Generic fetch can unwrap file URLs. Always request a pinned blob.
+      if (path.startsWith("/contents/")) {
+        const m = /^([^?#]+)\?ref=([a-f0-9]{40})$/.exec(path.slice(10))
+        if (!m) throw Error("expected a pinned file")
+        const x = await gh("fetch_file", {path:m[1], ref:m[2], encoding:"base64"})
+        if (x.encoding !== "base64" || typeof x.content !== "string" || x.git_lfs_pointer ||
+            !/^[a-f0-9]{40}$/.test(x.sha)) throw Error("expected a small Git file")
+        const file = {type:"file", sha:x.sha}
+        if (!/^\.(swarm|signals)\//.test(m[1])) return file
+        return {...file, encoding:x.encoding, content:x.content}
+      }
       const {content} = await call("fetch", {url: "https://api.github.com/repos/" + repo + path})
       const x = JSON.parse(content)
       if (path === "/git/ref/heads/" + base) {
@@ -33,17 +51,27 @@
           f.path === folder || folder.startsWith(f.path + "/") || f.path.startsWith(folder + "/"))}
       }
       if (path.startsWith("/compare/")) return {status: x.status}
-      if (path.startsWith("/contents/")) {
-        if (!/^\/contents\/\.(swarm|signals)\//.test(path)) return {sha:x.sha, type:x.type}
-        return {type:x.type, encoding:x.encoding, content:x.content}
-      }
       if (path.startsWith("/git/commits/")) return {parents:x.parents, tree:x.tree}
       if (path.endsWith("/files")) return x.map(f => ({filename:f.filename, status:f.status}))
-      return {head:{sha:x.head.sha, ref:x.head.ref, repo:{full_name:x.head.repo.full_name}},
-              base:{ref:x.base.ref}, title:x.title, changed_files:x.changed_files, merged:x.merged}
+      const ref = r => ({ref:r.ref, repo:{id:r.repo.id, full_name:r.repo.full_name}})
+      return {head:{...ref(x.head), sha:x.head.sha}, base:ref(x.base),
+              number:x.number, user:{login:x.user.login, type:x.user.type}, state:x.state,
+              title:x.title, changed_files:x.changed_files, merged:x.merged}
     }
     if (apply !== true || !expected) throw Error("write refused")
     if (path === "/git/trees") {
+      // Dispatch replays both the updated ledger and its pinned snapshot.
+      // Reject a known overflow before the reservation, branch or PR exists.
+      // This is a lower bound, not a guarantee under concurrent writes.
+      if (!tree && !execute && action === "dispatch") {
+        const ledger = p.tree.find(f => f.path === ".swarm/ledger.json")
+        if (ledger) {
+          const bytes = encodeURIComponent(ledger.content).replace(/%[0-9A-F]{2}/g, "_").length
+          const current = JSON.stringify({repo,action,data,apply,replies}).length
+          if (current + 8 * Math.ceil(bytes / 3) > 30000)
+            throw Error("dispatch replay too large before write; split the batch or use the CLI")
+        }
+      }
       tree = await gh("create_tree", {base_tree_sha:p.base_tree, tree_elements:p.tree})
       return {sha:tree.sha}
     }
@@ -80,7 +108,8 @@
     return JSON.parse(r.output)
   })
   for (let i=0; i<64; i++) {
-    const x = await step({repo, action, data, apply, replies})
+    const x = await step({repo, action, data, policy, apply, replies})
+    if ("refused" in x) throw Error("receive refused: " + x.refused)
     if ("result" in x) return x.result
     replies.push({key:x.key, value:await handle(x.request)})
   }

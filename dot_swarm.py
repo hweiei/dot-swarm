@@ -189,8 +189,9 @@ def board(state):
         reviewed = {r["evidence"] for r in t["reviews"]}
         pending = [digest(x) for x in t["evidence"] if digest(x) not in reviewed]
         notices = {n: a for n, a in state["notices"].items() if key in a["ids"]}
-        received = any(n.startswith("task-") and n + "/" + t["brief"]["node"] in state["events"]
-                       for n in notices)
+        task_stamp = next((n + "/" + t["brief"]["node"] for n in notices
+                           if n.startswith("task-")), None)
+        proofs = state.get("event_proofs", {})
         results = {a["payload"]: (n, a) for n, a in notices.items() if n.startswith("result-")}
         items = []
         for item in t["evidence"]:
@@ -198,11 +199,66 @@ def board(state):
             name, notice = results.get(token, ("", {}))
             items.append(dict(evidence=token, evidence_key=evidence_key(item),
                               reviewed=token in reviewed, notification=name or None,
+                              bound_head=state.get("signal_heads", {}).get(name),
+                              callback_mode=proofs.get(name + "/main", {}).get("mode"),
                               pr=notice.get("pr"), callback=name + "/main" in state["events"]))
         yield dict(id=key, node=t["brief"]["node"], question=t["brief"]["question"],
-                   received=received, evidence=items,
+                   received=task_stamp in state["events"], evidence=items,
+                   receive_mode=proofs.get(task_stamp, {}).get("mode"),
                    occupied=not t["finished"], unreviewed=pending,
                    notifications={n: a.get("pr", "uncertain") for n, a in notices.items()})
+
+
+def verify_delivery(hub, number, data, policy, pr, bound):
+    """Check an authenticated, normalized host event against LOCAL policy and GitHub.
+    JSON shape checks cannot authenticate a delivery. Never source policy from the PR.
+    """
+    require(isinstance(policy, dict) and isinstance(data.get("webhook"), dict),
+            "receive requires local policy and authenticated webhook")
+    e = data["webhook"]
+    require(set(data) == {"actor", "pr", "webhook"}, "ambiguous receive input")
+    require(set(e) <= {"event_type", "action", "delivery_id", "repository", "repository_id",
+                       "actor_is_bot", "actor_login", "author_login", "pull_request_number",
+                       "merged", "comment_id", "head", "head_sha", "title", "base"},
+            "unknown webhook fields; review host mapping")
+    require(e.get("event_type") == "pull_request" and e.get("action") == "opened"
+            and e.get("actor_is_bot") is False and e.get("merged") is False
+            and e.get("comment_id") is None, "expected human PR opened")
+    event = e.get("delivery_id")
+    require(isinstance(event, str) and re.fullmatch(
+        r"[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}", event)
+        and event.replace("-", "").strip("0"), "expected GitHub delivery ID")
+    n = e.get("pull_request_number")
+    require(type(data["pr"]) is int and number > 0 and type(n) in (int, str)
+            and str(n) == str(number) and pr.get("number") == number
+            and pr.get("state") == "open", "expected matching open PR")
+    rid = policy.get("repository_id")
+    require(type(rid) is int and rid > 0 and type(e.get("repository_id")) is int
+            and rid == hub.repo_id == e["repository_id"]
+            and hub.repo == policy.get("repository") == e.get("repository")
+            and hub.base == policy.get("base") == pr["base"]["ref"]
+            and all(x["repo"]["id"] == rid and x["repo"]["full_name"] == hub.repo
+                    for x in (pr["base"], pr["head"])), "repository or base mismatch")
+    sender = policy.get("sender")
+    require(isinstance(sender, str) and sender and e.get("actor_login") == sender
+            and e.get("author_login") == sender == pr["user"]["login"]
+            and pr["user"].get("type") == "User"
+            and data["actor"] == policy.get("actor")
+            and pr["title"] == policy.get("title"), "unauthorized route")
+    require(e.get("title", pr["title"]) == pr["title"]
+            and e.get("base", hub.base) == hub.base, "event route mismatch")
+    live = pr["head"]["sha"]
+    require(re.fullmatch(SHA, live), "expected complete live head")
+    proof = dict(pr=number, live_head=live, repository_id=rid, sender=sender)
+    supplied = [e[k] for k in ("head", "head_sha") if k in e]
+    if supplied:
+        require(all(x == live for x in supplied), "event head mismatch")
+        proof.update(mode="event_head", event_head=supplied[0])
+    else:
+        require(policy.get("allow_bound_head") is True, "original event head required")
+        require(bound == live, "no pre-published binding; inspect only")
+        proof.update(mode="bound_head", bound_head=bound)
+    return event, proof
 
 
 class Hub:
@@ -214,6 +270,7 @@ class Hub:
         meta = self.api("")
         require(meta["private"] and meta["full_name"].lower() == repo.lower(),
                 "use a private workspace repository")
+        self.repo_id = int(meta["id"])
         self.base = meta["default_branch"]
         require(re.fullmatch(r"[\w.-]+", self.base), "use a simple default branch")
 
@@ -233,7 +290,9 @@ class Hub:
     def read(self, pin, path):
         info = self.api(f"/contents/{path}?ref={pin}")
         require(info["type"] == "file" and info["encoding"] == "base64", "expected small file")
-        return json.loads(base64.b64decode(info["content"]))
+        raw = base64.b64decode("".join(info["content"].split()), validate=True).decode("utf-8")
+        require(info["sha"] == blob_id(raw), "Git blob mismatch")
+        return json.loads(raw)
 
     def load(self, pin):
         tree = self.api("/git/commits/" + pin)["tree"]["sha"]
@@ -289,26 +348,32 @@ class Hub:
         require(isinstance(info, dict) and info["type"] == "file", "missing evidence")
         return info["sha"]
 
-    def notify(self, pin, key, item):
+    def notify(self, pin, key, state):
+        item = state["notices"][key]
         branch = "dot-swarm/" + key
         head = self.commit(pin, ".signals/" + key + ".json", {"pin": pin, "key": key})
+        # Commit the expected notification head to main before opening the PR.
+        # The signal's parent remains the reservation. Never synthesize an event head.
+        bound = deepcopy(state)
+        bound.setdefault("signal_heads", {})[key] = head
+        require(len(dump(bound).encode()) < 700000, "archive this ledger before continuing")
+        self.save(pin, bound)
         self.api("/git/refs", dict(ref="refs/heads/" + branch, sha=head))
         body = f"Review the pinned [ledger](https://github.com/{self.repo}/blob/{pin}/{LEDGER}). Do not merge."
         return self.api("/pulls", dict(base=self.base, head=branch,
                                        title=item["title"], body=body))["number"]
 
-    def inspect(self, number, state, current, event=None):
+    def inspect(self, number, state, current, *, delivery=None, policy=None):
         pr = self.api(f"/pulls/{int(number)}")
         head = pr["head"]
         require(head["repo"]["full_name"] == self.repo and
                 pr["base"]["ref"] == self.base and pr["merged"] is False, "unexpected origin")
-        if event is not None:
-            require(event.get("repository") == self.repo and event.get("action") == "opened"
-                    and event.get("base") == self.base and event.get("head") == head["sha"]
-                    and event.get("title") == pr["title"] and event.get("pr") == number,
-                    "event does not match PR")
         key = head["ref"].removeprefix("dot-swarm/")
         item = state["notices"][key]
+        bound = state.get("signal_heads", {}).get(key)
+        if item.get("bind_head") or bound is not None:
+            require(item.get("bind_head") is True and bound == head["sha"],
+                    "head differs from pre-published binding")
         require(head["ref"] == "dot-swarm/" + key and pr["title"] == item["title"]
                 and pr["changed_files"] == 1, "mismatched route")
         require(item.get("pr", number) == number, "conflicting PR")
@@ -342,7 +407,17 @@ class Hub:
         require(digest(data) == item["payload"] == digest(resolve(state)), "payload drift")
         if key.startswith("result-"):
             require(self.evidence(data, pin) == data["blob"], "evidence drift")
-        return key, data
+        checked = None
+        if delivery is not None:
+            checked = verify_delivery(self, number, delivery, policy, pr, bound)
+            # Re-read mutable PR fields after pointer, snapshot and evidence lookups.
+            latest = self.api(f"/pulls/{int(number)}")
+            require(latest["merged"] is False and latest["changed_files"] == 1
+                    and latest["head"]["ref"] == head["ref"]
+                    and latest["head"]["sha"] == head["sha"]
+                    and verify_delivery(self, number, delivery, policy, latest, bound) == checked,
+                    "PR changed during verification")
+        return key, data, checked
 
 
 def blob_id(text):
@@ -378,7 +453,46 @@ def publish(hub, pin, state, data, apply):
     return dict(result, evidence_commit=head, path=receipt["path"])
 
 
-def run(hub, action, data, apply=False):
+def resume_result(hub, pin, state, data, apply):
+    """Finish a first result interrupted between reservation and head binding."""
+    require(set(data) == {"id", "node", "evidence", "pin"} and data["pin"] == pin,
+            "expected current reservation pin, id, node and evidence digest")
+    task_id, node = data["id"], data["node"]
+    require(re.fullmatch(ID, task_id) and re.fullmatch(ID, node), "invalid task or node")
+    task = state["tasks"][task_id]
+    require(task["brief"]["node"] == node and not task["finished"] and
+            len(task["evidence"]) == 1 and not task["reviews"], "expected one pending result")
+    evidence = task["evidence"][0]
+    key = "result-" + task_id
+    notice = state["notices"].get(key)
+    require(evidence["id"] == task_id and evidence["node"] == node
+            and evidence["path"].startswith("results/" + node + "/")
+            and digest(evidence) == data["evidence"]
+            and notice == dict(title=f"RESULT:{node} | {task_id}", ids=[task_id],
+                               payload=data["evidence"], bind_head=True),
+            "expected matching unsent first result")
+    require(key not in state.get("signal_heads", {}) and key + "/main" not in state["events"]
+            and key + "/main" not in state.get("event_proofs", {}), "already bound or received")
+    parents = hub.api("/git/commits/" + pin)["parents"]
+    require(len(parents) == 1, "expected a single reservation parent")
+    prior = hub.load(parents[0]["sha"])
+    expected, original_key = change(prior, "result", evidence)
+    expected["notices"][original_key]["bind_head"] = True
+    require(original_key == key and expected == state, "tip is not the original reservation")
+    require(hub.evidence(evidence, pin) == evidence["blob"], "evidence drift")
+    branch = "dot-swarm/" + key
+    owner = hub.repo.split("/")[0]
+    require(hub.api("/git/matching-refs/heads/" + branch) == [], "branch exists or ambiguous")
+    require(hub.api(f"/pulls?state=all&head={owner}%3Adot-swarm%2F{key}") == [],
+            "check existing PR and reconcile")
+    if not apply:
+        return dict(preview=True, pin=pin, key=key, branch=branch, notice=notice)
+    # notify first advances the default branch from this exact parent.
+    number = hub.notify(pin, key, state)
+    return run(hub, "reconcile", {"pr": number}, True)
+
+
+def run(hub, action, data, apply=False, *, policy=None):
     pin = hub.head()
     state = hub.load(pin)
     if action == "status":
@@ -387,14 +501,18 @@ def run(hub, action, data, apply=False):
         return state["tasks"][data]
     if action == "prior":
         return {"pin": pin, "matches": prior(state, data)}
+    if action == "resume_result":
+        return resume_result(hub, pin, state, data, apply)
     if action == "publish":
         return publish(hub, pin, state, data, apply)
     if action in ("inspect", "reconcile", "receive"):
         number = int(data["pr"])
-        event = data.get("source") if action == "receive" else None
-        key, payload = hub.inspect(number, state, pin, event)
+        delivery = data if action == "receive" else None
+        key, payload, checked = hub.inspect(number, state, pin, delivery=delivery, policy=policy)
         record = state["notices"][key]
         result = {"key": key, "payload": payload, "pr": number}
+        if record.get("bind_head"):
+            result["bound_head"] = state["signal_heads"][key]
         if key.startswith("result-"):
             result.update(evidence=record["payload"], evidence_key=evidence_key(payload),
                           kind=record.get("kind", "result"), reason=record.get("reason"))
@@ -408,8 +526,12 @@ def run(hub, action, data, apply=False):
                     "wrong recipient")
             if isinstance(route, set):
                 result["payload"] = [t for t in payload if t["node"] == actor]
-            event = data["event"]
-            require(isinstance(event, str) and event.strip(), "real event id required")
+            event, proof = checked
+            selected = result["payload"] if actor != "main" else [payload]
+            require(len(selected) == 1 and selected[0]["id"] == policy.get("task_id"),
+                    "task outside local authorization")
+            result["verification"] = proof
+            result["event"] = event
             stamp = key + "/" + actor
             if stamp in state["events"]:
                 return {"duplicate": True, "key": key}
@@ -419,6 +541,10 @@ def run(hub, action, data, apply=False):
                 require(not state["tasks"][result["payload"][0]["id"]]["finished"],
                         "stale task")
             state["events"][stamp] = event
+            state.setdefault("event_proofs", {})[stamp] = proof
+            require(len(dump(state).encode()) < 700000, "archive this ledger before continuing")
+            if not apply:
+                result.pop("payload")  # Preview cannot start work.
         elif "pr" in record:
             return result
         record["pr"] = number
@@ -454,19 +580,25 @@ def run(hub, action, data, apply=False):
         if action == "dispatch":
             preview["prior"] = {t["id"]: prior(state, t["question"]) for t in data}
         return preview
+    if key is not None:
+        new["notices"][key]["bind_head"] = True
+        probe = deepcopy(new)
+        probe.setdefault("signal_heads", {})[key] = "0" * 40
+        require(len(dump(probe).encode()) < 700000, "archive this ledger before continuing")
     reserved = hub.save(pin, new)
     if key is None:
         return {"commit": reserved}
     # Never send twice. A lost reply leaves a durable reservation.
-    number = hub.notify(reserved, key, new["notices"][key])
+    number = hub.notify(reserved, key, new)
     return run(hub, "reconcile", {"pr": number}, True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("dispatch publish result append notify_supplement inspect "
-                                          "receive reconcile review finish status task prior demo").split())
+                                          "receive reconcile resume_result review finish status task prior demo").split())
     parser.add_argument("input", nargs="?", help="JSON file, task ID, or PR number")
+    parser.add_argument("--policy", help="local receive policy JSON, separate from webhook input")
     parser.add_argument("--repo", help="private owner/repo")
     parser.add_argument("--apply", action="store_true", help="actually write to GitHub")
     args = parser.parse_args()
@@ -485,7 +617,8 @@ def main():
         data = {"pr": int(data)}
     elif args.action not in ("status", "task", "prior"):
         data = json.loads(Path(data).read_text(encoding="utf-8"))
-    print(dump(run(Hub(args.repo), args.action, data, args.apply)))
+    policy = json.loads(Path(args.policy).read_text(encoding="utf-8")) if args.policy else None
+    print(dump(run(Hub(args.repo), args.action, data, args.apply, policy=policy)))
 
 
 if __name__ == "__main__":

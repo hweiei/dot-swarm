@@ -14,15 +14,46 @@
 | Blue | 标题竖线前含完整单词 `SWARM:blue` | 读取分配给 blue 的任务 |
 | 主力中枢 | 标题以 `RESULT:` 开头 | 核对成果，交主力处理 |
 
-接收端先从可信宿主事件核对仓库、事件类型、发送者授权、目标分支、当前 PR 的 head SHA 和本地角色。拒绝外部 fork、无授权的发送者、来源不明或被替换的事件。应用代码检查账本、PR 和指针，无法代替宿主身份认证。不要把 PR 自述、评论、附件或模型生成的文字当成授权。
+### 发送前绑定与真实事件
 
-将真实事件 ID、PR 号和本地角色填到 [receive.json](../examples/receive.json)。结果接收者填 `main`。宿主可提供原始元数据时，把 `repository`、`action`、`base`、`head`（完整 SHA）、`title`、`pr` 六个实测字段放在 `source` 对象中，工具会逐项核对。旧版只传事件 ID 的入口仍需由宿主完成全部来源校验。相同批次允许多个接收者分别登记。
+升级时请同时替换发件端、接收端及其监听说明。旧的只填事件 ID 或只填六个 source 字段的 receive 输入已停用。历史账本、inspect、task 保持可读。没有可信事件时只用 inspect 和 task。
 
-```bash
-python3 dot_swarm.py receive local/receive.json --repo OWNER/PRIVATE_WORKSPACE --apply
+发件端先在默认分支预留通知，再以预留提交为唯一父提交创建指针提交。把该提交的完整 SHA 写入默认分支账本 signal_heads 后，才能建分支、开 PR。此过程用于任务、首份成果和里程碑补证。每条新通知增加一次默认分支写入。绑定失败时禁止发 PR。遇到竞争或回执中断，查原预留、分支与 PR。已有 PR 只缺回执时用 reconcile。尚未绑定的首份成果按[恢复手册](cli.md#恢复首份成果通知)核对，禁止盲重发。
+
+PR 正文、评论和附件不能扩大授权。接收端使用两个独立输入。
+
+1. [本地策略](../examples/policy.json) 由授权方事先配置，锁定仓库全名与数字 ID、默认分支、发送者、接收角色、任务 ID 和完整标题。接收成果时 actor 用 main，sender 是成果发布账号。批量任务按各自角色分别配置，标题必须是整条批次标题。只允许互信写入者，确保默认分支历史可靠。
+2. [接收输入](../examples/receive.json) 的 webhook 来自已认证的宿主，原样保留平台提供的 GitHub PR 事件字段。外层 pr 为整数，actor 为本地接收角色。只接受人类发送的 opened，发送者和 PR 作者须同时等于策略账号。示例的 delivery_id 故意无效。禁止把仓库内容、用户转述、运行编号或手动查询当成事件。工具检查字段一致性，宿主负责真实性，不能靠本地 JSON 证明自动唤醒。
+
+| 条件 | receive 行为 |
+| --- | --- |
+| 事件有 head 或 head_sha | 所有已提供的值都须是完整 SHA，匹配当前 PR 和已有绑定 |
+| 缺少原始 SHA，默认配置 | 拒绝登记 |
+| 缺少原始 SHA，明确授权 allow_bound_head 为 true | 只允许原通知含 bind_head 且预绑定与当前 PR 匹配，记为 bound_head |
+| 原始 SHA 为空、矛盾，或缺真实投递 ID | 拒绝登记，不降级 |
+
+只支持样例所示的归一化事件，另可带 title、base、head、head_sha。未知字段需先审查映射，禁止删掉提交信息以触发兼容模式。绑定能验证当前提交符合发送意图，无法证明打开时的瞬间状态或期间从未切换。不要回填旧通知的绑定。共享 GitHub 账号也无法区分背后的操作者。
+
+从工具目录先预览，核实 verification 后才执行已获授权的写入。
+
+```sh
+python3 dot_swarm.py receive local/receive.json --policy local/policy.json --repo OWNER/PRIVATE_WORKSPACE
+python3 dot_swarm.py receive local/receive.json --policy local/policy.json --repo OWNER/PRIVATE_WORKSPACE --apply
 ```
 
-成功返回 payload 后再继续。返回 duplicate 时不要再启动任务。事件已登记但会话意外退出时，先查 `task` 和原会话进度，再恢复该任务。没有原生事件 ID 时仅使用 `inspect`，不要虚构收到事件。
+连接器同样将 policy 与 data 分开传入。预览不返回可执行任务。
+
+```js
+const check = await swarm({repo, action:"receive", data, policy})
+if (!check.duplicate && check.verification && authorized) {
+  const receipt = await swarm({repo, action:"receive", data, policy, apply:true})
+  if (receipt.applied && !receipt.duplicate) {
+    // 仅处理已授权的 receipt.payload。登记中断时先恢复原任务。
+  }
+}
+```
+
+只有登记成功且非重复时才启动工作。已登记但运行中断时先核对 task 和原会话记录。events 保留真实投递 ID，event_proofs 记录 PR 号、发送者、仓库 ID、实测 head 及验证模式。只有 event_head 模式记录事件原始提交。重复投递不重新启动。同一事件可按批次分别交给不同角色。核验会复读 PR，但 PR 与默认分支不属于同一个原子事务，运行时应只使用验证过的固定提交和载荷。
 
 ## 没有 gh 时使用连接器
 

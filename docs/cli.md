@@ -2,7 +2,21 @@
 
 [项目首页](../README.md) · [自动部署](../DEPLOY.md) · [配置 Dot 监听](dots.md) · [示例数据](../examples/)
 
-从项目根目录执行以下命令。需要 Python 3.10+ 和已登录的 GitHub CLI。
+## 先在本地试跑
+
+从项目根目录执行，使用 Python 3.10+。不需要登录。演示只结束其中一个任务，另一个节点保持占用。
+
+```sh
+python3 dot_swarm.py demo
+python3 -m unittest -v
+node test_connector.js  # 可选，需要 Node 18+
+```
+
+本地测试使用模拟 GitHub。真实接入需分别验证接收端和中枢的事件记录。使用 CLI 访问真实仓库需要已登录的 GitHub CLI。
+
+## 升级现有工作区
+
+更新两端程序和监听提示词。receive 需要[独立策略和原生事件](dots.md#发送前绑定与真实事件)，旧版仅传 event 或 source 的调用会被拒绝。历史账本仍可读取。status 的 receive_mode 和 callback_mode 分别显示任务和成果的核验模式。无记录或旧记录可能为空。
 
 ## 读懂任务状态
 
@@ -37,14 +51,21 @@ python3 dot_swarm.py dispatch local/dispatch.json --repo "$repo" --apply
 python3 dot_swarm.py task cache-02 --repo "$repo"
 ```
 
-3. 节点先把获准共享的证据提交到私有工作仓库默认分支，更新 `local/result.json` 的 commit、path 和 summary。首次发布会创建结果 PR，后续补证使用 `append`，每份证据使用新提交。新增文件须在 `results/<节点代号>/` 内。重大补证可单独通知，见下节。
+3. 节点收到宿主事件后，按[事件核验说明](dots.md#发送前绑定与真实事件)分别准备本地策略和真实事件输入。预览通过后再登记，只有成功登记且未重复时才开工。中枢收到成果事件时也用同样流程，换成对应的策略和事件。
+
+```sh
+python3 dot_swarm.py receive local/receive.json --policy local/policy.json --repo "$repo"
+python3 dot_swarm.py receive local/receive.json --policy local/policy.json --repo "$repo" --apply
+```
+
+4. 节点把获准共享的证据提交到私有工作仓库默认分支，更新 `local/result.json` 的 commit、path 和 summary。首次发布会创建结果 PR，后续补证使用 `append`，每份证据使用新提交。新增文件须在 `results/<节点代号>/` 内。重大补证可单独通知，见下节。
 
 ```bash
 python3 dot_swarm.py result local/result.json --repo "$repo" --apply
 python3 dot_swarm.py status --repo "$repo"
 ```
 
-4. 下面的 2 仅为示例，主力用实际 PR 号执行 `inspect`。逐项检查证据，在 `local/review.json` 填入 status 输出的真实 unreviewed 摘要值和决定。示例中的摘要只用于离线演示。
+5. 下面的 2 仅为示例，主力用实际 PR 号执行 `inspect`。逐项检查证据，在 `local/review.json` 填入 status 输出的真实 unreviewed 摘要值和决定。示例中的摘要只用于离线演示。
 
 ```bash
 python3 dot_swarm.py inspect 2 --repo "$repo"
@@ -77,6 +98,26 @@ publish 只收平铺文本文件，支持 md、txt、json、csv、py、cpp、cc�
 - 看到 `uncertain` 时在 GitHub 按 `dot-swarm/<通知键>` 查找已有 PR，确认后用 `python3 dot_swarm.py reconcile 真实PR号 --repo "$repo" --apply` 补记。若仅分支存在或查不到 PR，保留占用，核对发送意图和实际 PR 号，不能仅凭搜索无结果再开一条。无自动重发或恰好一次送达保证。
 - 适合小型互信团队。角色名用于路由，不能证明身份。参与者共享账本可见性。凭据、敏感记录与未授权数据不得进入任务、摘要或 PR。GitHub 的文件身份检查无法替代实验复现。
 - 单账本设计便于审查与迁移，适合短任务描述。大型日志和源码独立归档。账本接近上限时，先收尾并归档，再用新的私有工作仓库继续。
+
+## 恢复首份成果通知
+
+先在原研究会话查看 `status`、原任务和分支 `dot-swarm/result-<任务ID>` 的全部 PR（含已关闭）。核实原发布进程已经停止。不要重新解题、再次 publish 或创建第二份成果。
+
+| 现状 | 处理 |
+| --- | --- |
+| 已有 PR | 用真实编号 inspect。仅缺 PR 回执时按上节 reconcile。此操作不会登记投递。 |
+| 已有绑定或分支，找不到 PR | 保留占用，核对 GitHub 与原会话的发送结果。恢复命令会拒绝发送。 |
+| 只有首份成果的发送意图，尚未绑定 | 在原发布授权内预览 resume_result。下列检查通过才可继续。 |
+
+从 status 取当前主分支 `pin` 和该成果的 `evidence` 摘要，连同原任务 id 和 node 填到 [resume_result.json](../examples/resume_result.json)。程序会从父版本重建预留，要求当前提交恰好是原始预留、只有一份未审成果、证据匹配、没有绑定、回调、同名分支或历史 PR。任何不确定均应停止。该命令不适用于任务派发、补证或旧通知。
+
+```sh
+python3 dot_swarm.py resume_result local/resume_result.json --repo "$repo"
+# 仅当内容和授权都确认后执行
+python3 dot_swarm.py resume_result local/resume_result.json --repo "$repo" --apply
+```
+
+连接器使用相同的 action 和 data。先用默认预览，核对后才传 apply: true。若触及连接器大小限制，切换至相同版本的 CLI 重新核查。此命令已通过模拟中断测试。恢复仍可能因竞争或网络中断失败，请从头核对现状，勿自动重试。
 
 ## 验证范围
 

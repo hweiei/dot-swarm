@@ -1,0 +1,10 @@
+{
+  "repository": "team/lab",
+  "repository_id": 123456,
+  "sender": "example-lead",
+  "base": "main",
+  "actor": "blue",
+  "task_id": "cache-02",
+  "title": "SWARM:amber SWARM:blue | cache-01 cache-02",
+  "allow_bound_head": false
+}

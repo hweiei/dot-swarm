@@ -24,7 +24,11 @@ class Relay(Hub):
 def step(request):
     try:
         return {"result": run(Relay(request), request["action"], request.get("data"),
-                              request.get("apply") is True)}
+                              request.get("apply") is True, policy=request.get("policy"))}
+    except ValueError as exc:
+        if request["action"] != "receive":
+            raise
+        return {"refused": str(exc)}
     except Step as s:
         return s.args[0]
 

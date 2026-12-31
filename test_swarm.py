@@ -12,6 +12,7 @@ def example(name):
 class Fake(Hub):
     def __init__(self):
         self.repo = "team/lab"
+        self.repo_id = 123456
         self.base = "main"
         self.states = {"0" * 40: initial()}
         self.prs = {}
@@ -63,10 +64,15 @@ class Fake(Hub):
             return {}
         if path == "/pulls":
             number = len(self.prs) + 1
-            self.prs[number] = dict(title=payload["title"], changed_files=1, merged=False,
-                                    head=dict(repo=dict(full_name=self.repo), ref=payload["head"],
-                                              sha=self.tip), base=dict(ref=self.base))
+            origin = dict(full_name=self.repo, id=self.repo_id)
+            self.prs[number] = dict(number=number, state="open",
+                                    user=dict(login="example-lead", type="User"),
+                                    title=payload["title"], changed_files=1, merged=False,
+                                    head=dict(repo=origin, ref=payload["head"],
+                                              sha=self.tip), base=dict(ref=self.base, repo=origin.copy()))
             return {"number": number}
+        if path.startswith(("/git/matching-refs/", "/pulls?")):
+            return []
         if path.startswith("/compare/"):
             return {"status": "ahead"}
         if path.startswith("/pulls/"):
@@ -76,7 +82,8 @@ class Fake(Hub):
             return pr
         if path.startswith("/git/commits/"):
             if path.split("/")[-1] in self.states:
-                return dict(tree=dict(sha="1" * 40))
+                return dict(tree=dict(sha="1" * 40),
+                            parents=[dict(sha=f"{int(path.split('/')[-1], 16)-1:040x}")])
             return dict(parents=[dict(sha=self.refs[path.split("/")[-1]][0])])
         raise AssertionError(path)
 
@@ -90,14 +97,29 @@ class Swarm(unittest.TestCase):
     def send(self, op="dispatch", data=None):
         return run(self.h, op, self.batch if data is None else data, True)
 
+    def delivery(self, pr=1, actor="blue", serial=None):
+        sample = example("receive")
+        sample.update(actor=actor, pr=pr)
+        sample["webhook"].update(pull_request_number=str(pr),
+                                 delivery_id=f"00000000-0000-4000-8000-{serial or pr:012x}")
+        return sample
+
+    def receive(self, data, apply=True, **overrides):
+        policy = example("policy")
+        policy.update(actor=data["actor"], task_id="cache-01" if data["actor"] == "amber" else "cache-02",
+                      title=policy["title"] if data["pr"] == 1 else "RESULT:blue | cache-02",
+                      allow_bound_head=True)
+        policy.update(overrides)
+        return run(self.h, "receive", data, apply, policy=policy)
+
     def test_end_to_end(self):
         self.send()
-        event = example("receive")
-        self.assertEqual(self.send("receive", event)["payload"], self.batch[1:])
-        self.assertTrue(self.send("receive", event)["duplicate"])
-        self.assertEqual(len(self.send("receive", dict(event, actor="amber"))["payload"]), 1)
+        event = self.delivery()
+        self.assertEqual(self.receive(event)["payload"], self.batch[1:])
+        self.assertTrue(self.receive(event)["duplicate"])
+        self.assertEqual(len(self.receive(dict(event, actor="amber"))["payload"]), 1)
         self.send("result", self.result)
-        result = self.send("receive", dict(actor="main", pr=2, event="cb"))["payload"]
+        result = self.receive(self.delivery(2, "main"))["payload"]
         self.assertEqual(result["blob"], "c" * 40)
         self.send("append", dict(self.result, commit="d" * 40))
         self.assertEqual(len(self.h.prs), 2)
@@ -132,18 +154,18 @@ class Swarm(unittest.TestCase):
         self.assertEqual(self.h.prs[2]["title"], self.h.prs[3]["title"])
         self.assertEqual(self.send("notify_supplement", notice)["status"], "already_recorded")
         self.assertEqual(len(self.h.prs), 3)
-        first = self.send("receive", dict(pr=2, actor="main", event="first"))
+        first = self.receive(self.delivery(2, "main"))
         with self.assertRaises(ValueError):
-            self.send("receive", dict(pr=3, actor="main", event="first"))
-        next_event = dict(pr=3, actor="main", event="next")
-        second = self.send("receive", next_event)
-        self.assertTrue(self.send("receive", next_event)["duplicate"])
+            self.receive(self.delivery(3, "main", 2))
+        next_event = self.delivery(3, "main")
+        second = self.receive(next_event)
+        self.assertTrue(self.receive(next_event)["duplicate"])
         self.assertEqual(second["payload"]["commit"], more["commit"])
         self.assertNotEqual(first["evidence"], second["evidence"])
         review = dict(example("review"), evidence=second["evidence"])
         with self.assertRaises(ValueError):
-            self.send("review", dict(review, pr=2, event="first"))
-        self.send("review", dict(review, pr=3, event="next"))
+            self.send("review", dict(review, pr=2, event=first["event"]))
+        self.send("review", dict(review, pr=3, event=second["event"]))
         row = run(self.h, "status", None)["rows"][1]
         self.assertTrue(row["occupied"])
         self.assertEqual(row["unreviewed"], [first["evidence"]])
@@ -187,21 +209,158 @@ class Swarm(unittest.TestCase):
         self.send("publish", dict(data, label="correction", notify_reason="Invalidates proof"))
         self.assertEqual(len(self.h.prs), 3)
 
+    def test_head_pinned_before_pr(self):
+        call = self.h.api
+        def checked(path, payload=None, method="POST"):
+            if path == "/pulls":
+                key = payload["head"].split("/")[1]
+                self.assertEqual(self.h.load(self.h.head())["signal_heads"][key], self.h.tip)
+            return call(path, payload, method)
+        with patch.object(self.h, "api", side_effect=checked):
+            self.send()
+            self.send("result", self.result)
+        for n in (1, 2):
+            pr = self.h.prs[n]
+            live = pr["head"]["sha"]
+            self.assertEqual(self.send("inspect", {"pr": n})["bound_head"], live)
+            # A different commit with identical file and parent must fail.
+            other = str(n) * 40
+            self.h.refs[other] = self.h.refs[live]
+            pr["head"]["sha"] = other
+            with self.assertRaisesRegex(ValueError, "pre-published binding"):
+                self.send("inspect", {"pr": n})
+            pr["head"]["sha"] = live
+        self.assertEqual(self.receive(self.delivery())["payload"], self.batch[1:])
+
+    def test_failed_binding_prevents_pr(self):
+        save = self.h.save
+        def race(pin, state):
+            if "signal_heads" in state:
+                raise ValueError("stale")
+            return save(pin, state)
+        with patch.object(self.h, "save", side_effect=race):
+            with self.assertRaisesRegex(ValueError, "stale"):
+                self.send()
+        self.assertFalse(self.h.prs)
+        self.assertTrue(run(self.h, "status", None)["rows"][0]["occupied"])
+
     def test_route_binding(self):
         self.send()
         pr = self.h.prs[1]
-        source = dict(repository=self.h.repo, action="opened", base="main", pr=1,
-                      title=pr["title"], head=pr["head"]["sha"])
-        event = dict(example("receive"), source=source)
-        for field in source:
-            with self.assertRaises(ValueError):
-                self.send("receive", dict(event, source=dict(source, **{field: "bad"})))
-        pr["merged"] = True
+        data = self.delivery()
+        head = pr["head"]["sha"]
         with self.assertRaises(ValueError):
-            self.send("receive", event)
-        pr["merged"] = False
-        self.send("receive", event)
-        self.assertEqual([r["received"] for r in run(self.h, "status", None)["rows"]], [False, True])
+            self.receive(data, allow_bound_head=False)
+        with self.assertRaises(ValueError):
+            run(self.h, "receive", data, True)
+        for override in [dict(sender="other"), dict(repository_id=123), dict(actor="amber"),
+                         dict(task_id="cache-01"), dict(base="dev"), dict(title="wrong")]:
+            with self.assertRaises(ValueError):
+                self.receive(data, **override)
+        for field, bad in dict(action="closed", event_type="push", merged=True, actor_is_bot=True,
+                               repository="other/lab", repository_id=1, author_login="other",
+                               actor_login="other", delivery_id="fake", comment_id=1,
+                               pull_request_number="2", head=None, head_sha="", extra="unknown",
+                               title="other", base="dev").items():
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                self.receive(dict(data, webhook=dict(data["webhook"], **{field: bad})))
+        data["webhook"]["head"] = head
+        data["webhook"]["head_sha"] = "f" * 40
+        with self.assertRaises(ValueError):
+            self.receive(data)
+        data["webhook"]["head_sha"] = head
+        for field, val in [("merged", True), ("state", "closed"), ("user", dict(login="example-lead", type="Bot"))]:
+            with patch.dict(pr, {field: val}), self.assertRaises(ValueError):
+                self.receive(data)
+        preview = self.receive(data, apply=False, allow_bound_head=False)
+        self.assertNotIn("payload", preview)
+        self.assertFalse(self.h.load(self.h.head())["events"])
+        self.assertEqual(self.receive(data)["verification"]["mode"], "event_head")
+        rows = run(self.h, "status", None)["rows"]
+        self.assertEqual([r["received"] for r in rows], [False, True])
+        self.assertEqual(rows[1]["receive_mode"], "event_head")
+
+    def test_live_head_change_during_receive(self):
+        self.send()
+        api = self.h.api
+        calls = 0
+        def mutate(path, *args):
+            nonlocal calls
+            result = deepcopy(api(path, *args))
+            if path == "/pulls/1":
+                calls += 1
+                if calls == 2:
+                    result["head"]["sha"] = "f" * 40
+            return result
+        with patch.object(self.h, "api", side_effect=mutate), self.assertRaises(ValueError):
+            self.receive(self.delivery())
+        self.assertFalse(self.h.load(self.h.head())["events"])
+
+    def test_no_retroactive_binding(self):
+        self.send()
+        state = self.h.states[self.h.head()]
+        key = next(iter(state["notices"]))
+        snap = self.h.states[self.h.refs[self.h.tip][0]]
+        del snap["notices"][key]["bind_head"]
+        with self.assertRaisesRegex(ValueError, "notice drift"):
+            self.receive(self.delivery())
+        del state["notices"][key]["bind_head"]
+        del state["signal_heads"][key]
+        self.assertEqual(self.send("inspect", {"pr": 1})["key"], key)
+        with self.assertRaisesRegex(ValueError, "no pre-published"):
+            self.receive(self.delivery())
+
+    def reserve_result(self):
+        self.send()
+        with patch.object(self.h, "notify", side_effect=TimeoutError), self.assertRaises(TimeoutError):
+            self.send("result", self.result)
+        board = run(self.h, "status", None)
+        return dict(id="cache-02", node="blue", pin=board["pin"],
+                    evidence=board["rows"][1]["unreviewed"][0])
+
+    def test_resume_only_first_unsent_result(self):
+        data = self.reserve_result()
+        for bad in [dict(data, node="amber"), dict(data, pin="0"*40), dict(data, evidence="x")]:
+            with self.assertRaises(ValueError):
+                self.send("resume_result", bad)
+        self.assertTrue(run(self.h, "resume_result", data)["preview"])
+        self.assertEqual(len(self.h.prs), 1)
+        self.assertEqual(self.send("resume_result", data)["pr"], 2)
+        with self.assertRaises(ValueError):
+            self.send("resume_result", data)
+        self.assertEqual(len(self.h.prs), 2)
+        result = self.receive(self.delivery(2, "main"))
+        self.assertEqual(result["verification"]["mode"], "bound_head")
+        self.assertEqual(result["evidence"], data["evidence"])
+
+    def test_resume_rejects_bound_or_changed_evidence(self):
+        data = self.reserve_result()
+        with patch.object(self.h, "evidence", return_value="e"*40):
+            with self.assertRaisesRegex(ValueError, "evidence drift"):
+                self.send("resume_result", data)
+        api = self.h.api
+        def failure(path, *args):
+            if path == "/git/refs":
+                raise TimeoutError
+            return api(path, *args)
+        with patch.object(self.h, "api", side_effect=failure), self.assertRaises(TimeoutError):
+            self.send("resume_result", data)
+        with self.assertRaisesRegex(ValueError, "already bound"):
+            self.send("resume_result", dict(data, pin=self.h.head()))
+        self.assertEqual(len(self.h.prs), 1)
+
+    def test_resume_refuses_remote_history_or_moved_tip(self):
+        data = self.reserve_result()
+        api = self.h.api
+        for prefix in ("/git/matching-refs/", "/pulls?"):
+            def exists(path, *args):
+                return [True] if path.startswith(prefix) else api(path, *args)
+            with patch.object(self.h, "api", side_effect=exists), self.assertRaises(ValueError):
+                self.send("resume_result", data)
+        pin = self.h.save(data["pin"], self.h.load(data["pin"]))
+        with self.assertRaises(ValueError):
+            self.send("resume_result", dict(data, pin=pin))
+        self.assertEqual(len(self.h.prs), 1)
 
     def test_replication_requires_explicit_reference(self):
         task = dict(self.batch[0], request_id="request-1")
@@ -260,7 +419,7 @@ class Swarm(unittest.TestCase):
     def test_wrong_route(self):
         self.send()
         with self.assertRaises(ValueError):
-            self.send("receive", dict(example("receive"), actor="unknown"))
+            self.receive(self.delivery(actor="unknown"))
         self.h.prs[1]["head"]["repo"]["full_name"] = "fork/lab"
         with self.assertRaises(ValueError):
             self.send("inspect", {"pr": 1})

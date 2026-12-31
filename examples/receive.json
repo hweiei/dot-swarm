@@ -1,1 +1,17 @@
-{"actor":"blue","event":"replace-with-actual-delivery-id","pr":1}
+{
+  "actor": "blue",
+  "pr": 1,
+  "webhook": {
+    "action": "opened",
+    "actor_is_bot": false,
+    "actor_login": "example-lead",
+    "author_login": "example-lead",
+    "comment_id": null,
+    "delivery_id": "replace-with-authenticated-delivery",
+    "event_type": "pull_request",
+    "merged": false,
+    "pull_request_number": "1",
+    "repository": "team/lab",
+    "repository_id": 123456
+  }
+}
