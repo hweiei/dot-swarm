@@ -1,0 +1,7 @@
+{
+  "id": "cache-02",
+  "node": "blue",
+  "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "path": "results/blue/minimal.txt",
+  "summary": "For keys [3,3] the scan returns position 0 and the index returns 1."
+}

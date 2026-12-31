@@ -1,0 +1,20 @@
+[
+  {
+    "id": "cache-01",
+    "node": "amber",
+    "question": "index-speed",
+    "baseline": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "prompt": "Compare a reusable index with a linear scan on the same input.",
+    "budget": "20 minutes, one CPU core",
+    "acceptance": "Report output equality, build time and lookup time separately."
+  },
+  {
+    "id": "cache-02",
+    "node": "blue",
+    "question": "index-correctness",
+    "baseline": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "prompt": "Find the smallest input where duplicate keys change the answer.",
+    "budget": "10 minutes",
+    "acceptance": "Return a reproducible counterexample or the tested bounds."
+  }
+]

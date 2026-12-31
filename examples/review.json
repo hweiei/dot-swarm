@@ -1,0 +1,6 @@
+{
+  "decision": "retain",
+  "evidence": "ea1139a66c95995bb40cecebed2d94ff21429b3378ff465454cc47fbc585ec37",
+  "id": "cache-02",
+  "reason": "Preserve the first occurrence in the index."
+}
