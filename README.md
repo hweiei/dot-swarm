@@ -7,7 +7,8 @@
 
 <p align="center">
   <a href="#start"><strong>复制部署提示词</strong></a>　·　
-  <a href="#check">确认是否接通</a>　·　
+  <a href="#ultra-luna"><strong>Ultra 主研 · Luna 陪跑</strong></a>　·　
+  <a href="#check">确认接通</a>　·　
   <a href="#help">常见问题</a>
 </p>
 
@@ -46,6 +47,26 @@ https://github.com/hweiei/dot-swarm/blob/main/DEPLOY.md
 给我任务和结果链接，说明双方是否都能自动唤醒。
 没跑通就告诉我卡在哪一步。不要让我跑命令或粘贴密钥。
 ```
+
+<a id="ultra-luna"></a>
+
+## 日常续接 · Ultra 主研，Luna 陪跑
+
+在支持指定模型和续接会话的 Dot 里，**把这段发给正在负责研究的 Dot**。它会先查已有分工，避免同一件事做两遍。
+
+```text
+继续当前已授权的任务。请让本 Dot 已有的 GPT-6.2 Astra Ultra 主研，
+GPT-6 Luna Low 轻量陪跑，整理证据和待核实的问题。
+
+先查原任务和两个会话的状态。运行中的不要重派，暂停的从原断点续接，
+已完成的直接取回成果。外层 Dot 负责协调和回传，不替 Ultra 做研究。
+Ultra 根据已有证据决定下一步。重要发现按原授权及时回传，留下研究断点。
+
+请告诉我实际续接了谁、谁仍在运行、谁已完成。
+找不到原会话或无法确认模型时，说明卡点，不要另开或换模型。
+```
+
+[首次派发新任务](docs/ultra-luna.md#new) · [只做推导，不跑实验](docs/ultra-luna.md#readonly)
 
 <a id="check"></a>
 
