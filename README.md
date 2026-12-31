@@ -6,10 +6,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/topics/chatgpt"><code>ChatGPT</code></a>
-  <a href="https://github.com/topics/multi-agent"><code>多智能体协作 · Multi-Agent Collaboration</code></a>
-  <a href="https://github.com/topics/agent-swarm"><code>智能体蜂群 · Agent Swarm</code></a>
-  <a href="https://github.com/topics/ai-research"><code>AI 科研 · AI Research</code></a>
+  <a href="DEPLOY.md"><code>多 Dot 协作 · Multi-Dot Collaboration</code></a>
+  <a href="docs/sessions.md"><code>ChatGPT 跨会话通信 · Cross-Chat Messaging</code></a><br>
+  <a href="docs/dots.md"><code>会话双向唤醒 · Two-Way Chat Triggers</code></a>
+  <a href="#protocol"><code>成果自动回传 · Automatic Result Delivery</code></a>
 </p>
 
 <p align="center">
