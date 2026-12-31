@@ -1,65 +1,88 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="366" viewBox="0 0 1000 366" role="img" aria-labelledby="title desc" xml:lang="en">
-<title id="title">One task PR wakes the team. Findings arrive independently.</title>
-<desc id="desc">A single task PR wakes A and B. A commits its evidence and opens a result PR. The coordinator wakes and the lead reviews A’s finding while B keeps working.</desc>
-<rect x="1" y="1" width="998" height="364" rx="20" fill="#f9fbff" stroke="#dce5f1" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="570" viewBox="0 0 1000 570" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Dot Swarm · Two-way wake-ups via GitHub pull requests</title>
+<desc id="desc">The lead designs assignments. The coordinator opens one task PR in a private GitHub repository. Native events wake three independent research Dots. Each can commit evidence and open a result PR to wake the coordinator, who verifies the evidence and passes it to the lead.</desc>
+<rect x="1" y="1" width="998" height="568" rx="20" fill="#f9fbff" stroke="#dce5f1" stroke-width="2"/>
 <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
-<rect x="12" y="129" width="976" height="110" rx="10" fill="#f0f5fc"/>
-<path d="M175 22V344" fill="none" stroke="#dce5f1" stroke-width="1.5"/>
-<circle cx="43" cy="75" r="16" fill="#122744" stroke="#122744" stroke-width="0"/>
-<path d="M43 70v5h-7v5m7-5h7v5" fill="none" stroke="white" stroke-width="1.8"/>
-<circle cx="43" cy="69" r="2.5" fill="white" stroke="white" stroke-width="0"/>
-<circle cx="36" cy="81" r="2.5" fill="white" stroke="white" stroke-width="0"/>
-<circle cx="50" cy="81" r="2.5" fill="white" stroke="white" stroke-width="0"/>
-<text x="68" y="82" fill="#122744" font-size="20" font-weight="700" text-anchor="start">Lead Dot</text>
-<circle cx="43" cy="184" r="16" fill="#e0ebff" stroke="#e0ebff" stroke-width="0"/>
-<text x="43" y="190" fill="#2057d8" font-size="17" font-weight="700" text-anchor="middle">A</text>
-<text x="68" y="191" fill="#122744" font-size="20" font-weight="700" text-anchor="start">Worker</text>
-<circle cx="43" cy="293" r="16" fill="#e0ebff" stroke="#e0ebff" stroke-width="0"/>
-<text x="43" y="299" fill="#2057d8" font-size="17" font-weight="700" text-anchor="middle">B</text>
-<text x="68" y="300" fill="#122744" font-size="20" font-weight="700" text-anchor="start">Worker</text>
-<path d="M210 75H956M210 184H956M210 293H956" fill="none" stroke="#d5dfed" stroke-width="2" stroke-dasharray="5 8"/>
-<path d="M220 75H304Q335 75 335 106V264Q335 293 364 293H427" fill="none" stroke="#2057d8" stroke-width="5"/>
-<path d="M335 155Q335 184 364 184H427" fill="none" stroke="#2057d8" stroke-width="5"/>
-<circle cx="220" cy="75" r="11" fill="#fff" stroke="#2057d8" stroke-width="4"/>
-<circle cx="220" cy="75" r="4" fill="#2057d8" stroke="#2057d8" stroke-width="0"/>
-<rect x="194" y="14" width="148" height="40" rx="20" fill="#e0ebff"/>
-<path d="M213 30v10 M224 39v-7q0-4-4-4h-2m3-3-3 3 3 3" fill="none" stroke="#2057d8" stroke-width="2"/>
-<circle cx="213" cy="28" r="2" fill="white" stroke="#2057d8" stroke-width="2"/>
-<circle cx="213" cy="40" r="2" fill="white" stroke="#2057d8" stroke-width="2"/>
-<circle cx="224" cy="40" r="2" fill="white" stroke="#2057d8" stroke-width="2"/>
-<text x="281" y="41" fill="#2057d8" font-size="19" font-weight="700" text-anchor="middle">Task PR</text>
-<text x="264" y="112" fill="#526682" font-size="17" font-weight="500" text-anchor="middle">Batch dispatch</text>
-<text x="510" y="53" fill="#526682" font-size="18" font-weight="500" text-anchor="middle">Lead keeps working</text>
-<path d="M402 177l8 7-8 7" fill="none" stroke="#2057d8" stroke-width="4"/>
-<path d="M427 184H622" fill="none" stroke="#2057d8" stroke-width="5"/>
-<circle cx="432" cy="184" r="11" fill="#fff" stroke="#2057d8" stroke-width="4"/>
-<circle cx="432" cy="184" r="4" fill="#2057d8" stroke="#2057d8" stroke-width="0"/>
-<text x="432" y="161" fill="#2057d8" font-size="19" font-weight="700" text-anchor="middle">Auto-wake</text>
-<text x="523" y="218" fill="#526682" font-size="17" font-weight="500" text-anchor="middle">Independent work</text>
-<path d="M402 286l8 7-8 7" fill="none" stroke="#2057d8" stroke-width="4"/>
-<path d="M427 293H622" fill="none" stroke="#2057d8" stroke-width="5"/>
-<circle cx="432" cy="293" r="11" fill="#fff" stroke="#2057d8" stroke-width="4"/>
-<circle cx="432" cy="293" r="4" fill="#2057d8" stroke="#2057d8" stroke-width="0"/>
-<text x="432" y="270" fill="#2057d8" font-size="19" font-weight="700" text-anchor="middle">Auto-wake</text>
-<text x="523" y="327" fill="#526682" font-size="17" font-weight="500" text-anchor="middle">Independent work</text>
-<path d="M622 184H670Q700 184 700 154V105Q700 75 730 75H809" fill="none" stroke="#007562" stroke-width="5"/>
-<circle cx="622" cy="184" r="11" fill="#fff" stroke="#007562" stroke-width="4"/>
-<circle cx="622" cy="184" r="4" fill="#007562" stroke="#007562" stroke-width="0"/>
-<text x="610" y="161" fill="#007562" font-size="19" font-weight="700" text-anchor="middle">Evidence</text>
-<rect x="628" y="100" width="148" height="40" rx="20" fill="#daf7ed"/>
-<path d="M647 116v10 M658 125v-7q0-4-4-4h-2m3-3-3 3 3 3" fill="none" stroke="#007562" stroke-width="2"/>
-<circle cx="647" cy="114" r="2" fill="white" stroke="#007562" stroke-width="2"/>
-<circle cx="647" cy="126" r="2" fill="white" stroke="#007562" stroke-width="2"/>
-<circle cx="658" cy="126" r="2" fill="white" stroke="#007562" stroke-width="2"/>
-<text x="715" y="127" fill="#007562" font-size="19" font-weight="700" text-anchor="middle">Result PR</text>
-<path d="M799 68l8 7-8 7" fill="none" stroke="#007562" stroke-width="4"/>
-<circle cx="828" cy="75" r="11" fill="#fff" stroke="#007562" stroke-width="4"/>
-<circle cx="828" cy="75" r="4" fill="#007562" stroke="#007562" stroke-width="0"/>
-<text x="877" y="48" fill="#007562" font-size="19" font-weight="700" text-anchor="middle">Coordinator wakes</text>
-<text x="876" y="107" fill="#122744" font-size="18" font-weight="600" text-anchor="middle">Lead reviews A’s work</text>
-<path d="M622 293H762" fill="none" stroke="#2057d8" stroke-width="5"/>
-<path d="M762 293H953" fill="none" stroke="#2057d8" stroke-width="5" stroke-dasharray="7 10"/>
-<path d="M945 286l8 7-8 7" fill="none" stroke="#2057d8" stroke-width="4"/>
-<text x="847" y="270" fill="#2057d8" font-size="19" font-weight="700" text-anchor="middle">B keeps working</text>
+<rect x="147" y="15" width="706" height="79" rx="16" fill="#fff" stroke="#bdd0ef" stroke-width="1.5"/>
+<rect x="147" y="151" width="706" height="73" rx="16" fill="#fff" stroke="#bdd0ef" stroke-width="1.5"/>
+<rect x="169" y="31" width="48" height="48" rx="12" fill="#122744"/>
+<g transform="translate(193 55) scale(1.1)">
+<path d="M0-13L12-6V6L0 13L-12 6V-6Z M-12-6L0 1L12-6 M0 1V13" fill="none" stroke="#fff" stroke-width="2.3"/>
+</g>
+<text x="231" y="63" fill="#122744" font-size="21" font-weight="700" text-anchor="start">Lead · Astra Ultra</text>
+<path d="M493 38v34" fill="none" stroke="#dce5f1" stroke-width="2"/>
+<text x="520" y="62" fill="#526682" font-size="16" font-weight="500" text-anchor="start">Chooses questions and evaluates results</text>
+<rect x="169" y="164" width="48" height="48" rx="12" fill="#e3edff"/>
+<g transform="translate(193 188) scale(1.1)">
+<path d="M0-8V0H-10V8M0 0H10V8" fill="none" stroke="#2057d8" stroke-width="2.4"/>
+<circle cx="0" cy="-9" r="3.6" fill="#2057d8" stroke="#2057d8" stroke-width="0"/>
+<circle cx="-10" cy="9" r="3.6" fill="#2057d8" stroke="#2057d8" stroke-width="0"/>
+<circle cx="10" cy="9" r="3.6" fill="#2057d8" stroke="#2057d8" stroke-width="0"/>
+</g>
+<text x="231" y="196" fill="#122744" font-size="21" font-weight="700" text-anchor="start">Lead Dot coordinator</text>
+<path d="M493 171v34" fill="none" stroke="#dce5f1" stroke-width="2"/>
+<text x="520" y="195" fill="#526682" font-size="16" font-weight="500" text-anchor="start">Checks permissions, routes and evidence</text>
+<path d="M253 98V146" fill="none" stroke="#2057d8" stroke-width="3.8"/>
+<path d="M247 139L253 146l6 -7" fill="none" stroke="#2057d8" stroke-width="3.8"/>
+<path d="M747 98V146" fill="none" stroke="#007562" stroke-width="3.8"/>
+<path d="M741 105L747 98l6 7" fill="none" stroke="#007562" stroke-width="3.8"/>
+<text x="274" y="129" fill="#2057d8" font-size="19" font-weight="700" text-anchor="start">Assign work</text>
+<text x="726" y="129" fill="#007562" font-size="19" font-weight="700" text-anchor="end">Pass evidence</text>
+<path d="M253 228V282" fill="none" stroke="#2057d8" stroke-width="3.8"/>
+<path d="M247 275L253 282l6 -7" fill="none" stroke="#2057d8" stroke-width="3.8"/>
+<path d="M747 228V282" fill="none" stroke="#007562" stroke-width="3.8"/>
+<path d="M741 235L747 228l6 7" fill="none" stroke="#007562" stroke-width="3.8"/>
+<text x="274" y="262" fill="#2057d8" font-size="19" font-weight="700" text-anchor="start">Open one task PR</text>
+<text x="726" y="262" fill="#007562" font-size="19" font-weight="700" text-anchor="end">Wake coordinator</text>
+<rect x="20" y="287" width="960" height="110" rx="18" fill="#122744"/>
+<g transform="translate(68 342) scale(1.17)">
+<path d="M-7-2V-6A7 7 0 0 1 7-6V-2 M0 4V7 M-10-2H10V12H-10Z" fill="none" stroke="#85eedd" stroke-width="2.3"/>
+</g>
+<text x="98" y="350" fill="white" font-size="21" font-weight="700" text-anchor="start">Private GitHub repo</text>
+<path d="M312 317v50" fill="none" stroke="#354967" stroke-width="1.5"/>
+<text x="407" y="334" fill="#9fe6ff" font-size="19" font-weight="700" text-anchor="middle">Event routing</text>
+<text x="407" y="366" fill="#eef6ff" font-size="16" font-weight="500" text-anchor="middle">PR opened</text>
+<path d="M503 317v50" fill="none" stroke="#354967" stroke-width="1.5"/>
+<text x="623" y="334" fill="#9fe6ff" font-size="19" font-weight="700" text-anchor="middle">Shared storage</text>
+<text x="623" y="366" fill="#eef6ff" font-size="16" font-weight="500" text-anchor="middle">Code and experiments</text>
+<path d="M742 317v50" fill="none" stroke="#354967" stroke-width="1.5"/>
+<text x="852" y="334" fill="#9fe6ff" font-size="19" font-weight="700" text-anchor="middle">Project history</text>
+<text x="852" y="366" fill="#eef6ff" font-size="16" font-weight="500" text-anchor="middle">Tasks and decisions</text>
+<path d="M47 401V460" fill="none" stroke="#2057d8" stroke-width="3.8"/>
+<path d="M41 453L47 460l6 -7" fill="none" stroke="#2057d8" stroke-width="3.8"/>
+<path d="M297 401V460" fill="none" stroke="#007562" stroke-width="3.8"/>
+<path d="M291 408L297 401l6 7" fill="none" stroke="#007562" stroke-width="3.8"/>
+<text x="63" y="437" fill="#2057d8" font-size="17" font-weight="700" text-anchor="start">Wake Dot</text>
+<text x="281" y="437" fill="#007562" font-size="17" font-weight="700" text-anchor="end">Result PR</text>
+<rect x="20" y="465" width="304" height="87" rx="15" fill="#fff" stroke="#bdd0ef" stroke-width="1.5"/>
+<g transform="translate(60 508) scale(1.16)">
+<path d="M-9-11H9Q12-11 12-8V3Q12 6 9 6H-9Q-12 6-12 3V-8Q-12-11-9-11 M0 6V11M-6 11H6M-6-6L-3-3-6 0 M1 0H6" fill="none" stroke="#2057d8" stroke-width="2.1"/>
+</g>
+<text x="91" y="500" fill="#122744" font-size="21" font-weight="700" text-anchor="start">Research Dot 01</text>
+<text x="91" y="530" fill="#526682" font-size="16" font-weight="500" text-anchor="start">Own lead and workspace</text>
+<path d="M375 401V460" fill="none" stroke="#2057d8" stroke-width="3.8"/>
+<path d="M369 453L375 460l6 -7" fill="none" stroke="#2057d8" stroke-width="3.8"/>
+<path d="M625 401V460" fill="none" stroke="#007562" stroke-width="3.8"/>
+<path d="M619 408L625 401l6 7" fill="none" stroke="#007562" stroke-width="3.8"/>
+<text x="391" y="437" fill="#2057d8" font-size="17" font-weight="700" text-anchor="start">Wake Dot</text>
+<text x="609" y="437" fill="#007562" font-size="17" font-weight="700" text-anchor="end">Result PR</text>
+<rect x="348" y="465" width="304" height="87" rx="15" fill="#fff" stroke="#bdd0ef" stroke-width="1.5"/>
+<g transform="translate(388 508) scale(1.16)">
+<path d="M-9-11H9Q12-11 12-8V3Q12 6 9 6H-9Q-12 6-12 3V-8Q-12-11-9-11 M0 6V11M-6 11H6M-6-6L-3-3-6 0 M1 0H6" fill="none" stroke="#2057d8" stroke-width="2.1"/>
+</g>
+<text x="419" y="500" fill="#122744" font-size="21" font-weight="700" text-anchor="start">Research Dot 02</text>
+<text x="419" y="530" fill="#526682" font-size="16" font-weight="500" text-anchor="start">Own lead and workspace</text>
+<path d="M703 401V460" fill="none" stroke="#2057d8" stroke-width="3.8"/>
+<path d="M697 453L703 460l6 -7" fill="none" stroke="#2057d8" stroke-width="3.8"/>
+<path d="M953 401V460" fill="none" stroke="#007562" stroke-width="3.8"/>
+<path d="M947 408L953 401l6 7" fill="none" stroke="#007562" stroke-width="3.8"/>
+<text x="719" y="437" fill="#2057d8" font-size="17" font-weight="700" text-anchor="start">Wake Dot</text>
+<text x="937" y="437" fill="#007562" font-size="17" font-weight="700" text-anchor="end">Result PR</text>
+<rect x="676" y="465" width="304" height="87" rx="15" fill="#fff" stroke="#bdd0ef" stroke-width="1.5"/>
+<g transform="translate(716 508) scale(1.16)">
+<path d="M-9-11H9Q12-11 12-8V3Q12 6 9 6H-9Q-12 6-12 3V-8Q-12-11-9-11 M0 6V11M-6 11H6M-6-6L-3-3-6 0 M1 0H6" fill="none" stroke="#2057d8" stroke-width="2.1"/>
+</g>
+<text x="747" y="500" fill="#122744" font-size="21" font-weight="700" text-anchor="start">Research Dot 03</text>
+<text x="747" y="530" fill="#526682" font-size="16" font-weight="500" text-anchor="start">Own lead and workspace</text>
 </g>
 </svg>

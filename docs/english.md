@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong>Talk to one lead. Let independent ChatGPT Dots research in parallel.</strong><br>
-  A private GitHub repository stores assignments and evidence. Pull request events wake the right sessions.
+  The lead divides the work. GitHub pull request (PR) events wake workers and bring findings back for review.
 </p>
 
 <p align="center">
@@ -16,11 +16,11 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="assets/dot-swarm-mobile-en.svg">
-    <img src="assets/dot-swarm-en.svg" width="1000" alt="One task PR wakes A and B. A returns evidence by opening a result PR. The coordinator wakes and the lead reviews A’s work while B continues.">
+    <img src="assets/dot-swarm-en.svg" width="1000" alt="The lead designs assignments. Its coordinator opens one task PR in a private GitHub repository. Native events wake three research Dots. Any of them can open a result PR to wake the coordinator, who verifies evidence and passes it to the lead.">
   </picture>
 </p>
 
-**Dispatch once and review findings as they arrive.** Each Dot keeps its own session, files and experiments. Once connected, the team handles wake-ups and results without your intervention.
+**Follow blue arrows down for assignments and green arrows up for results.** One task PR can wake three research Dots. As soon as one has a finding, it commits evidence and opens a result PR. The lead can review it and change course while the other Dots keep working.
 
 <a id="ultra-luna"></a>
 
@@ -92,7 +92,9 @@ If either event record is missing, report that part of the route as unverified. 
 
 ## How the protocol works
 
-**The lead Dot has two roles.** The lead researcher chooses questions and evaluates evidence. The coordinator checks permissions, prevents duplicate work and routes messages. Each remote Dot runs its own research session.
+**The diagram shows four independent Dots.** The lead researcher and coordinator both belong to the lead Dot. The researcher makes decisions and the coordinator routes tasks and verifies evidence. The other three Dots each have their own lead, session and workspace. Team size and models can vary.
+
+**What wakes a session?** The Dot platform routes GitHub PR-opened events by title. The private repository stores tasks, code, experiment data and decisions. Notification PRs stay unmerged. The agents don’t need to poll the repository.
 
 | When | What happens |
 | --- | --- |

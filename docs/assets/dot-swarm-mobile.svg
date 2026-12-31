@@ -1,65 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="502" viewBox="0 0 400 502" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
-<title id="title">一条任务 PR 唤醒多个 Dot，成果随到随审</title>
-<desc id="desc">主 Dot 用一条任务 PR 自动唤醒 A 和 B。A 先提交证据并创建结果 PR，自动唤醒中枢交给总主力复核。B 继续研究。</desc>
-<rect x="1" y="1" width="398" height="500" rx="20" fill="#f9fbff" stroke="#dce5f1" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="570" viewBox="0 0 400 570" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">Dot Swarm · 基于 GitHub PR 的双向唤醒架构</title>
+<desc id="desc">总主力设计任务，主 Dot 调度中枢在私有 GitHub 仓库创建一条任务 PR。平台按标题自动唤醒三个独立科研 Dot。任一节点提交证据并开成果 PR，平台就唤醒中枢。中枢核验后交回总主力。</desc>
+<rect x="1" y="1" width="398" height="568" rx="20" fill="#f9fbff" stroke="#dce5f1" stroke-width="2"/>
 <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
-<rect x="10" y="80" width="380" height="413" rx="14" fill="#eff5fc"/>
-<circle cx="32" cy="41" r="16" fill="#122744" stroke="#122744" stroke-width="0"/>
-<path d="M32 36v5h-7v5m7-5h7v5" fill="none" stroke="white" stroke-width="1.8"/>
-<circle cx="32" cy="35" r="2.5" fill="white" stroke="white" stroke-width="0"/>
-<circle cx="25" cy="47" r="2.5" fill="white" stroke="white" stroke-width="0"/>
-<circle cx="39" cy="47" r="2.5" fill="white" stroke="white" stroke-width="0"/>
-<text x="57" y="46" fill="#122744" font-size="15" font-weight="700" text-anchor="start">主 Dot</text>
-<circle cx="169" cy="41" r="16" fill="#e0ebff" stroke="#e0ebff" stroke-width="0"/>
-<text x="169" y="47" fill="#2057d8" font-size="17" font-weight="700" text-anchor="middle">A</text>
-<text x="194" y="46" fill="#122744" font-size="15" font-weight="700" text-anchor="start">研究 Dot</text>
-<circle cx="303" cy="41" r="16" fill="#e0ebff" stroke="#e0ebff" stroke-width="0"/>
-<text x="303" y="47" fill="#2057d8" font-size="17" font-weight="700" text-anchor="middle">B</text>
-<text x="328" y="46" fill="#122744" font-size="15" font-weight="700" text-anchor="start">研究 Dot</text>
-<path d="M68 86V470" fill="none" stroke="#c3d3e7" stroke-width="2" stroke-dasharray="4 7"/>
-<path d="M202 86V470" fill="none" stroke="#c3d3e7" stroke-width="2" stroke-dasharray="4 7"/>
-<path d="M336 86V470" fill="none" stroke="#c3d3e7" stroke-width="2" stroke-dasharray="4 7"/>
-<path d="M68 137H306Q336 137 336 167V221M173 137Q202 137 202 166V221" fill="none" stroke="#2057d8" stroke-width="4"/>
-<circle cx="68" cy="137" r="11" fill="#fff" stroke="#2057d8" stroke-width="4"/>
-<circle cx="68" cy="137" r="4" fill="#2057d8" stroke="#2057d8" stroke-width="0"/>
-<rect x="141" y="98" width="120" height="32" rx="16" fill="#e0ebff"/>
-<path d="M155 110v10 M166 119v-7q0-4-4-4h-2m3-3-3 3 3 3" fill="none" stroke="#2057d8" stroke-width="2"/>
-<circle cx="155" cy="108" r="2" fill="white" stroke="#2057d8" stroke-width="2"/>
-<circle cx="155" cy="120" r="2" fill="white" stroke="#2057d8" stroke-width="2"/>
-<circle cx="166" cy="120" r="2" fill="white" stroke="#2057d8" stroke-width="2"/>
-<text x="214" y="119" fill="#2057d8" font-size="15" font-weight="700" text-anchor="middle">任务 PR</text>
-<text x="68" y="171" fill="#122744" font-size="15" font-weight="600" text-anchor="middle">批量派发</text>
-<path d="M195 197l7 8 7-8" fill="none" stroke="#2057d8" stroke-width="4"/>
-<path d="M202 223V305" fill="none" stroke="#2057d8" stroke-width="4"/>
-<circle cx="202" cy="224" r="11" fill="#fff" stroke="#2057d8" stroke-width="4"/>
-<circle cx="202" cy="224" r="4" fill="#2057d8" stroke="#2057d8" stroke-width="0"/>
-<rect x="151" y="246" width="102" height="26" rx="8" fill="#eff5fc"/>
-<text x="202" y="265" fill="#2057d8" font-size="16" font-weight="700" text-anchor="middle">自动唤醒</text>
-<path d="M329 197l7 8 7-8" fill="none" stroke="#2057d8" stroke-width="4"/>
-<path d="M336 223V305" fill="none" stroke="#2057d8" stroke-width="4"/>
-<circle cx="336" cy="224" r="11" fill="#fff" stroke="#2057d8" stroke-width="4"/>
-<circle cx="336" cy="224" r="4" fill="#2057d8" stroke="#2057d8" stroke-width="0"/>
-<rect x="285" y="246" width="102" height="26" rx="8" fill="#eff5fc"/>
-<text x="336" y="265" fill="#2057d8" font-size="16" font-weight="700" text-anchor="middle">自动唤醒</text>
-<path d="M202 305V319Q202 345 176 345H94Q68 345 68 371V405" fill="none" stroke="#007562" stroke-width="4"/>
-<circle cx="202" cy="307" r="11" fill="#fff" stroke="#007562" stroke-width="4"/>
-<circle cx="202" cy="307" r="4" fill="#007562" stroke="#007562" stroke-width="0"/>
-<text x="180" y="311" fill="#007562" font-size="15" font-weight="600" text-anchor="end">提交证据</text>
-<rect x="77" y="329" width="120" height="32" rx="16" fill="#daf7ed"/>
-<path d="M91 341v10 M102 350v-7q0-4-4-4h-2m3-3-3 3 3 3" fill="none" stroke="#007562" stroke-width="2"/>
-<circle cx="91" cy="339" r="2" fill="white" stroke="#007562" stroke-width="2"/>
-<circle cx="91" cy="351" r="2" fill="white" stroke="#007562" stroke-width="2"/>
-<circle cx="102" cy="351" r="2" fill="white" stroke="#007562" stroke-width="2"/>
-<text x="150" y="350" fill="#007562" font-size="15" font-weight="700" text-anchor="middle">结果 PR</text>
-<path d="M61 388l7 8 7-8" fill="none" stroke="#007562" stroke-width="4"/>
-<circle cx="68" cy="415" r="11" fill="#fff" stroke="#007562" stroke-width="4"/>
-<circle cx="68" cy="415" r="4" fill="#007562" stroke="#007562" stroke-width="0"/>
-<text x="91" y="419" fill="#007562" font-size="16" font-weight="700" text-anchor="start">自动唤醒中枢</text>
-<text x="91" y="447" fill="#122744" font-size="16" font-weight="600" text-anchor="start">总主力复核 A 的成果</text>
-<path d="M336 305V373" fill="none" stroke="#2057d8" stroke-width="4"/>
-<path d="M336 373V465" fill="none" stroke="#2057d8" stroke-width="4" stroke-dasharray="5 8"/>
-<rect x="285" y="382" width="102" height="52" rx="8" fill="#eff5fc"/>
-<text x="336" y="413" fill="#2057d8" font-size="16" font-weight="700" text-anchor="middle">继续研究</text>
-<path d="M329 459l7 8 7-8" fill="none" stroke="#2057d8" stroke-width="4"/>
+<rect x="12" y="15" width="376" height="79" rx="16" fill="#fff" stroke="#bdd0ef" stroke-width="1.5"/>
+<rect x="12" y="151" width="376" height="73" rx="16" fill="#fff" stroke="#bdd0ef" stroke-width="1.5"/>
+<rect x="24" y="35" width="40" height="40" rx="12" fill="#122744"/>
+<g transform="translate(44 55) scale(0.86)">
+<path d="M0-13L12-6V6L0 13L-12 6V-6Z M-12-6L0 1L12-6 M0 1V13" fill="none" stroke="#fff" stroke-width="2.3"/>
+</g>
+<text x="79" y="52" fill="#122744" font-size="18" font-weight="700" text-anchor="start">总主力 · Astra Ultra</text>
+<text x="79" y="74" fill="#526682" font-size="15" font-weight="500" text-anchor="start">选择研究问题，决定复验与采纳</text>
+<rect x="24" y="168" width="40" height="40" rx="12" fill="#e3edff"/>
+<g transform="translate(44 188) scale(0.86)">
+<path d="M0-8V0H-10V8M0 0H10V8" fill="none" stroke="#2057d8" stroke-width="2.4"/>
+<circle cx="0" cy="-9" r="3.6" fill="#2057d8" stroke="#2057d8" stroke-width="0"/>
+<circle cx="-10" cy="9" r="3.6" fill="#2057d8" stroke="#2057d8" stroke-width="0"/>
+<circle cx="10" cy="9" r="3.6" fill="#2057d8" stroke="#2057d8" stroke-width="0"/>
+</g>
+<text x="79" y="185" fill="#122744" font-size="18" font-weight="700" text-anchor="start">主 Dot 调度中枢</text>
+<text x="79" y="207" fill="#526682" font-size="15" font-weight="500" text-anchor="start">核对权限、路由与证据版本</text>
+<path d="M63 98V146" fill="none" stroke="#2057d8" stroke-width="2.8"/>
+<path d="M57 139L63 146l6 -7" fill="none" stroke="#2057d8" stroke-width="2.8"/>
+<path d="M337 98V146" fill="none" stroke="#007562" stroke-width="2.8"/>
+<path d="M331 105L337 98l6 7" fill="none" stroke="#007562" stroke-width="2.8"/>
+<text x="76" y="127" fill="#2057d8" font-size="14" font-weight="700" text-anchor="start">设计任务</text>
+<text x="324" y="127" fill="#007562" font-size="14" font-weight="700" text-anchor="end">交回证据</text>
+<path d="M63 228V282" fill="none" stroke="#2057d8" stroke-width="2.8"/>
+<path d="M57 275L63 282l6 -7" fill="none" stroke="#2057d8" stroke-width="2.8"/>
+<path d="M337 228V282" fill="none" stroke="#007562" stroke-width="2.8"/>
+<path d="M331 235L337 228l6 7" fill="none" stroke="#007562" stroke-width="2.8"/>
+<text x="76" y="260" fill="#2057d8" font-size="14" font-weight="700" text-anchor="start">创建任务 PR</text>
+<text x="324" y="260" fill="#007562" font-size="14" font-weight="700" text-anchor="end">唤醒中枢</text>
+<rect x="12" y="287" width="376" height="127" rx="18" fill="#122744"/>
+<g transform="translate(108 316) scale(0.82)">
+<path d="M-7-2V-6A7 7 0 0 1 7-6V-2 M0 4V7 M-10-2H10V12H-10Z" fill="none" stroke="#85eedd" stroke-width="2.3"/>
+</g>
+<text x="212" y="323" fill="white" font-size="19" font-weight="700" text-anchor="middle">GitHub 私有仓库</text>
+<path d="M33 340H367" fill="none" stroke="#354967" stroke-width="1.5"/>
+<text x="78" y="368" fill="#9fe6ff" font-size="15" font-weight="700" text-anchor="middle">事件通道</text>
+<text x="78" y="392" fill="#eef6ff" font-size="13" font-weight="500" text-anchor="middle">任务与成果</text>
+<text x="200" y="368" fill="#9fe6ff" font-size="15" font-weight="700" text-anchor="middle">共享存储</text>
+<text x="200" y="392" fill="#eef6ff" font-size="13" font-weight="500" text-anchor="middle">代码与数据</text>
+<text x="322" y="368" fill="#9fe6ff" font-size="15" font-weight="700" text-anchor="middle">长期记忆</text>
+<text x="322" y="392" fill="#eef6ff" font-size="13" font-weight="500" text-anchor="middle">任务与决策</text>
+<path d="M33 418V481" fill="none" stroke="#2057d8" stroke-width="2.8"/>
+<path d="M27 474L33 481l6 -7" fill="none" stroke="#2057d8" stroke-width="2.8"/>
+<path d="M115 418V481" fill="none" stroke="#007562" stroke-width="2.8"/>
+<path d="M109 425L115 418l6 7" fill="none" stroke="#007562" stroke-width="2.8"/>
+<text x="74" y="440" fill="#2057d8" font-size="13" font-weight="700" text-anchor="middle">自动唤醒</text>
+<text x="74" y="463" fill="#007562" font-size="13" font-weight="700" text-anchor="middle">成果 PR</text>
+<rect x="13" y="486" width="122" height="70" rx="12" fill="#fff" stroke="#bdd0ef" stroke-width="1.5"/>
+<text x="74" y="514" fill="#122744" font-size="16" font-weight="700" text-anchor="middle">科研 Dot 01</text>
+<text x="74" y="538" fill="#526682" font-size="14" font-weight="500" text-anchor="middle">独立会话</text>
+<path d="M159 418V481" fill="none" stroke="#2057d8" stroke-width="2.8"/>
+<path d="M153 474L159 481l6 -7" fill="none" stroke="#2057d8" stroke-width="2.8"/>
+<path d="M241 418V481" fill="none" stroke="#007562" stroke-width="2.8"/>
+<path d="M235 425L241 418l6 7" fill="none" stroke="#007562" stroke-width="2.8"/>
+<text x="200" y="440" fill="#2057d8" font-size="13" font-weight="700" text-anchor="middle">自动唤醒</text>
+<text x="200" y="463" fill="#007562" font-size="13" font-weight="700" text-anchor="middle">成果 PR</text>
+<rect x="139" y="486" width="122" height="70" rx="12" fill="#fff" stroke="#bdd0ef" stroke-width="1.5"/>
+<text x="200" y="514" fill="#122744" font-size="16" font-weight="700" text-anchor="middle">科研 Dot 02</text>
+<text x="200" y="538" fill="#526682" font-size="14" font-weight="500" text-anchor="middle">独立会话</text>
+<path d="M285 418V481" fill="none" stroke="#2057d8" stroke-width="2.8"/>
+<path d="M279 474L285 481l6 -7" fill="none" stroke="#2057d8" stroke-width="2.8"/>
+<path d="M367 418V481" fill="none" stroke="#007562" stroke-width="2.8"/>
+<path d="M361 425L367 418l6 7" fill="none" stroke="#007562" stroke-width="2.8"/>
+<text x="326" y="440" fill="#2057d8" font-size="13" font-weight="700" text-anchor="middle">自动唤醒</text>
+<text x="326" y="463" fill="#007562" font-size="13" font-weight="700" text-anchor="middle">成果 PR</text>
+<rect x="265" y="486" width="122" height="70" rx="12" fill="#fff" stroke="#bdd0ef" stroke-width="1.5"/>
+<text x="326" y="514" fill="#122744" font-size="16" font-weight="700" text-anchor="middle">科研 Dot 03</text>
+<text x="326" y="538" fill="#526682" font-size="14" font-weight="500" text-anchor="middle">独立会话</text>
 </g>
 </svg>
