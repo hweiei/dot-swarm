@@ -72,7 +72,7 @@ https://github.com/hweiei/dot-swarm/blob/main/DEPLOY.md
 **生成提示词。** 部署时，主 Dot 会读取下方的[十项技巧](#tips)。有了任务目标，每轮只要对它说这句话。
 
 ```text
-结合我们的小技巧，给我下一轮蜂群主力提示词
+结合我们的小技巧，让主力给我下一轮蜂群主力提示词
 ```
 
 新对话里，附上[本页的小技巧链接](https://github.com/hweiei/dot-swarm/blob/main/README.md#tips)和你的任务目标即可。
