@@ -1,6 +1,6 @@
 # Dot Swarm 操作手册
 
-[项目首页](../README.md) · [配置 Dot 监听](dots.md) · [示例数据](../examples/)
+[项目首页](../README.md) · [自动部署](../DEPLOY.md) · [配置 Dot 监听](dots.md) · [示例数据](../examples/)
 
 从项目根目录执行以下命令。需要 Python 3.10+ 和已登录的 GitHub CLI。
 
