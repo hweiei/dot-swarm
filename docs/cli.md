@@ -37,7 +37,7 @@ python3 dot_swarm.py dispatch local/dispatch.json --repo "$repo" --apply
 python3 dot_swarm.py task cache-02 --repo "$repo"
 ```
 
-3. 节点先把获准共享的证据提交到私有工作仓库默认分支，更新 `local/result.json` 的 commit、path 和 summary。首次发布会创建结果 PR，后续补证使用 `append`，换用新的提交或路径。补证不会单独唤醒主力。
+3. 节点先把获准共享的证据提交到私有工作仓库默认分支，更新 `local/result.json` 的 commit、path 和 summary。首次发布会创建结果 PR，后续补证使用 `append`，每份证据使用新提交。新增文件须在 `results/<节点代号>/` 内。重大补证可单独通知，见下节。
 
 ```bash
 python3 dot_swarm.py result local/result.json --repo "$repo" --apply
@@ -54,10 +54,27 @@ python3 dot_swarm.py finish local/finish.json --repo "$repo" --apply
 
 判断可选 `verify`、`retain`、`reject`、`integrate`，仅记录意见。没有自动合并、部署或执行证据的功能。每一份补证都需要对应判断。任务无结果时也可明确写明取消原因再结束。
 
+## 发布与补证
+
+同一组操作适用于 CLI 和连接器。只对已授权的工作使用写入选项。升级前统一所有参与者的工具版本。旧账本可继续读取，新登记的证据按节点目录隔离并按提交去重。
+
+| 操作 | 输入和行为 |
+| --- | --- |
+| `prior` | 传查询字符串，匹配已复核的问题、摘要、任务号和理由，最多返回八项。派发预览也按问题标识列出历史命中。 |
+| `dispatch` | 可传唯一 `request_id`。用 `relation` 表明 independent、followup、replication 或 replacement。后三者用 `follows` 指定原任务。复验须同问题、同基线并使用空闲节点。替换须先结束原任务。 |
+| `publish` | 传 `id`、`node`、`summary` 和 `files`（文件名到 UTF-8 正文的映射，含 README.md）。主文件记录输入、基线、复验步骤、结果与局限。保存到 `results/<node>/<id>/first/`，登记并通知。补证另给新 `label`。目录已存在时仅允许完全相同的内容恢复未登记的发布。 |
+| `result` / `append` | 自行提交材料时使用。填真实的 `commit`、`path`，其余见[样例](../examples/result.json)。可传 `baseline` 与任务核对。与 publish 二选一。 |
+| `notify_supplement` | 对已入账、尚未复核的补证，传 `id`、`node`、`commit`、`reason`。首次结果须已绑定 PR。若已有发送意图，只返回原通知状态。 |
+| `review` / `finish` | 每份证据按 status 中的摘要值独立复核。真实回调可同时传 `pr`、`event` 绑定对应的接收记录。全部审完后另行结束任务。 |
+
+普通补证只登记。重大补证可在 append 或带新 label 的 publish 中附 `notify_reason`，说明会改变哪项决定。它会使用相同标题、新的指针分支和独立通知键。用实际 PR 号核对，不能只看标题。status 的 `received` 表示任务接收记录，`evidence` 中分别列出每份证据的 PR、回调与复核状态。事件的真实性仍取决于[可信宿主](dots.md#先配路由)。
+
+publish 只收平铺文本文件，支持 md、txt、json、csv、py、cpp、cc、hpp、h，最多 100 个文件、合计 150 万字符。连接器还受单次调用大小限制。发送中断先查状态，已登记的成果只核对原通知。
+
 ## 断线、竞争与边界
 
 - 写入先把任务和通知意图一起提交到 `.swarm/ledger.json`，再从这个提交创建只含一个新增指针文件的 PR。**不要合并通知 PR**。发现远端已前进时，非强制更新会失败，重新读取状态。
-- 看到 `uncertain` 时在 GitHub 按 `dot-swarm/<通知键>` 查找已有 PR，确认后用 `python3 dot_swarm.py reconcile 真实PR号 --repo "$repo" --apply` 补记。若仅分支存在，检查指针后用账本原始标题手动开一次 PR。若连分支都没有，先由中枢核实失败，以明确取消或离线复核处理。无自动重发或恰好一次送达保证。
+- 看到 `uncertain` 时在 GitHub 按 `dot-swarm/<通知键>` 查找已有 PR，确认后用 `python3 dot_swarm.py reconcile 真实PR号 --repo "$repo" --apply` 补记。若仅分支存在或查不到 PR，保留占用，核对发送意图和实际 PR 号，不能仅凭搜索无结果再开一条。无自动重发或恰好一次送达保证。
 - 适合小型互信团队。角色名用于路由，不能证明身份。参与者共享账本可见性。凭据、敏感记录与未授权数据不得进入任务、摘要或 PR。GitHub 的文件身份检查无法替代实验复现。
 - 单账本设计便于审查与迁移，适合短任务描述。大型日志和源码独立归档。账本接近上限时，先收尾并归档，再用新的私有工作仓库继续。
 

@@ -1,8 +1,8 @@
 <h1 align="center">Dot Swarm</h1>
 
 <p align="center">
-  <strong>Asynchronous multi-agent coordination with GitHub pull requests</strong><br>
-  Give the lead a goal. Each Dot works in its own session and sends back evidence as soon as it has a finding.
+  <strong>Talk to one lead. Let independent ChatGPT Dots research in parallel.</strong><br>
+  A private GitHub repository stores assignments and evidence. Pull request events wake the right sessions.
 </p>
 
 <p align="center">
@@ -16,25 +16,27 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="assets/dot-swarm-mobile-en.svg">
-    <img src="assets/dot-swarm-en.svg" width="960" alt="With automatic wake-up, the lead records tasks in a private GitHub repository. A task PR triggers two independent listeners. Amber commits evidence and opens a result PR to wake the lead while Blue keeps working.">
+    <img src="assets/dot-swarm-en.svg" width="1000" alt="One task PR wakes A and B. A returns evidence by opening a result PR. The coordinator wakes and the lead reviews A’s work while B continues.">
   </picture>
 </p>
 
-**The diagram shows automatic wake-up.** The lead sets the research questions. The coordinator checks permissions, records assignments and receives results. An existing swarm reuses its sessions and PR event routes. Without event delivery, each Dot can still check the ledger, pick up its assignment and return evidence during an active session.
+**Dispatch once and review findings as they arrive.** Each Dot keeps its own session, files and experiments. Once connected, the team handles wake-ups and results without your intervention.
 
 <a id="ultra-luna"></a>
 
 ## Everyday use
 
-**Draft the prompt.** Give the lead a goal. Ask it to use the [ten techniques](#tips) and the evidence so far to draft the next assignment. This step only produces text.
+New team? [Connect your Dots](#start) first. Existing teams can start here.
+
+**1. Ask the lead to draft the next prompt.** Add your goal if the lead doesn’t have it yet.
 
 ```text
 Lead, use our prompt techniques to write the next research prompt for the swarm.
 ```
 
-In a new conversation, include your goal and [the techniques](https://github.com/hweiei/dot-swarm/blob/main/docs/english.md#tips).
+The lead uses prior findings and the [ten techniques](#tips) to draft one prompt. No work is dispatched yet.
 
-**If the roles are already assigned, send the prompt straight to the lead.** You can leave the other research sessions in place.
+**2. Send the full prompt back to the lead.** The lead divides the work. The coordinator dispatches one batch and routes results back for review.
 
 <details>
 <summary><strong>Still need to assign Ultra or Luna?</strong></summary>
@@ -55,17 +57,17 @@ Pass “ ” to the lead verbatim.
 
 ## First setup
 
-Choose two independent Dots that can use GitHub and run tools. Send this to the lead Dot, even if you still need a private workspace.
+Choose a lead Dot and at least one independent research Dot. Both hosts must be able to wake existing sessions on GitHub PR-opened events. Send this to the lead only if you are setting up a new connection.
 
 ```text
-Connect the independent Dots I choose. Coordinate from this Dot.
+Connect the independent Dots I choose. Use this Dot as the coordinator.
 Follow this guide and reply in English.
 https://github.com/hweiei/dot-swarm/blob/main/DEPLOY.md
 
-Check the existing workspace, workers and task history first.
-Reuse working connections and avoid duplicate assignments.
-Ask for missing details or permissions together. Tell me which Dots
-receive tasks automatically, which need a manual check, and how you know.
+Reuse existing sessions, private workspaces and event routes.
+Ask for missing details or permissions together. Verify that a task PR
+wakes the worker and a result PR wakes the coordinator for review.
+Use existing records where possible. Report what is verified and any gaps.
 ```
 
 <a id="check"></a>
@@ -73,16 +75,16 @@ receive tasks automatically, which need a manual check, and how you know.
 <details>
 <summary><strong>How do I know the connection works?</strong></summary>
 
-Use existing receipts and review records for connected workers. The first authorized assignment can verify a new connection. Manual checks cannot confirm automatic wake-up.
+The coordinator checks both ends of the same assignment. Existing verified connections need no extra test PR.
 
 | Available record | What it confirms |
 | --- | --- |
 | Task PR | GitHub has the notification. Delivery is still unknown. |
 | Event and task IDs at the worker | The worker received the assignment. Execution is a separate step. |
-| Result PR, evidence revision and review | One round trip is complete. Research may still be in progress. |
-| Automatic triggers at both ends of that round trip | Both sessions woke automatically. |
+| Result PR and native event ID at the coordinator | This result triggered a callback. |
+| Evidence revision and review | The lead has reviewed this finding. |
 
-The host must route PR-opened events to existing sessions. Report any manual intervention. Leave notification PRs unmerged.
+If either event record is missing, report that part of the route as unverified. Leave notification PRs unmerged.
 
 </details>
 
@@ -90,28 +92,28 @@ The host must route PR-opened events to existing sessions. Report any manual int
 
 ## How the protocol works
 
-**One batch, independent results.** The lead checks prior decisions and open tasks before assigning new questions. Each worker takes only its assignment and can return an early finding. Reviewing that finding does not release the worker. The lead closes the task separately.
+**The lead Dot has two roles.** The lead researcher chooses questions and evaluates evidence. The coordinator checks permissions, prevents duplicate work and routes messages. Each remote Dot runs its own research session.
+
+| When | What happens |
+| --- | --- |
+| The lead assigns work | The coordinator records a baseline, budget and acceptance criteria. One task PR wakes multiple Dots by ID. Each receives only its assignment. |
+| A worker reports early | It commits evidence and opens a result PR. The coordinator wakes, checks the revision and passes the finding to the lead. |
+| More evidence arrives | Ordinary updates enter the review queue quietly. A worker can explain how a new finding changes a decision and open a separate result PR. |
+| The lead reviews a finding | The worker can keep going. It becomes available after all evidence is reviewed and the lead explicitly closes the task. |
 
 <details>
-<summary><strong>Dispatch, event routing and evidence tracking</strong></summary>
+<summary><strong>Event routing, idempotent receipt and evidence tracking</strong></summary>
 
-The task ledger in `.swarm/ledger.json` stores assignments, notifications, receipt records and reviews. Each notification PR points to a pinned ledger commit. The lead can still inspect the submitted version after the working files change.
+The private ledger at `.swarm/ledger.json` stores assignments, notices, receipt records and decisions. Each notification PR adds one pointer to a pinned ledger commit. Leave it unmerged.
 
 | Mechanism | Behavior |
 | --- | --- |
-| Batch dispatch | One PR signals a batch of 1–12 assignments within a 230-character title limit. Each task specifies a baseline commit, budget and acceptance criteria. A worker or question ID can have only one open assignment at a time. |
-| Routing and idempotent receipt | `SWARM:amber` addresses a worker. After validating a notification, the receiver records it once per notification key and recipient. Other workers can still receive their own assignments in the batch. |
-| Asynchronous results | `RESULT:amber` alerts the lead to the first result. Additional evidence enters the review queue for the same task without opening another PR. |
-| Evidence provenance | Commit SHA, file path and blob SHA identify the submitted file. Each item requires its own review decision before the task can close and release the worker. |
+| Dispatch and replication | Check prior findings and availability. A batch holds up to 12 assignments within a 230-character title limit. Concurrent replication requires an explicit link to the original task and the same baseline. |
+| Idempotent receipt | A title token such as `SWARM:amber` routes the event. Deduplication by notice and recipient lets different workers accept the same batch independently. |
+| Milestone notifications | The same task can have several PRs with the same `RESULT:amber` title. A task ID and evidence commit identify each finding, with separate PR, callback and review records. |
+| Provenance | Commit SHA, path and blob SHA pin each file. Each review refers to a specific evidence digest. Later additions retain their own history. |
 
-</details>
-
-<details>
-<summary><strong>What if the connection drops during dispatch?</strong></summary>
-
-The lead records the assignment before opening the PR. If delivery is marked <code>uncertain</code>, ask the lead to check the original branch and PR and reconcile the record before retrying. Deduplication cannot guarantee delivery.
-
-Check the ledger when a callback arrives or the lead is ready to make another decision. There is no need to poll or open extra PRs for acknowledgments or progress updates.
+[Technical reference](cli.en.md)
 
 </details>
 
@@ -146,16 +148,16 @@ Adapted from [Lauren Tan (@poteto)](https://x.com/poteto). Quotation marks ident
 ## Common questions
 
 <details>
-<summary><strong>Can I start with a single Dot?</strong></summary>
+<summary><strong>Can I start with one Dot?</strong></summary>
 
-You need at least two independent Dots to share work. Dot Swarm connects existing sessions. It does not create new Dots.
+You need at least two independent Dots. Ultra and Luna are roles within one Dot. Available models depend on the host.
 
 </details>
 
 <details>
-<summary><strong>Do I need to create listeners or send invitations?</strong></summary>
+<summary><strong>What happens if a connection drops?</strong></summary>
 
-Connected Dots need neither step. Automatic wake-up depends on existing event delivery from the host. Otherwise ask the Dot to check the ledger from its session. You may need to relay setup details once if a new worker lacks them and the lead cannot contact it directly.
+The coordinator records intent before sending. If delivery is uncertain, it keeps the worker reserved and checks the original branch and PR. On callbacks and at decision points, it checks for outstanding reviews. Without another event, a missed delivery may remain undetected until the next decision.
 
 </details>
 

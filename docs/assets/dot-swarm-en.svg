@@ -1,57 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="450" viewBox="0 0 960 450" role="img" aria-labelledby="title desc" xml:lang="en">
-  <title id="title">Two-way PR events in Dot Swarm</title>
-  <desc id="desc">The lead records assignments. One task PR in a private repository triggers two listeners. Amber commits evidence and opens a result PR that wakes the lead for review.</desc>
-  <defs>
-    <g id="hub" fill="currentColor"><circle cy="-9" r="4"/><circle cx="-9" cy="7" r="4"/><circle cx="9" cy="7" r="4"/><path d="M0-9V0H-9V7M0 0H9V7" fill="none" stroke="currentColor" stroke-width="2.5"/></g>
-    <g id="repo" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="-10" y="-1" width="20" height="13" rx="3"/><path d="M-6-1v-5a6 6 0 0 1 12 0v5M0 4v4"/></g>
-    <g id="nodes" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="-11" y="-11" width="17" height="16" rx="3"/><path d="M-6 10h13q4 0 4-4V-6"/></g>
-    <g id="bell" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-9 5q2-3 2-8a7 7 0 0 1 14 0q0 5 2 8Z M-2 9q2 3 4 0"/></g>
-  </defs>
-  <rect width="960" height="450" rx="18" fill="#f1f5fb"/>
-  <g font-family="Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
-    <use xlink:href="#hub" transform="translate(36 43)" color="#142237"/><text x="60" y="50" font-size="21" font-weight="700" fill="#142237">Lead Dot</text>
-    <use xlink:href="#repo" transform="translate(369 43)" color="#142237"/><text x="393" y="50" font-size="21" font-weight="700" fill="#142237">Private GitHub repo</text>
-    <use xlink:href="#nodes" transform="translate(705 43)" color="#142237"/><text x="729" y="50" font-size="21" font-weight="700" fill="#142237">Independent Dots</text>
-    <rect x="18" y="79" width="258" height="170" rx="14" fill="#fff" stroke="#cad5e6" stroke-width="1.5"/>
-    <circle cx="46" cy="110" r="13" fill="#214db4"/><text x="41" y="116" font-size="17" font-weight="700" fill="white">1</text>
-    <text x="69" y="117" font-size="20" font-weight="700" fill="#214db4">Lead sets the goal</text>
-    <text x="37" y="150" font-size="17" font-weight="500" fill="#40526c">Set baseline and criteria</text>
-    <path d="M36 165H258" fill="none" stroke="#cad5e6" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
-    <text x="37" y="196" font-size="19" font-weight="700" fill="#142237">Coordinator</text>
-    <text x="37" y="227" font-size="17" font-weight="500" fill="#40526c">Check scope and log tasks</text>
-    <path d="M283 165h40m-8-7 8 7-8 7" fill="none" stroke="#214db4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-    <rect x="332" y="79" width="296" height="170" rx="14" fill="#15243e" stroke="none" stroke-width="1.5"/>
-    <circle cx="360" cy="110" r="13" fill="#214db4"/><text x="355" y="116" font-size="17" font-weight="700" fill="white">2</text>
-    <text x="384" y="117" font-size="21" font-weight="700" fill="#fff">One task PR</text>
-    <text x="351" y="157" font-size="17" font-weight="700" fill="#a5c9ff" font-family="Consolas,monospace">SWARM:amber SWARM:blue</text>
-    <path d="M352 180H608" fill="none" stroke="#415373" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-    <text x="351" y="218" font-size="17" font-weight="500" fill="#e3eaff">Each Dot listens for its ID</text>
-    <path d="M628 165H655V119H677m-7-6 7 6-7 6 M655 165V210H677m-7-6 7 6-7 6" fill="none" stroke="#214db4" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-    <rect x="684" y="79" width="258" height="80" rx="14" fill="#e8efff" stroke="#b7caef" stroke-width="1.5"/>
-    <use xlink:href="#bell" transform="translate(709 104)" color="#214db4"/>
-    <text x="731" y="111" font-size="19" font-weight="700" fill="#214db4">Blue · task B</text>
-    <text x="706" y="141" font-size="17" font-weight="500" fill="#40526c">Wake existing session</text>
-    <rect x="684" y="169" width="258" height="80" rx="14" fill="#e8efff" stroke="#b7caef" stroke-width="1.5"/>
-    <use xlink:href="#bell" transform="translate(709 194)" color="#214db4"/>
-    <text x="731" y="201" font-size="19" font-weight="700" fill="#214db4">Amber · task A</text>
-    <text x="706" y="231" font-size="17" font-weight="500" fill="#40526c">Wake existing session</text>
-    <path d="M812 249v38m-7-7 7 7 7-7" fill="none" stroke="#006b5d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-    <rect x="684" y="297" width="258" height="132" rx="14" fill="#e2f7f2" stroke="#a7dcd1" stroke-width="1.5"/>
-    <circle cx="710" cy="327" r="13" fill="#006b5d"/><text x="705" y="333" font-size="17" font-weight="700" fill="white">3</text>
-    <text x="733" y="334" font-size="20" font-weight="700" fill="#006b5d">Amber reports first</text>
-    <text x="704" y="375" font-size="18" font-weight="500" fill="#40526c">Commit and pin evidence.</text>
-    <text x="704" y="405" font-size="17" font-weight="500" fill="#40526c">Blue keeps working.</text>
-    <path d="M677 363h-40m8-7-8 7 8 7" fill="none" stroke="#006b5d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-    <rect x="332" y="297" width="296" height="132" rx="14" fill="#15243e" stroke="none" stroke-width="1.5"/>
-    <circle cx="360" cy="327" r="13" fill="#006b5d"/><text x="355" y="333" font-size="17" font-weight="700" fill="white">4</text>
-    <text x="384" y="334" font-size="21" font-weight="700" fill="#fff">One result PR</text>
-    <text x="352" y="371" font-size="18" font-weight="700" fill="#7ce5c9" font-family="Consolas,monospace">RESULT:amber</text>
-    <text x="352" y="406" font-size="17" font-weight="500" fill="#e3eaff">Pins Amber’s result record</text>
-    <path d="M324 363h-40m8-7-8 7 8 7" fill="none" stroke="#006b5d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-    <rect x="18" y="297" width="258" height="132" rx="14" fill="#fff" stroke="#cad5e6" stroke-width="1.5"/>
-    <circle cx="46" cy="327" r="13" fill="#006b5d"/><text x="41" y="333" font-size="17" font-weight="700" fill="white">5</text>
-    <text x="69" y="334" font-size="20" font-weight="700" fill="#006b5d">Wake the lead Dot</text>
-    <text x="38" y="375" font-size="18" font-weight="500" fill="#40526c">Verify the source.</text>
-    <text x="38" y="405" font-size="17" font-weight="500" fill="#40526c">Lead reviews and decides.</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="366" viewBox="0 0 1000 366" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">One task PR wakes the team. Findings arrive independently.</title>
+<desc id="desc">A single task PR wakes A and B. A commits its evidence and opens a result PR. The coordinator wakes and the lead reviews A’s finding while B keeps working.</desc>
+<rect x="1" y="1" width="998" height="364" rx="20" fill="#f9fbff" stroke="#dce5f1" stroke-width="2"/>
+<g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="12" y="129" width="976" height="110" rx="10" fill="#f0f5fc"/>
+<path d="M175 22V344" fill="none" stroke="#dce5f1" stroke-width="1.5"/>
+<circle cx="43" cy="75" r="16" fill="#122744" stroke="#122744" stroke-width="0"/>
+<path d="M43 70v5h-7v5m7-5h7v5" fill="none" stroke="white" stroke-width="1.8"/>
+<circle cx="43" cy="69" r="2.5" fill="white" stroke="white" stroke-width="0"/>
+<circle cx="36" cy="81" r="2.5" fill="white" stroke="white" stroke-width="0"/>
+<circle cx="50" cy="81" r="2.5" fill="white" stroke="white" stroke-width="0"/>
+<text x="68" y="82" fill="#122744" font-size="20" font-weight="700" text-anchor="start">Lead Dot</text>
+<circle cx="43" cy="184" r="16" fill="#e0ebff" stroke="#e0ebff" stroke-width="0"/>
+<text x="43" y="190" fill="#2057d8" font-size="17" font-weight="700" text-anchor="middle">A</text>
+<text x="68" y="191" fill="#122744" font-size="20" font-weight="700" text-anchor="start">Worker</text>
+<circle cx="43" cy="293" r="16" fill="#e0ebff" stroke="#e0ebff" stroke-width="0"/>
+<text x="43" y="299" fill="#2057d8" font-size="17" font-weight="700" text-anchor="middle">B</text>
+<text x="68" y="300" fill="#122744" font-size="20" font-weight="700" text-anchor="start">Worker</text>
+<path d="M210 75H956M210 184H956M210 293H956" fill="none" stroke="#d5dfed" stroke-width="2" stroke-dasharray="5 8"/>
+<path d="M220 75H304Q335 75 335 106V264Q335 293 364 293H427" fill="none" stroke="#2057d8" stroke-width="5"/>
+<path d="M335 155Q335 184 364 184H427" fill="none" stroke="#2057d8" stroke-width="5"/>
+<circle cx="220" cy="75" r="11" fill="#fff" stroke="#2057d8" stroke-width="4"/>
+<circle cx="220" cy="75" r="4" fill="#2057d8" stroke="#2057d8" stroke-width="0"/>
+<rect x="194" y="14" width="148" height="40" rx="20" fill="#e0ebff"/>
+<path d="M213 30v10 M224 39v-7q0-4-4-4h-2m3-3-3 3 3 3" fill="none" stroke="#2057d8" stroke-width="2"/>
+<circle cx="213" cy="28" r="2" fill="white" stroke="#2057d8" stroke-width="2"/>
+<circle cx="213" cy="40" r="2" fill="white" stroke="#2057d8" stroke-width="2"/>
+<circle cx="224" cy="40" r="2" fill="white" stroke="#2057d8" stroke-width="2"/>
+<text x="281" y="41" fill="#2057d8" font-size="19" font-weight="700" text-anchor="middle">Task PR</text>
+<text x="264" y="112" fill="#526682" font-size="17" font-weight="500" text-anchor="middle">Batch dispatch</text>
+<text x="510" y="53" fill="#526682" font-size="18" font-weight="500" text-anchor="middle">Lead keeps working</text>
+<path d="M402 177l8 7-8 7" fill="none" stroke="#2057d8" stroke-width="4"/>
+<path d="M427 184H622" fill="none" stroke="#2057d8" stroke-width="5"/>
+<circle cx="432" cy="184" r="11" fill="#fff" stroke="#2057d8" stroke-width="4"/>
+<circle cx="432" cy="184" r="4" fill="#2057d8" stroke="#2057d8" stroke-width="0"/>
+<text x="432" y="161" fill="#2057d8" font-size="19" font-weight="700" text-anchor="middle">Auto-wake</text>
+<text x="523" y="218" fill="#526682" font-size="17" font-weight="500" text-anchor="middle">Independent work</text>
+<path d="M402 286l8 7-8 7" fill="none" stroke="#2057d8" stroke-width="4"/>
+<path d="M427 293H622" fill="none" stroke="#2057d8" stroke-width="5"/>
+<circle cx="432" cy="293" r="11" fill="#fff" stroke="#2057d8" stroke-width="4"/>
+<circle cx="432" cy="293" r="4" fill="#2057d8" stroke="#2057d8" stroke-width="0"/>
+<text x="432" y="270" fill="#2057d8" font-size="19" font-weight="700" text-anchor="middle">Auto-wake</text>
+<text x="523" y="327" fill="#526682" font-size="17" font-weight="500" text-anchor="middle">Independent work</text>
+<path d="M622 184H670Q700 184 700 154V105Q700 75 730 75H809" fill="none" stroke="#007562" stroke-width="5"/>
+<circle cx="622" cy="184" r="11" fill="#fff" stroke="#007562" stroke-width="4"/>
+<circle cx="622" cy="184" r="4" fill="#007562" stroke="#007562" stroke-width="0"/>
+<text x="610" y="161" fill="#007562" font-size="19" font-weight="700" text-anchor="middle">Evidence</text>
+<rect x="628" y="100" width="148" height="40" rx="20" fill="#daf7ed"/>
+<path d="M647 116v10 M658 125v-7q0-4-4-4h-2m3-3-3 3 3 3" fill="none" stroke="#007562" stroke-width="2"/>
+<circle cx="647" cy="114" r="2" fill="white" stroke="#007562" stroke-width="2"/>
+<circle cx="647" cy="126" r="2" fill="white" stroke="#007562" stroke-width="2"/>
+<circle cx="658" cy="126" r="2" fill="white" stroke="#007562" stroke-width="2"/>
+<text x="715" y="127" fill="#007562" font-size="19" font-weight="700" text-anchor="middle">Result PR</text>
+<path d="M799 68l8 7-8 7" fill="none" stroke="#007562" stroke-width="4"/>
+<circle cx="828" cy="75" r="11" fill="#fff" stroke="#007562" stroke-width="4"/>
+<circle cx="828" cy="75" r="4" fill="#007562" stroke="#007562" stroke-width="0"/>
+<text x="877" y="48" fill="#007562" font-size="19" font-weight="700" text-anchor="middle">Coordinator wakes</text>
+<text x="876" y="107" fill="#122744" font-size="18" font-weight="600" text-anchor="middle">Lead reviews A’s work</text>
+<path d="M622 293H762" fill="none" stroke="#2057d8" stroke-width="5"/>
+<path d="M762 293H953" fill="none" stroke="#2057d8" stroke-width="5" stroke-dasharray="7 10"/>
+<path d="M945 286l8 7-8 7" fill="none" stroke="#2057d8" stroke-width="4"/>
+<text x="847" y="270" fill="#2057d8" font-size="19" font-weight="700" text-anchor="middle">B keeps working</text>
+</g>
 </svg>

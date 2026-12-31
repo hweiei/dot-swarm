@@ -34,7 +34,17 @@ python3 dot_swarm.py finish local/finish.json --repo "$repo"
 
 Configure PR opened events in the agent host. Match whole tokens such as `SWARM:blue` for workers and the `RESULT:` prefix for the coordinator. Verify the sender, repository, target branch and head against trusted event metadata. Only record real event IDs. Without an event source use manual inspection. The toolkit does not start agents or install listeners.
 
-Workers commit evidence to the private default branch before publishing. Use `append` for additional evidence without a new PR. Copy each unreviewed digest from status into the review file. Decisions are verify, retain, reject or integrate. Finish releases a worker. No action automatically runs a payload or merges a PR.
+Workers commit evidence to the private default branch before publishing. Use a fresh commit per finding under `results/<node>/`. Ordinary `append` calls stay quiet. Copy each unreviewed digest from status into the review file. Decisions are verify, retain, reject or integrate. Finish releases a worker. No action automatically runs a payload or merges a PR.
+
+## Evidence and follow-up work
+
+Upgrade participants together before sending milestone PRs. Existing ledgers remain readable.
+
+- Use `prior` with a query string to retrieve reviewed work. Dispatch previews include prior matches. An optional `request_id` must be unique. Use `relation` to declare independent, followup, replication or replacement. Link the last three via `follows`. Replication uses the same question and baseline on a free worker. Close a task before replacing it.
+- To submit files directly, use `publish` with id, node, summary and a files map including README.md. Use a fresh label for each supplement. Each folder holds up to 100 flat text files totaling at most 1.5 million characters. The connector has a smaller input limit. For files already committed, use result or append instead.
+- On append or a supplemental publish, set `notify_reason` only when the finding changes a decision. To notify about a previously recorded, unreviewed supplement, use `notify_supplement` with id, node, commit and reason. The initial result PR must already be recorded.
+- The same title can signal different commits. Inspect by PR number. Status tracks task receipt and each finding’s PR, callback and review separately. A review may include both pr and event to bind a recorded callback to the exact evidence.
+- Where available, pass trusted PR metadata in the receive input’s `source` object with repository, action, base, head (full SHA), title and pr. The host must authenticate the event and sender even when it supplies these fields.
 
 ## Recover an interrupted dispatch
 
