@@ -58,9 +58,11 @@ https://github.com/hweiei/dot-swarm/blob/main/DEPLOY.md
 结合我们刚才的讨论，帮我写好下一轮可以直接发给主力蜂群的提示词。
 ```
 
-**2. 复制生成的完整提示词，粘贴给负责派发的 Dot。** 它按这轮的目标安排 **Ultra 主研、Luna 陪跑**。下一轮有了新进展，再用同一句话生成新的提示词。
+**2. 把生成的提示词粘贴到下面的引号里，整句发给负责派发的 Dot。**
 
-还没约定模型分工？[复制带 Ultra 和 Luna 分工的版本](docs/ultra-luna.md#roles)
+```text
+请实际派发 GPT-6.2 Astra Ultra 做主力，传话“”，另派 GPT-6 Luna Low 陪跑。
+```
 
 <a id="check"></a>
 
