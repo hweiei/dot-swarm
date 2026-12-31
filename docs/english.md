@@ -16,36 +16,37 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="assets/dot-swarm-mobile-en.svg">
-    <img src="assets/dot-swarm-en.svg" width="820" alt="One task PR reaches Amber and Blue. Amber sends a result PR for review while Blue continues working.">
+    <img src="assets/dot-swarm-en.svg" width="960" alt="The lead records tasks in a private GitHub repository. A task PR triggers two independent listeners. Amber commits evidence and opens a result PR to wake the lead while Blue keeps working.">
   </picture>
 </p>
 
-Blue arrows show **task dispatch**. One pull request (PR) notifies both workers. The green arrow shows **a result coming back**. The lead can review Amber’s evidence while Blue is still working. Leave notification PRs unmerged.
+**The ledger holds assignments. PRs carry notifications. Host listeners wake sessions.** Within the lead Dot, the lead researcher sets the questions and the coordinator records assignments and handles notifications. Each remote Dot checks its own assignment. The first Dot with a finding commits the evidence and opens a result PR so the lead can review it immediately.
 
 <a id="start"></a>
 
-## Connect your first worker
+## Connect two Dots
 
-Start with **one lead Dot and one independent worker Dot**. Both need to run tools and have read and write access to files and PRs in the same private GitHub repository. Automatic wake-up requires each host to route PR-opened events to the right session.
+Choose **two existing, independent Dots**. One coordinates the swarm and the other works on research. Both need to run tools and read and write files and PRs in the same private GitHub repository. Automatic wake-up requires each host to route PR-opened events to the right session.
 
-**Send this prompt to your lead Dot.** You can start before creating the private workspace.
+**Send this to your lead Dot.** Include a link to your private workspace if you have one. Otherwise, ask the lead to help set one up.
 
 ```text
-Act as my lead Dot. Set up Dot Swarm with one worker I choose.
-Read the deployment guide, follow it, and load the ten prompt
-techniques from the project README. Report back in English.
+Use this Dot as my coordinator and connect one independent Dot I choose.
+Follow this guide and report back in English.
 https://github.com/hweiei/dot-swarm/blob/main/DEPLOY.md
 
-Check existing permissions and listeners. Use a dedicated private
-repository and preserve my projects and existing listeners.
-Ask only for decisions or authorizations that require me.
-If I need to forward an invitation, write it in full.
-Don't ask me to run commands or paste secrets.
+Reuse compatible private workspaces and listeners. Listen for result PRs.
+Prepare a ready-to-send invitation with the workspace, worker ID,
+permissions and instructions to listen for task PRs addressed to that ID.
+If I need to forward it, give me the exact message. Ask only for decisions
+or permissions that require me.
 
-Send a small test to the worker. Have it return its own result.
-Review the evidence, link both PRs, and report whether each session
-woke automatically. If setup is incomplete, tell me where it stopped.
+Wait for the worker to confirm its task listener, then send a small task.
+Have it commit its own evidence and open a result PR. Review the evidence.
+Show me both PR links and the wake-up record at each end. Flag manual steps.
 ```
+
+**If you need to relay the invitation**, send it to the worker and return its setup confirmation to the lead. After both automatic triggers are verified, PR events carry assignments and first results. Leave notification PRs unmerged.
 
 <a id="check"></a>
 
@@ -65,8 +66,7 @@ woke automatically. If setup is incomplete, tell me where it stopped.
 **Draft the prompt.** Give the lead a goal. Ask it to use the [ten techniques](#tips) and the evidence so far to draft the next assignment. This step only produces text.
 
 ```text
-Use our prompt techniques and have the lead write the next research
-prompt for the swarm. Return the prompt without starting the work.
+Lead, use our prompt techniques to write the next research prompt for the swarm.
 ```
 
 In a new conversation, include your goal and [the techniques](https://github.com/hweiei/dot-swarm/blob/main/docs/english.md#tips).
@@ -79,7 +79,7 @@ If there is no supporting agent, assign GPT-6 Luna Low for light support.
 Pass “ ” to the lead verbatim.
 ```
 
-Model selection happens **inside one Dot** and depends on its host. Cross-Dot assignments use worker IDs. Remote workers keep their own models, sessions and environments.
+**Each Dot manages its own research session.** The task PR addresses a worker by ID. In the [Ultra and Luna setup](dots.md#worker-roles), that Dot hands the research to its own Ultra agent and uses Luna for light support. Model availability depends on each host.
 
 <a id="protocol"></a>
 
