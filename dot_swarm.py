@@ -30,6 +30,47 @@ def initial():
     return {"version": 1, "tasks": {}, "notices": {}, "events": {}}
 
 
+def evidence_key(item):
+    return item["id"] + ":" + item["commit"]
+
+
+def result_notice(item, first):
+    # The routing title stays stable. Each milestone has its own outbox.
+    key = "result-" + item["id"]
+    return key if first else key + "-" + item["commit"]
+
+
+def prior(state, query):
+    """Return reviewed observations only, including closed assignments."""
+    terms = set(re.findall(r"[\w-]+", query.casefold()))
+    hits = []
+    for task in state["tasks"].values():
+        brief = task["brief"]
+        evidence = {digest(e): e for e in task["evidence"]}
+        for review in task["reviews"]:
+            item = evidence[review["evidence"]]
+            fields = (brief["question"], item["summary"], review["reason"], brief["id"])
+            line = " ".join(fields).casefold()
+            matched = sorted(t for t in terms if t in line)
+            if matched:
+                hits.append(dict(id=brief["id"], baseline=brief["baseline"], question=brief["question"],
+                                 summary=item["summary"], decision=review["decision"],
+                                 reason=review["reason"], evidence=review["evidence"], hits=matched))
+    return sorted(hits, key=lambda x: -len(x["hits"]))[:8]
+
+
+def supplement(state, data):
+    task = state["tasks"][data["id"]]
+    require(task["brief"]["node"] == data["node"], "wrong node")
+    matches = [e for e in task["evidence"] if e["commit"] == data["commit"]]
+    require(len(matches) == 1 and matches[0] != task["evidence"][0],
+            "expected one supplemental evidence commit")
+    reason = data.get("reason")
+    require(isinstance(reason, str) and reason.strip() and len(reason) <= 2000,
+            "describe the decision impact")
+    return matches[0]
+
+
 def change(old, action, data):
     """Pure transitions. Failure never mutates the input snapshot."""
     state = deepcopy(old)
@@ -46,14 +87,29 @@ def change(old, action, data):
             key = item["id"]
             require(key not in tasks, "duplicate task")
             require(re.fullmatch(SHA, item["baseline"]), "pin a full baseline commit")
-            if "follows" in item:
-                require(item["follows"] in tasks, "unknown predecessor")
+            relation = item.get("relation", "followup" if "follows" in item else "independent")
+            require(relation in ("independent", "followup", "replacement", "replication"),
+                    "invalid task relation")
+            if relation != "independent" or "follows" in item:
+                require(item.get("follows") in tasks, "unknown predecessor")
+                parent = tasks[item["follows"]]
+                if relation == "replacement":
+                    require(parent["finished"], "close the original task first")
+                if relation == "replication":
+                    require(all(item[k] == parent["brief"][k] for k in ("question", "baseline")),
+                            "replication needs the same question and baseline")
+            if "request_id" in item:
+                require(isinstance(item["request_id"], str) and item["request_id"].strip()
+                        and all(o["brief"].get("request_id") != item["request_id"]
+                                for o in tasks.values()), "duplicate or empty request")
             for other in tasks.values():
                 if other["finished"]:
                     continue
                 brief = other["brief"]
                 require(item["node"] != brief["node"], "node occupied")
-                require(item["question"] != brief["question"], "duplicate active question")
+                require(item["question"] != brief["question"] or
+                        (relation == "replication" and item["follows"] == brief["id"]),
+                        "duplicate active question")
             tasks[key] = dict(brief=item, evidence=[], reviews=[], finished=False)
         notice = "task-" + digest(data)[:24]
         title = " ".join("SWARM:" + x["node"] for x in data)
@@ -65,19 +121,39 @@ def change(old, action, data):
         task = tasks[key]
         require(not task["finished"], "task closed")
         evidence = task["evidence"]
-        if action in ("result", "append"):
+        if action == "notify_supplement":
+            item = supplement(state, data)
+            notice = result_notice(item, False)
+            require(notice not in state["notices"], "notification already reserved")
+            require("pr" in state["notices"][result_notice(item, True)],
+                    "reconcile the first result before notifying")
+            require(not any(r["evidence"] == digest(item) for r in task["reviews"]),
+                    "already reviewed")
+            state["notices"][notice] = dict(
+                title="RESULT:" + data["node"] + " | " + key, ids=[key],
+                payload=digest(item), evidence_key=evidence_key(item),
+                kind="supplemental_milestone", reason=data["reason"])
+        elif action in ("result", "append"):
             require(task["brief"]["node"] == data["node"], "wrong node")
+            require(data.get("baseline", task["brief"]["baseline"]) == task["brief"]["baseline"],
+                    "wrong baseline")
             require(bool(evidence) == (action == "append"), "check result vs append")
             require(re.fullmatch(SHA, data["commit"]), "pin a full evidence commit")
             path = data["path"]
             require(re.fullmatch(r"[\w./-]+", path) and
                     all(p not in ("", ".", "..") for p in path.split("/")), "unsafe path")
             require(data["summary"].strip(), "empty result")
-            require(not any(x["commit"] == data["commit"] and x["path"] == path
-                            for x in evidence), "already published")
+            require(path.startswith("results/" + data["node"] + "/"), "outside node directory")
+            require(not any(x["commit"] == data["commit"] for x in evidence), "already published")
+            if "notify_reason" in data:
+                require(action == "append", "first result already notifies")
+                data = data.copy()
+                reason = data.pop("notify_reason")
+                evidence.append(data)
+                return change(state, "notify_supplement", dict(data, reason=reason))
             evidence.append(data)
             if action == "result":
-                notice = "result-" + key
+                notice = result_notice(data, True)
                 title = "RESULT:" + data["node"] + " | " + key
                 ids = [key]
         elif action == "review":
@@ -86,6 +162,14 @@ def change(old, action, data):
                     "already reviewed")
             require(data["decision"] in ("verify", "retain", "reject", "integrate")
                     and data["reason"].strip(), "missing decision or reason")
+            if "event" in data or "pr" in data:
+                require(isinstance(data.get("event"), str) and data["event"].strip() and
+                        type(data.get("pr")) is int and any(
+                            n.startswith("result-") and info["ids"] == [key] and
+                            info.get("pr") == data["pr"] and info["payload"] == data["evidence"]
+                            and state["events"].get(n + "/main") == data["event"]
+                            for n, info in state["notices"].items()),
+                        "event does not match this evidence")
             task["reviews"].append(data)
         elif action == "finish":
             require(data["reason"].strip(), "give a reason")
@@ -94,7 +178,7 @@ def change(old, action, data):
             task["reason"] = data["reason"]
         else:
             raise ValueError("unknown operation")
-    if notice:
+    if notice and action != "notify_supplement":
         state["notices"][notice] = dict(title=title, ids=ids, payload=digest(data))
     require(len(dump(state).encode()) < 700000, "archive this ledger before continuing")
     return state, notice
@@ -104,10 +188,21 @@ def board(state):
     for key, t in state["tasks"].items():
         reviewed = {r["evidence"] for r in t["reviews"]}
         pending = [digest(x) for x in t["evidence"] if digest(x) not in reviewed]
+        notices = {n: a for n, a in state["notices"].items() if key in a["ids"]}
+        received = any(n.startswith("task-") and n + "/" + t["brief"]["node"] in state["events"]
+                       for n in notices)
+        results = {a["payload"]: (n, a) for n, a in notices.items() if n.startswith("result-")}
+        items = []
+        for item in t["evidence"]:
+            token = digest(item)
+            name, notice = results.get(token, ("", {}))
+            items.append(dict(evidence=token, evidence_key=evidence_key(item),
+                              reviewed=token in reviewed, notification=name or None,
+                              pr=notice.get("pr"), callback=name + "/main" in state["events"]))
         yield dict(id=key, node=t["brief"]["node"], question=t["brief"]["question"],
+                   received=received, evidence=items,
                    occupied=not t["finished"], unreviewed=pending,
-                   notifications={n: a.get("pr", "uncertain") for n, a in
-                                  state["notices"].items() if key in a["ids"]})
+                   notifications={n: a.get("pr", "uncertain") for n, a in notices.items()})
 
 
 class Hub:
@@ -150,18 +245,41 @@ class Hub:
         require(state["version"] == 1, "unknown version")
         return state
 
-    def commit(self, pin, path, value):
+    def commit_files(self, pin, files, message):
         tree = self.api("/git/commits/" + pin)["tree"]["sha"]
         new = self.api("/git/trees", dict(base_tree=tree, tree=[
-            dict(path=path, mode="100644", type="blob", content=dump(value))]))
-        return self.api("/git/commits", dict(message="dot-swarm " + path,
+            dict(path=p, mode="100644", type="blob", content=s) for p, s in files.items()]))
+        return self.api("/git/commits", dict(message=message,
                         tree=new["sha"], parents=[pin]))["sha"]
 
-    def save(self, pin, state):
-        new = self.commit(pin, LEDGER, state)
+    def commit(self, pin, path, value):
+        return self.commit_files(pin, {path: dump(value)}, "dot-swarm " + path)
+
+    def advance(self, new):
         # Sibling commits cannot fast-forward each other. Losing writers reload.
         self.api("/git/refs/heads/" + self.base, dict(sha=new, force=False), "PATCH")
         return new
+
+    def save(self, pin, state):
+        return self.advance(self.commit(pin, LEDGER, state))
+
+    def bundle(self, pin, folder, files, apply):
+        root = self.api("/git/commits/" + pin)["tree"]["sha"]
+        tree = self.api("/git/trees/" + root + "?recursive=1")
+        require(not tree["truncated"], "incomplete repository tree")
+        existing = {}
+        for entry in tree["tree"]:
+            path = entry["path"]
+            if folder.startswith(path + "/") or path == folder:
+                require(entry["type"] == "tree", "invalid evidence directory")
+            if path.startswith(folder + "/"):
+                require(entry["mode"] == "100644", "unexpected file type")
+                existing[path] = entry["sha"]
+        if existing:
+            require(existing == {p: blob_id(s) for p, s in files.items()}, "bundle conflict")
+            return pin
+        if apply:
+            return self.advance(self.commit_files(pin, files, "dot-swarm evidence " + folder))
 
     def evidence(self, data, pin):
         sha = data["commit"]
@@ -179,11 +297,16 @@ class Hub:
         return self.api("/pulls", dict(base=self.base, head=branch,
                                        title=item["title"], body=body))["number"]
 
-    def inspect(self, number, state):
+    def inspect(self, number, state, current, event=None):
         pr = self.api(f"/pulls/{int(number)}")
         head = pr["head"]
         require(head["repo"]["full_name"] == self.repo and
-                pr["base"]["ref"] == self.base, "unexpected origin")
+                pr["base"]["ref"] == self.base and pr["merged"] is False, "unexpected origin")
+        if event is not None:
+            require(event.get("repository") == self.repo and event.get("action") == "opened"
+                    and event.get("base") == self.base and event.get("head") == head["sha"]
+                    and event.get("title") == pr["title"] and event.get("pr") == number,
+                    "event does not match PR")
         key = head["ref"].removeprefix("dot-swarm/")
         item = state["notices"][key]
         require(head["ref"] == "dot-swarm/" + key and pr["title"] == item["title"]
@@ -198,15 +321,61 @@ class Hub:
         require(re.fullmatch(SHA, pin) and signal["key"] == key, "invalid pointer")
         require([p["sha"] for p in self.api("/git/commits/" + head["sha"])["parents"]]
                 == [pin], "unexpected parent")
-        original = self.read(pin, LEDGER)["notices"][key]
+        require(self.api(f"/compare/{pin}...{current}")["status"] in ("ahead", "identical"),
+                "ledger pointer outside default branch")
+        snapshot = self.read(pin, LEDGER)
+        original = snapshot["notices"][key]
         require(original == {k: v for k, v in item.items() if k != "pr"}, "notice drift")
-        tasks = [state["tasks"][i] for i in item["ids"]]
-        data = ([t["brief"] for t in tasks] if key.startswith("task-")
-                else tasks[0]["evidence"][0])
-        require(digest(data) == item["payload"], "payload drift")
-        require(key.startswith("task-") or self.evidence(data, pin) == data["blob"],
-                "evidence drift")
+        def resolve(ledger):
+            tasks = [ledger["tasks"][i] for i in item["ids"]]
+            if key.startswith("task-"):
+                return [t["brief"] for t in tasks]
+            evidence = tasks[0]["evidence"]
+            if item.get("kind") == "supplemental_milestone":
+                matches = [e for e in evidence[1:] if evidence_key(e) == item["evidence_key"]]
+                require(len(matches) == 1 and result_notice(matches[0], False) == key,
+                        "supplement missing or ambiguous")
+                return matches[0]
+            return evidence[0]
+
+        data = resolve(snapshot)
+        require(digest(data) == item["payload"] == digest(resolve(state)), "payload drift")
+        if key.startswith("result-"):
+            require(self.evidence(data, pin) == data["blob"], "evidence drift")
         return key, data
+
+
+def blob_id(text):
+    raw = text.encode("utf-8")
+    return hashlib.sha1(b"blob %d\0" % len(raw) + raw).hexdigest()
+
+
+def publish(hub, pin, state, data, apply):
+    """Save a new, immutable directory, then register its pinned README."""
+    files = data["files"]
+    require(isinstance(files, dict) and "README.md" in files and len(files) <= 100,
+            "include README.md and up to 99 supporting files")
+    require(all(re.fullmatch(r"[\w-][\w.-]*\.(md|txt|json|csv|py|cpp|cc|hpp|h)", k)
+                and isinstance(v, str) for k, v in files.items()), "expected flat text files")
+    require(files["README.md"].strip() and sum(len(s) for s in files.values()) <= 1500000,
+            "empty README or oversized bundle")
+    label = data.get("label", "first")
+    require(re.fullmatch(ID, label), "invalid bundle label")
+    folder = f'results/{data["node"]}/{data["id"]}/{label}'
+    task = state["tasks"][data["id"]]
+    action = "result" if label == "first" else "append"
+    receipt = {k: v for k, v in data.items() if k not in ("files", "label")}
+    receipt.update(path=folder + "/README.md", commit="0" * 40, blob=blob_id(files["README.md"]))
+    require(not any(e["path"] == receipt["path"] for e in task["evidence"]),
+            "bundle already registered, check status")
+    change(state, action, receipt)  # Validate the whole operation before writing any files.
+    paths = {folder + "/" + k: v for k, v in files.items()}
+    head = hub.bundle(pin, folder, paths, apply)
+    if not apply:
+        return dict(preview=True, files=list(paths), notify=action == "result" or "notify_reason" in data)
+    receipt["commit"] = head
+    result = run(hub, action, receipt, True)
+    return dict(result, evidence_commit=head, path=receipt["path"])
 
 
 def run(hub, action, data, apply=False):
@@ -216,11 +385,19 @@ def run(hub, action, data, apply=False):
         return {"pin": pin, "rows": list(board(state))}
     if action == "task":
         return state["tasks"][data]
+    if action == "prior":
+        return {"pin": pin, "matches": prior(state, data)}
+    if action == "publish":
+        return publish(hub, pin, state, data, apply)
     if action in ("inspect", "reconcile", "receive"):
         number = int(data["pr"])
-        key, payload = hub.inspect(number, state)
+        event = data.get("source") if action == "receive" else None
+        key, payload = hub.inspect(number, state, pin, event)
         record = state["notices"][key]
         result = {"key": key, "payload": payload, "pr": number}
+        if key.startswith("result-"):
+            result.update(evidence=record["payload"], evidence_key=evidence_key(payload),
+                          kind=record.get("kind", "result"), reason=record.get("reason"))
         if action == "inspect":
             return result
         if action == "receive":
@@ -249,14 +426,34 @@ def run(hub, action, data, apply=False):
             hub.save(pin, state)
         return dict(result, applied=apply)
 
+    if action == "notify_supplement" or (action == "append" and "notify_reason" in data):
+        key = result_notice(data, False)
+        if key in state["notices"]:
+            request = data if action == "notify_supplement" else dict(data, reason=data["notify_reason"])
+            item = supplement(state, request)
+            notice = state["notices"][key]
+            require(notice["reason"] == request["reason"] and notice["payload"] == digest(item),
+                    "conflicting notification")
+            if action == "append":
+                proposed = {k: v for k, v in data.items() if k != "notify_reason"}
+                require(dict(proposed, blob=item["blob"]) == item, "conflicting evidence")
+            return dict(key=key, pr=notice.get("pr"), evidence=notice["payload"],
+                        status="already_recorded" if "pr" in notice else "uncertain")
+        if action == "notify_supplement":
+            item = supplement(state, data)
+            require(hub.evidence(item, pin) == item["blob"], "evidence drift")
     if action in ("append", "result"):
         change(state, action, data)
         data = dict(data)
-        data["blob"] = hub.evidence(data, pin)
+        actual = hub.evidence(data, pin)
+        require(data.get("blob", actual) == actual, "evidence blob mismatch")
+        data["blob"] = actual
     new, key = change(state, action, data)
     if not apply:
-        return {"preview": True, "pin": pin, "notice": new["notices"].get(key),
-                "rows": list(board(new))}
+        preview = dict(preview=True, pin=pin, notice=new["notices"].get(key), rows=list(board(new)))
+        if action == "dispatch":
+            preview["prior"] = {t["id"]: prior(state, t["question"]) for t in data}
+        return preview
     reserved = hub.save(pin, new)
     if key is None:
         return {"commit": reserved}
@@ -267,7 +464,8 @@ def run(hub, action, data, apply=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices="dispatch result append inspect receive reconcile review finish status task demo".split())
+    parser.add_argument("action", choices=("dispatch publish result append notify_supplement inspect "
+                                          "receive reconcile review finish status task prior demo").split())
     parser.add_argument("input", nargs="?", help="JSON file, task ID, or PR number")
     parser.add_argument("--repo", help="private owner/repo")
     parser.add_argument("--apply", action="store_true", help="actually write to GitHub")
@@ -285,7 +483,7 @@ def main():
     data = args.input
     if args.action in ("inspect", "reconcile"):
         data = {"pr": int(data)}
-    elif args.action not in ("status", "task"):
+    elif args.action not in ("status", "task", "prior"):
         data = json.loads(Path(data).read_text(encoding="utf-8"))
     print(dump(run(Hub(args.repo), args.action, data, args.apply)))
 

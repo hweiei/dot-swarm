@@ -27,7 +27,10 @@
         return {object: {sha: expected}}
       }
       if (path.startsWith("/git/trees/")) {
-        return {truncated: x.truncated, tree: x.tree.filter(f => f.path === ".swarm")}
+        const folder = path.endsWith("?recursive=1")
+          ? "results/" + data.node + "/" + data.id + "/" + (data.label ?? "first") : ".swarm"
+        return {truncated: x.truncated, tree: x.tree.filter(f =>
+          f.path === folder || folder.startsWith(f.path + "/") || f.path.startsWith(folder + "/"))}
       }
       if (path.startsWith("/compare/")) return {status: x.status}
       if (path.startsWith("/contents/")) {
@@ -37,7 +40,7 @@
       if (path.startsWith("/git/commits/")) return {parents:x.parents, tree:x.tree}
       if (path.endsWith("/files")) return x.map(f => ({filename:f.filename, status:f.status}))
       return {head:{sha:x.head.sha, ref:x.head.ref, repo:{full_name:x.head.repo.full_name}},
-              base:{ref:x.base.ref}, title:x.title, changed_files:x.changed_files}
+              base:{ref:x.base.ref}, title:x.title, changed_files:x.changed_files, merged:x.merged}
     }
     if (apply !== true || !expected) throw Error("write refused")
     if (path === "/git/trees") {
@@ -76,7 +79,7 @@
     if (r.exit_code !== 0) throw Error("bridge.py failed; inspect the ledger before retrying")
     return JSON.parse(r.output)
   })
-  for (let i=0; i<48; i++) {
+  for (let i=0; i<64; i++) {
     const x = await step({repo, action, data, apply, replies})
     if ("result" in x) return x.result
     replies.push({key:x.key, value:await handle(x.request)})

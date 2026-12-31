@@ -15,8 +15,8 @@ async function mock(name, a) {
   if (name === 'get_repo') return {visibility:'private', repository_full_name:repo, default_branch:'main'}
   if (name === 'create_tree') {
     const sha = oid()
-    const f = a.tree_elements[0]
-    trees[sha] = {...trees[a.base_tree_sha], [f.path]:f.content}
+    trees[sha] = {...trees[a.base_tree_sha],
+      ...Object.fromEntries(a.tree_elements.map(f => [f.path, f.content]))}
     return {sha}
   }
   if (name === 'create_commit') {
@@ -36,7 +36,7 @@ async function mock(name, a) {
   }
   if (name === 'create_pull_request') {
     const number = prs.push({head:{sha:branches[a.head],ref:a.head,repo:{full_name:repo}},
-                           title:a.title, base:{ref:a.base}, changed_files:1})
+                           title:a.title, base:{ref:a.base}, changed_files:1, merged:false})
     return {number}
   }
   assert.equal(name, 'fetch')
@@ -45,6 +45,7 @@ async function mock(name, a) {
   if (path === 'git/ref/heads/main') return send({object:{sha:head}})
   if (path.startsWith('git/commits/')) return send(commits[path.slice(12)])
   if (path.startsWith('git/trees/')) {
+    if (path.endsWith('?recursive=1')) return send({tree:[], truncated:false})
     const t = trees[path.slice(10)]
     return send({tree:t['.swarm/ledger.json'] ? [{path:'.swarm'}] : [], truncated:false})
   }
@@ -60,7 +61,9 @@ async function mock(name, a) {
     return send([{filename:'.signals/' + pr.head.ref.split('/')[1] + '.json',status:'added'}])
   return send(pr)
 }
-const oidBlob = oid()
+const text = read('result').summary
+const oidBlob = require('node:crypto').createHash('sha1')
+  .update('blob ' + Buffer.byteLength(text) + '\0' + text).digest('hex')
 global.tools = {exec_command: async ({cmd}) => ({exit_code:0,output:execFileSync('sh',['-c',cmd]).toString()})}
 const run = (action,data,apply=true) => swarm({repo,action,data,apply}, mock)
 async function test() {
@@ -68,9 +71,21 @@ async function test() {
   assert.equal(prs.length, 0)
   await run('dispatch', read('dispatch'))
   assert.equal((await run('receive',read('receive'))).payload[0].node, 'blue')
-  await run('result', read('result'))
+  const {id,node,summary} = read('result')
+  await run('publish', {id,node,summary,files:{'README.md':summary,'proof.txt':'proof'}})
   assert.equal((await run('inspect',{pr:2},false)).payload.blob,oidBlob)
   assert.equal(prs.length,2)
+  const more = {...read('result'),commit:'d'.repeat(40),notify_reason:'Changes the decision'}
+  await run('append',more)
+  assert.equal(prs.length,3)
+  assert.equal(prs[1].title,prs[2].title)
+  const source = {repository:repo,action:'opened',base:'main',head:prs[2].head.sha,
+                  title:prs[2].title,pr:3}
+  const received = await run('receive',{actor:'main',event:'realistic-test-id',pr:3,source})
+  assert.equal(received.payload.commit,more.commit)
+  assert.equal(received.kind,'supplemental_milestone')
+  assert.equal((await run('append',more)).status,'already_recorded')
+  assert.equal(prs.length,3)
   console.log('Connector round trip OK')
 }
 test().catch(e => {console.error(e); process.exitCode=1})
