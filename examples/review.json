@@ -1,6 +1,13 @@
 {
-  "decision": "retain",
-  "evidence": "ea1139a66c95995bb40cecebed2d94ff21429b3378ff465454cc47fbc585ec37",
-  "id": "cache-02",
-  "reason": "Preserve the first occurrence in the index."
+  "id": "trial-01",
+  "task_finished": false,
+  "pr": 2,
+  "event_id": "replace-with-registered-delivery",
+  "decision": {
+    "evidence_key": "trial-01:replace-with-full-evidence-commit",
+    "decision": "review_only",
+    "reason": "Replace with independent check and scope.",
+    "callback_received": true,
+    "formal_state_change": false
+  }
 }

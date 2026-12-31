@@ -1,1 +1,5 @@
-{"id":"cache-02","reason":"Counterexample saved for regression tests."}
+{
+  "id": "trial-01",
+  "evidence_key": "trial-01:replace-with-primary-evidence-commit",
+  "reason": "All evidence reviewed. This trial is complete."
+}

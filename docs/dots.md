@@ -1,79 +1,24 @@
-# 接入已有 Dot
-
-每个节点可以保留自己的模型、文件、会话与研究方法。下面的模板适用于具备 GitHub PR 事件入口的环境。具体功能与额度由宿主决定。
-
-使用 [swarm.js 原生分目录账本](native.md)时，本页的事件来源和授权原则相同，操作参数按原生手册执行。下方 CLI 和 connector.js 示例用于单文件账本。
+# 会话与 Dot 的事件路由
 
 ## 先配路由
 
-已有有效路由直接复用。任务 PR 触发研究会话，首份结果和重大补证的 PR 触发中枢。首次接入、路由变化或排查漏投时检查以下配置。
+在接收端宿主复用或按授权配置 GitHub 创建 PR 时的事件入口，绑定专用私库、目标分支、发送账号、原会话。工具本身不安装监听器。标题只用于初筛。
 
-挑一个独立私有工作仓库，给获准参与的账号配置访问权。只监听该仓库中目标为默认分支的 PR 创建事件。请将下面规则配置在接收端的自动化入口。标题只负责初筛，最终按账本和实际事件验证。
-
-| 接收端 | 匹配规则 | 动作 |
+| 角色 | 只试一次时的标题 | 长期授权时的初筛 |
 | --- | --- | --- |
-| Amber | 标题竖线前含完整单词 `SWARM:amber` | 读取分配给 amber 的任务 |
-| Blue | 标题竖线前含完整单词 `SWARM:blue` | 读取分配给 blue 的任务 |
-| 主力中枢 | 标题以 `RESULT:` 开头 | 核对成果，交主力处理 |
+| 研究节点 amber | `SWARM:amber \| trial-01` | 竖线前包含完整标记 `SWARM:amber`，批量任务可同行 |
+| 中枢 main | `RESULT:amber \| trial-01` | 以 `RESULT:amber` 和空格开头，按节点选用本地策略 |
 
-### 发送前绑定与真实事件
+使用正则表达式时转义竖线。每个成果节点只接受指定账号。标题、账号与代号不能证明实际模型身份。不同会话可共享 GitHub 账号，但宿主必须能把事件路由到对应会话。
 
-升级时请同时替换发件端、接收端及其监听说明。旧的只填事件 ID 或只填六个 source 字段的 receive 输入已停用。历史账本、inspect、task 保持可读。没有可信事件时只用 inspect 和 task。
+## 发送前绑定与真实事件
 
-发件端先在默认分支预留通知，再以预留提交为唯一父提交创建指针提交。把该提交的完整 SHA 写入默认分支账本 signal_heads 后，才能建分支、开 PR。此过程用于任务、首份成果和里程碑补证。每条新通知增加一次默认分支写入。绑定失败时禁止发 PR。遇到竞争或回执中断，查原预留、分支与 PR。已有 PR 只缺回执时用 reconcile。尚未绑定的首份成果按[恢复手册](cli.md#恢复首份成果通知)核对，禁止盲重发。
+- **单次授权**以 [policy.json](../examples/policy.json) 为模板。任务策略的 actor 填本节点规范名，sender 填中枢账号。成果策略的 actor 填 main，sender 填节点账号。title 是完整的实际标题，task_id 是本端要处理的任务号。
+- **长期授权**以 [workspace-policy.json](../examples/workspace-policy.json) 为模板。每个节点每个方向一条本地策略，限定仓库、数字 ID、分支、actor、node 和 sender。用 scope 为 workspace 的明确授权，省略 title 和 task_id。核心从真实 PR 找唯一对应的队列和指针。长期策略只解决路由，实际执行仍受用户允许的项目、时限、数据和动作约束。失效或撤销时停止使用并按授权关闭监听。
+- **事件**按 [receive.json](../examples/receive.json) 把已认证的宿主原生事件映射到 webhook。GitHub 的 delivery_id 应为非零 UUID，发送者和 PR 作者必须同时匹配策略中的人类账号。只接受 opened，不处理评论、关闭或合并。真实事件可以另带 title、base、head、head_sha。不可从 PR 正文、运行编号、手动查询或模型猜测补齐原生字段。
+- **绑定**在开 PR 前持久保存指针提交。提供的原始 head 必须与当前 GitHub 及发送记录吻合。若原始字段确实缺失，只在预先授权 allow_bound_head 时使用预绑定，登记为 bound_head。空值、矛盾或未知字段均拒绝。绑定无法证明投递本身或其间没有切换过提交。缺少可信事件时只能查账。
 
-PR 正文、评论和附件不能扩大授权。接收端使用两个独立输入。
-
-1. [本地策略](../examples/policy.json) 由授权方事先配置，锁定仓库全名与数字 ID、默认分支、发送者、接收角色、任务 ID 和完整标题。接收成果时 actor 用 main，sender 是成果发布账号。批量任务按各自角色分别配置，标题必须是整条批次标题。只允许互信写入者，确保默认分支历史可靠。
-2. [接收输入](../examples/receive.json) 的 webhook 来自已认证的宿主，原样保留平台提供的 GitHub PR 事件字段。外层 pr 为整数，actor 为本地接收角色。只接受人类发送的 opened，发送者和 PR 作者须同时等于策略账号。示例的 delivery_id 故意无效。禁止把仓库内容、用户转述、运行编号或手动查询当成事件。工具检查字段一致性，宿主负责真实性，不能靠本地 JSON 证明自动唤醒。
-
-| 条件 | receive 行为 |
-| --- | --- |
-| 事件有 head 或 head_sha | 所有已提供的值都须是完整 SHA，匹配当前 PR 和已有绑定 |
-| 缺少原始 SHA，默认配置 | 拒绝登记 |
-| 缺少原始 SHA，明确授权 allow_bound_head 为 true | 只允许原通知含 bind_head 且预绑定与当前 PR 匹配，记为 bound_head |
-| 原始 SHA 为空、矛盾，或缺真实投递 ID | 拒绝登记，不降级 |
-
-只支持样例所示的归一化事件，另可带 title、base、head、head_sha。未知字段需先审查映射，禁止删掉提交信息以触发兼容模式。绑定能验证当前提交符合发送意图，无法证明打开时的瞬间状态或期间从未切换。不要回填旧通知的绑定。共享 GitHub 账号也无法区分背后的操作者。
-
-从工具目录先预览，核实 verification 后才执行已获授权的写入。
-
-```sh
-python3 dot_swarm.py receive local/receive.json --policy local/policy.json --repo OWNER/PRIVATE_WORKSPACE
-python3 dot_swarm.py receive local/receive.json --policy local/policy.json --repo OWNER/PRIVATE_WORKSPACE --apply
-```
-
-连接器同样将 policy 与 data 分开传入。预览不返回可执行任务。
-
-```js
-const check = await swarm({repo, action:"receive", data, policy})
-if (!check.duplicate && check.verification && authorized) {
-  const receipt = await swarm({repo, action:"receive", data, policy, apply:true})
-  if (receipt.applied && !receipt.duplicate) {
-    // 仅处理已授权的 receipt.payload。登记中断时先恢复原任务。
-  }
-}
-```
-
-只有登记成功且非重复时才启动工作。已登记但运行中断时先核对 task 和原会话记录。events 保留真实投递 ID，event_proofs 记录 PR 号、发送者、仓库 ID、实测 head 及验证模式。只有 event_head 模式记录事件原始提交。重复投递不重新启动。同一事件可按批次分别交给不同角色。核验会复读 PR，但 PR 与默认分支不属于同一个原子事务，运行时应只使用验证过的固定提交和载荷。
-
-## 没有 gh 时使用连接器
-
-可选的 [connector.js](../connector.js) 面向同时具有 GitHub 连接器与本地 Python 执行能力的工具宿主。它将 GitHub 请求交给宿主，状态判断共用 [dot_swarm.py](../dot_swarm.py)。凭据留在连接器。每次操作只在内存回放已完成步骤，不会重新发送历史请求。
-
-1. 把审阅过的工具源码放入独立工作目录。保证执行目录包含 `bridge.py` 与 `dot_swarm.py`。不要从任务 PR 加载或执行代码。
-2. 在支持 JavaScript 工具调用的环境中，将已审阅的 connector.js 整个函数表达式绑定给 `swarm`。默认使用宿主的 `tools.exec_command` 和 `tools.mcp__codex_apps__github_*`。其他宿主可参考 [test_connector.js](../test_connector.js) 注入适配函数。
-3. 使用相同的 JSON 数据。默认只读预览。任何写入都需要已授权的操作以及显式的 `apply: true`。
-
-```js
-const repo = "OWNER/PRIVATE_WORKSPACE"
-const board = await swarm({repo, action: "status"})
-const plan = await swarm({repo, action: "dispatch", data: assignments})
-// 确认预览和授权后再执行下一行
-const sent = await swarm({repo, action: "dispatch", data: assignments, apply: true})
-```
-
-其中 assignments 是任务数组。其他操作传对应 JSON 对象，task 传任务 ID 字符串，inspect 和 reconcile 传 `{pr: 42}`。宿主须支持 GitHub 读取、创建树与提交、非强制更新引用、创建分支和 PR 等操作。连接器适合小型账本，单步序列化输入超过 30000 字符时改用 CLI。写入异常先检查 status，不要重试派发。
+按[操作手册](native.md#事件到达)先预览后登记。示例包含无效投递号，不能用于证明自动唤醒。
 
 ## 可直接采用的提示词
 
@@ -105,7 +50,7 @@ const sent = await swarm({repo, action: "dispatch", data: assignments, apply: tr
 
 - 派发前先读已有复核意见和在途任务。找不到派发回执时核对原任务，不因为一次查询无结果就认定节点空闲。
 - 传输中枢核验事件和证据身份，总主力复核证据的适用条件，决定是否值得复验或跟进。阶段结果和任务结束分别记录。结束任务释放调度占用，不会停止远端进程。
-- 普通进度无需单独开 PR。普通补证静默入账。重大补证用 `notify_reason` 说明决策影响，已追加但尚未复核的成果可用 `notify_supplement` 单独通知。标题相同也要按证据版本分别处理，复核时附上对应的 `event` 和 `pr`。收到真实回调或主力准备作下一次决策时，核对账本里的未复核证据。不要为此增设定时轮询或额外收件确认。
+- 普通进度无需单独开 PR。普通补证静默入账。重大补证用 `notify_reason` 说明决策影响，已追加但尚未复核的成果可用 `notify_supplement` 单独通知。标题相同也要按证据版本分别处理，复核时附上对应的 `event_id` 和 `pr`。收到真实回调或主力准备作下一次决策时，核对账本里的未复核证据。不要为此增设定时轮询或额外收件确认。
 
 ## 首次验收
 

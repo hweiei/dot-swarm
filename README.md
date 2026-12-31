@@ -14,7 +14,7 @@
   <a href="docs/english.md">English</a>
 </p>
 
-**用两个普通 ChatGPT 会话就能开始。** 把 A 当作中枢，把 B 当作研究员。两边都需要 Python 运行环境、同一个专用私库的读写权限，以及通过 GitHub 新建 PR 事件唤醒原会话的能力。[复制第一段提示词开始 →](docs/sessions.md)
+**[从两个普通会话开始 →](docs/sessions.md)** 把第一句话发给 A，再转发两次。需要双方能使用 GitHub 私库，并支持把新 PR 事件送进已有会话。具体能力由助手检查。
 
 <p align="center">
   <picture>
@@ -29,7 +29,10 @@
 
 ## 日常使用
 
-初次使用请先[接入蜂群](#start)。已有蜂群直接沿用。
+接通并授权后，直接告诉主力你想做什么。比如「请两位研究员分别找出这个方案最可能失败的情况，谁先找到反例就先复核。」
+
+<details>
+<summary><strong>想先看分工，再决定是否派发？</strong></summary>
 
 **1. 请总主力写下一轮提示词。** 如果还没给过目标，在这句话后面补上你的目标。
 
@@ -40,6 +43,8 @@
 主力会参考已有成果和[十项英文技巧](#tips)，只生成一段可直接粘贴的提示词。此时还没开始派发。
 
 **2. 把生成的整段提示词发回总主力。** 主力决定分工，中枢把任务一次发出去。节点各自开工，成果自动回传。
+
+</details>
 
 <details>
 <summary><strong>还没指定 Ultra 主力或 Luna 陪跑？</strong></summary>
@@ -59,11 +64,9 @@
 
 ## 首次接入
 
-**普通会话**　按[双会话指南](docs/sessions.md)依次设置 A 和 B，等双方就绪再开任务 PR。
+**普通会话**　[复制第一句话给 A](docs/sessions.md)，让 A 带你接入 B。
 
-**使用 Dot**　[主力与节点操作手册](docs/native.md)支持直接调用 GitHub 连接器，无需本地 Python。已有工作区沿用原账本。
-
-准备一个主 Dot 和至少一个独立研究 Dot。双方所在平台都需要支持 GitHub 新建 PR 事件唤醒已有会话。把下面这段发给主 Dot。
+**使用 Dot**　准备一个主 Dot 和至少一个研究 Dot。把下面这段发给主 Dot。
 
 ```text
 请把我指定的 Dot 接成研究蜂群，由本 Dot 担任中枢。按这份指南完成部署和验证。
@@ -110,7 +113,7 @@ https://github.com/hweiei/dot-swarm/blob/main/DEPLOY.md
 <details>
 <summary><strong>查看技术细节 · 事件路由、幂等接收与证据溯源</strong></summary>
 
-原生 JavaScript 版在 `independent-research/` 分别保存队列、回执、发送意图和复核决定，详见[恢复与核验](docs/native.md)。双会话版私有仓库的 `.swarm/ledger.json` 保存任务、通知、接收记录与复核决定。通知 PR 只新增一个指针文件，指向特定版本的账本，无需合并。
+队列、发送记录、证据和复核决定分开保存在工作私库。PR 只新增一个指向固定提交的文件，保持未合并。[查看操作手册](docs/native.md)
 
 | 机制 | 实现 |
 | --- | --- |
@@ -164,7 +167,7 @@ https://github.com/hweiei/dot-swarm/blob/main/DEPLOY.md
 <details>
 <summary><strong>中途断线，任务会重复派发吗？</strong></summary>
 
-发件端先记录发送意图，再绑定提交、创建 PR。首份成果在绑定前中断时，可以先[预览恢复](docs/cli.md#恢复首份成果通知)。如果发送状态不明，它会核对原分支和 PR，保留节点占用。收到回调或主力准备做下一次决定时，中枢也会检查待复核证据。没有新事件时，漏投可能要到下一个决策点才会被发现。
+先核对原任务。能确认尚未发送时，继续原流程。发送状态不明时，保留占用并查找原 PR，不自动重发。节点失联且尚无成果时，主力可按授权取消。[中断恢复](docs/cli.md#中断恢复)
 
 </details>
 

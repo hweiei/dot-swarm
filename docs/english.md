@@ -58,21 +58,14 @@ Pass “ ” to the lead verbatim.
 
 ## Start with two ordinary ChatGPT chats
 
-Label the chats **A · coordinator** and **B · worker**. Each needs access to the same dedicated private GitHub repository, a compatible runtime, and a host that can route new PR events to that existing chat with a trusted delivery ID. The tools do not install listeners. For an offline test, use the [local demo](cli.en.md#try-it-offline).
-
-Send this to A first.
+Use your usual chat as A and another as B. Send this to A.
 
 ```text
-Use this ordinary chat as main and my second chat as amber for one connection test.
-Follow https://github.com/hweiei/dot-swarm/blob/main/docs/session-setup.md and reply in English.
-Check GitHub identity, access, the dedicated private workspace and event support.
-Pin the toolkit to a single full commit for both chats. Confirm scope and whether
-pre-bound heads are allowed if the host omits the original SHA. Configure this chat's
-result listener first. Give me a complete setup prompt to forward to B.
-Wait for B's readiness report before opening the one authorized task PR.
+Connect my second ChatGPT chat B for one trial. Follow this guide and reply in English.
+https://github.com/hweiei/dot-swarm/blob/main/docs/session-setup.md
 ```
 
-Forward A’s setup prompt to B. Bring the readiness report back to A and ask it to start the test. For a sample task ID of `trial-01`, B listens for `^SWARM:amber \| trial-01$` and A listens for `^RESULT:amber \| trial-01$`. Scope each listener to the repository and expected author. Only an authenticated human PR-opened event can start work. Keep notification PRs unmerged.
+Forward the block from A to B and send B’s reply back to A unchanged. Both need private GitHub access and a host that routes authenticated PR-opened events to existing chats. Once ongoing collaboration is authorized and verified, send your goals to A.
 
 <a id="start"></a>
 
@@ -127,16 +120,14 @@ If either event record is missing, report that part of the route as unverified. 
 <details>
 <summary><strong>Event routing, idempotent receipt and evidence tracking</strong></summary>
 
-For a new Dot team with a verified source and archive baseline, the [native JavaScript connector](../swarm.js) runs without local Python. Its [operations guide in Chinese](native.md) covers per-task files, event registration, recovery and independent review. Keep an existing workspace on its original protocol. Never mix the two stores.
-
-The private ledger at `.swarm/ledger.json` stores assignments, notices, receipt records and decisions. Each notification PR adds one pointer to a pinned ledger commit. Leave it unmerged.
+Chats and Dots share [one JavaScript core](../swarm.js). Keep existing assignments and receipts. [Check the workspace before upgrading](cli.en.md). Each PR adds a pointer to a pinned commit. Leave it unmerged.
 
 | Mechanism | Behavior |
 | --- | --- |
 | Dispatch and replication | Check prior findings and availability. A batch holds up to 12 assignments within a 230-character title limit. Concurrent replication requires an explicit link to the original task and the same baseline. |
 | Idempotent receipt | A title token such as `SWARM:amber` routes the event. Deduplication by notice and recipient lets different workers accept the same batch independently. |
 | Milestone notifications | The same task can have several PRs with the same `RESULT:amber` title. A task ID and evidence commit identify each finding, with separate PR, callback and review records. |
-| Provenance | Commit SHA, path and blob SHA pin each file. Each review refers to a specific evidence digest. Later additions retain their own history. |
+| Provenance | Commit SHA, path and blob SHA pin each file. Each review refers to a task and an evidence commit. Later additions retain their own history. |
 
 [Technical reference](cli.en.md)
 

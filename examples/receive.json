@@ -1,6 +1,7 @@
 {
-  "actor": "blue",
+  "actor": "amber",
   "pr": 1,
+  "id": "trial-01",
   "webhook": {
     "action": "opened",
     "actor_is_bot": false,

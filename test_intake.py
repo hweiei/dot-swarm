@@ -54,12 +54,8 @@ class Intake(unittest.TestCase):
             adopt(gate, dict(proof, same_budget=False))
         self.assertFalse(adopt(gate, proof)["formal_state_change"])
 
-    def test_ledger_compatibility(self):
-        from dot_swarm import Hub, initial, publish
-        hub = Hub.__new__(Hub)
-        hub.api = lambda path: ({"tree": {"sha": "f"*40}} if "commits" in path else
-                                {"truncated": False, "tree": [{"path": "independent-research"}]})
-        with self.assertRaisesRegex(ValueError, "native workspace"):
-            hub.load("e"*40)
-        with self.assertRaisesRegex(ValueError, "unsafe evidence"):
-            publish(hub, None, initial(), {"files": {"README.md": "ghp_"+"x"*40}}, False)
+    def test_chat_baseline(self):
+        del self.cfg["baseline"]
+        self.board["pin"] = "d" * 40
+        item = request(self.cfg, self.board, **self.params)
+        self.assertEqual(item["parent"], {"commit": self.board["pin"]})

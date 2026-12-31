@@ -1,20 +1,16 @@
-[
-  {
-    "id": "cache-01",
+{
+  "tasks": [{
+    "task_id": "trial-01",
     "node": "amber",
-    "question": "index-speed",
-    "baseline": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    "prompt": "Compare a reusable index with a linear scan on the same input.",
-    "budget": "20 minutes, one CPU core",
-    "acceptance": "Report output equality, build time and lookup time separately."
-  },
-  {
-    "id": "cache-02",
-    "node": "blue",
-    "question": "index-correctness",
-    "baseline": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    "prompt": "Find the smallest input where duplicate keys change the answer.",
-    "budget": "10 minutes",
-    "acceptance": "Return a reproducible counterexample or the tested bounds."
-  }
-]
+    "goal": "Check stable tie handling",
+    "prompt": "Rank P=5, Q=8, R=6, S=8, T=8 by descending score. Keep input order for ties. Report the top two names and original zero-based positions.",
+    "question_key": "stable-ranking",
+    "request_id": "rq-0123456789abcdefabcd",
+    "scope": "authorized-inputs-only",
+    "budget": "One worked example",
+    "deadline": "2099-01-01T00:00:00Z",
+    "acceptance": ["Show original indices and tie order"],
+    "decision_boundary": "Check receipt, independent reproduction and both deliveries",
+    "relation": "independent"
+  }]
+}

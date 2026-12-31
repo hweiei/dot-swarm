@@ -1,0 +1,10 @@
+{
+  "repository": "team/lab",
+  "repository_id": 123456,
+  "base": "main",
+  "sender": "example-worker",
+  "actor": "main",
+  "node": "amber",
+  "scope": "workspace",
+  "allow_bound_head": false
+}

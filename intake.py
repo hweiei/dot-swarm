@@ -25,9 +25,15 @@ def request(config, board, *, node, question_key, goal, acceptance, budget,
     """Stable proposal. The coordinator adds task_id, prompt and deadline."""
     need(node in config["aliases"] and not board["problems"], "unknown node or conflicting ledger")
     need(re.fullmatch(r"[a-z0-9-]{4,80}", question_key), "semantic question key required")
-    parent = config["baseline"]
-    need(sha(parent["zip_sha256"]) and sha(parent["source_sha256"]) and
-         parent["zip_sha256"] == board["parent_zip"], "verify baseline first")
+    parent = config.get("baseline") or {"commit": board["pin"]}
+    if "commit" in parent:
+        need(sha(parent["commit"], 40) and parent["commit"] == (board.get("parent_commit") or board["pin"]),
+             "verify Git baseline first")
+    else:
+        need(sha(parent["zip_sha256"]) and sha(parent["source_sha256"]) and
+             parent["zip_sha256"] == board["parent_zip"] and
+             parent["source_sha256"] == board.get("parent_source", parent["source_sha256"]),
+             "verify baseline first")
     need(isinstance(acceptance, list) and acceptance and all(isinstance(s, str) and s.strip()
          for s in [goal, budget, decision_boundary, *acceptance]), "incomplete request")
     need(relation in ("independent", "followup", "replication", "replacement"), "relation")
@@ -38,6 +44,8 @@ def request(config, board, *, node, question_key, goal, acceptance, budget,
         if relation == "replacement":
             need(previous["occupied"] is False, "close original first")
         if relation == "replication":
+            if not config.get("baseline") and previous.get("current_parent"):
+                parent = previous["parent"]
             need(previous["question_key"] == question_key and previous["parent"] == parent,
                  "replication requires the original question and baseline")
     else:
@@ -71,8 +79,11 @@ def review_gate(row, inspection, *, audit=False):
          proof["commit_on_private_branch"] is True, "unverified ancestry or identity")
     need(receipt["task_id"] == task and receipt["node"] in (row["node"], row["alias"])
          and proof["receipt_path"] == row["receipt_path"], "assignment mismatch")
-    need(receipt["baseline_source_sha256"] == row["parent"]["source_sha256"] and
-         receipt["baseline_zip_sha256"] == row["parent"]["zip_sha256"], "wrong parent")
+    if "commit" in row["parent"]:
+        need(receipt["baseline_commit"] == row["parent"]["commit"], "wrong Git baseline")
+    else:
+        need(receipt["baseline_source_sha256"] == row["parent"]["source_sha256"] and
+             receipt["baseline_zip_sha256"] == row["parent"]["zip_sha256"], "wrong parent")
     path = proof["evidence_path"]
     need(all(p not in ("", ".", "..") for p in path.split("/")) and
          any(path.startswith(prefix.rstrip("/") + "/") for prefix in proof["authorized_evidence_prefixes"]),

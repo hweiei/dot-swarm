@@ -1,0 +1,6 @@
+{
+  "repository": "team/lab",
+  "repository_id": 123456,
+  "base": "main",
+  "aliases": {"amber": "amber"}
+}

@@ -1,7 +1,14 @@
 {
-  "id": "cache-02",
-  "node": "blue",
-  "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-  "path": "results/blue/minimal.txt",
-  "summary": "For keys [3,3] the scan returns position 0 and the index returns 1."
+  "id": "trial-01",
+  "files": {"README.md": "Original positions 0 through 4 have scores 5, 8, 6, 8, 8. The first two maxima are Q at 1 and S at 3."},
+  "result": {
+    "task_finished": true,
+    "claim_kind": "theory",
+    "result_status": "complete",
+    "measured_summary": "Q at 1, S at 3.",
+    "runtime_legal_status": "Manual check of the supplied input",
+    "limitations": "One example",
+    "recommendation": "Check tie order independently",
+    "reproduce": "Scan left to right for the first two entries scoring 8."
+  }
 }

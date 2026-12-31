@@ -12,8 +12,8 @@ try{
   const board=cached?JSON.parse(fs.readFileSync(".swarm-cache/swarm.json","utf8")):view.board
   if(cached){
     if(board.repository!==config.repository||board.repository_id!==config.repository_id||
-       board.base!==config.base||board.parent_zip!==config.baseline.zip_sha256||
-       board.parent_source!==config.baseline.source_sha256)throw Error("snapshot binding mismatch")
+       board.base!==config.base||board.parent_commit!==config.baseline?.commit||board.parent_zip!==config.baseline?.zip_sha256||
+       board.parent_source!==config.baseline?.source_sha256)throw Error("snapshot binding mismatch")
     board.source="cached snapshot"
     console.error("Cached, not live. Snapshot "+board.pin)
   }

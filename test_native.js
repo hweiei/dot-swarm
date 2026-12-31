@@ -24,12 +24,23 @@ function fake(){
     [qpath]:q}
   const db={tip:h("base"),fault:null,prs:[],branches:{},writes:0,refs:0,visibility:"private"}
   const objects={[db.tip]:initial}, parents={}
+  db.advance=(edits={})=>{
+    const old=db.tip
+    db.tip=h("external"+old)
+    objects[db.tip]={...objects[old],...edits}
+    parents[db.tip]=old
+  }
   db.current=()=>objects[db.tip]
   db.at=sha=>objects[sha];db.pr_files={}
   db.call=async(op,a)=>{
     if(op==="get_repo")return {repository_full_name:repo,visibility:db.visibility,id:123456,permissions:{push:true}}
     if(op==="fetch"){
       const suffix=a.url.split("/lab/")[1]
+      if(suffix.startsWith("git/matching-refs/heads/")){
+        const branch=suffix.slice("git/matching-refs/heads/".length)
+        return {content:JSON.stringify(db.branches[branch]?[{ref:"refs/heads/"+branch,object:{sha:db.branches[branch]}}]:[])}
+      }
+      if(suffix.startsWith("pulls?"))return {content:JSON.stringify(db.prs.filter(x=>decodeURIComponent(suffix).endsWith(":"+x.head)))}
       if(suffix.startsWith("pulls/")){
         const pr=db.prs.find(x=>x.number===Number(suffix.split("/")[1]))
         const r={id:123456,full_name:repo}
@@ -76,7 +87,12 @@ function fake(){
       if(db.fault==="lost_receipt"&&db.refs===2)throw Error("receipt ack lost")
       return {success:true}
     }
-    if(op==="create_branch"){assert.ok(!db.branches[a.branch_name]);db.branches[a.branch_name]=a.sha;return {}}
+    if(op==="create_branch"){
+      if(db.fault==="before_branch")throw Error("interrupted")
+      assert.ok(!db.branches[a.branch_name]);db.branches[a.branch_name]=a.sha
+      if(db.fault==="after_branch")throw Error("lost branch reply")
+      return {}
+    }
     if(op==="create_pull_request"){
       const number=40+db.prs.length,head_sha=db.branches[a.head]
       assert.ok(head_sha)
@@ -150,7 +166,7 @@ async function tests(){
     fs.writeFileSync(path.join(cache,"swarm.json"),JSON.stringify(await invokeFresh()))
     assert.equal(JSON.parse(local("status","--cached","--json")).source,"cached snapshot")
   }finally{fs.rmSync(tmp,{recursive:true,force:true})}
-  fresh.current()[".swarm/ledger.json"]="{}"
+  fresh.advance({".swarm/ledger.json":"{}"})
   await assert.rejects(invokeFresh(),/existing single-ledger/)
   const v=fake(),act=o=>run(o,v.call)
   assert.equal((await act()).rows[0].state,"issued")
@@ -321,4 +337,5 @@ async function tests(){
   await assert.rejects(run({},bad.call),/queue changed/)
   console.log("OK: dispatch, evidence, PR, append, review, recovery, competing publishers, checks. Mock I/O only.")
 }
-tests().catch(e=>{console.error(e);process.exitCode=1})
+module.exports={fake,configure,config,dispatch,pub,event,id,next,blob}
+if(require.main===module)tests().catch(e=>{console.error(e);process.exitCode=1})
