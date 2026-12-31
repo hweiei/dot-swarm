@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="820" height="302" viewBox="0 0 820 302" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Dot Swarm event routing</title>
+  <desc id="desc">One task PR reaches Amber and Blue. A result PR lets the lead review Amber’s evidence while Blue is still working.</desc>
+  <defs>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="0.9" fill="#243450"/></pattern>
+    <g id="lead" fill="#92beff">
+      <path d="M-10 8 0-10 10 8Z" fill="none" stroke="#92beff" stroke-width="2"/>
+      <circle cy="-10" r="4.5"/><circle cx="-10" cy="8" r="4.5"/><circle cx="10" cy="8" r="4.5"/>
+    </g>
+    <g id="done">
+      <circle r="13" fill="#65e2be"/>
+      <path d="m-6 0 4 4 8-9" stroke="#0e2d35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+    <g id="busy" fill="none" stroke="#92beff" stroke-width="3">
+      <circle r="11" stroke-dasharray="27 8"/><circle r="3" fill="#92beff"/>
+    </g>
+  </defs>
+  <rect width="820" height="302" rx="19" fill="#0c1628"/>
+  <rect width="820" height="302" rx="19" fill="url(#grid)"/>
+  <g font-family="Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="24" y="43" width="232" height="216" rx="15" fill="#122543" stroke="#577db5" stroke-width="1.5"/>
+    <use xlink:href="#lead" x="56" y="78"/>
+    <text x="86" y="86" font-size="24" font-weight="700" fill="#f3f7ff" >Lead Dot</text>
+    <text x="46" y="131" font-size="20" font-weight="600" fill="#92beff" >Batch dispatch</text>
+    <text x="46" y="160" font-size="17" font-weight="500" fill="#c0cee2" >One PR for both Dots</text>
+    <path d="M46 180H232" fill="none" stroke="#2b466c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="46" y="212" font-size="20" font-weight="600" fill="#65e2be" >Async review</text>
+    <text x="46" y="240" font-size="17" font-weight="500" fill="#c0cee2" >Check Amber’s result</text>
+    <rect x="555" y="23" width="241" height="115" rx="15" fill="#0e2d35" stroke="#378f80" stroke-width="1.5"/>
+    <use xlink:href="#done" x="589" y="58"/>
+    <text x="617" y="66" font-size="23" font-weight="700" fill="#f3f7ff" >Amber</text>
+    <text x="578" y="108" font-size="19" font-weight="600" fill="#65e2be" >First result sent</text>
+    <rect x="555" y="164" width="241" height="115" rx="15" fill="#16243a" stroke="#466188" stroke-width="1.5"/>
+    <use xlink:href="#busy" x="589" y="199"/>
+    <text x="617" y="207" font-size="23" font-weight="700" fill="#f3f7ff" >Blue</text>
+    <text x="578" y="249" font-size="19" font-weight="600" fill="#92beff" >Still working</text>
+    <path d="M256 136H289V65H543m-8-7 8 7-8 7M289 136V204M289 218V235H543m-8-7 8 7-8 7" fill="none" stroke="#92beff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="289" cy="136" r="4.5" fill="#92beff"/>
+    <text x="419" y="52" font-size="19" font-weight="600" fill="#92beff" font-family="Consolas, monospace" text-anchor="middle">SWARM:amber</text>
+    <text x="419" y="222" font-size="19" font-weight="600" fill="#92beff" font-family="Consolas, monospace" text-anchor="middle">SWARM:blue</text>
+    <path d="M555 116H518V148Q518 163 503 163H325Q311 163 311 177V211H266m8-7-8 7 8 7" fill="none" stroke="#65e2be" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="415" y="149" font-size="18" font-weight="600" fill="#65e2be" font-family="Consolas, monospace" text-anchor="middle">RESULT:amber</text>
+  </g>
+</svg>
