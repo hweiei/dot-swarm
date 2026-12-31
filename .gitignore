@@ -3,3 +3,4 @@ __pycache__/
 .env*
 local/
 .swarm/
+.swarm-cache/

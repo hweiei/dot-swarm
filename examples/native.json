@@ -1,0 +1,10 @@
+{
+  "repository": "team/lab",
+  "repository_id": 123456,
+  "base": "main",
+  "aliases": {"amber": "amber", "blue": "blue"},
+  "baseline": {
+    "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "zip_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  }
+}

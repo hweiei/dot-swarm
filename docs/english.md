@@ -129,6 +129,8 @@ If either event record is missing, report that part of the route as unverified. 
 <details>
 <summary><strong>Event routing, idempotent receipt and evidence tracking</strong></summary>
 
+For a new Dot team with a verified source and archive baseline, the [native JavaScript connector](../swarm.js) runs without local Python. Its [operations guide in Chinese](native.md) covers per-task files, event registration, recovery and independent review. Keep an existing workspace on its original protocol. Never mix the two stores.
+
 The private ledger at `.swarm/ledger.json` stores assignments, notices, receipt records and decisions. Each notification PR adds one pointer to a pinned ledger commit. Leave it unmerged.
 
 | Mechanism | Behavior |

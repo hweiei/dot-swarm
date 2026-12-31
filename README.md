@@ -63,7 +63,9 @@
 
 **普通会话**　按[双会话指南](docs/sessions.md)依次设置 A 和 B，等双方就绪再开任务 PR。
 
-**使用 Dot**　准备一个主 Dot 和至少一个独立研究 Dot。双方所在平台都需要支持 GitHub 新建 PR 事件唤醒已有会话。把下面这段发给主 Dot。
+**使用 Dot**　[主力与节点操作手册](docs/native.md)支持直接调用 GitHub 连接器，无需本地 Python。已有工作区沿用原账本。
+
+准备一个主 Dot 和至少一个独立研究 Dot。双方所在平台都需要支持 GitHub 新建 PR 事件唤醒已有会话。把下面这段发给主 Dot。
 
 ```text
 请把我指定的 Dot 接成研究蜂群，由本 Dot 担任中枢。按这份指南完成部署和验证。
@@ -110,7 +112,7 @@ https://github.com/hweiei/dot-swarm/blob/main/DEPLOY.md
 <details>
 <summary><strong>查看技术细节 · 事件路由、幂等接收与证据溯源</strong></summary>
 
-私有仓库的 `.swarm/ledger.json` 保存任务、通知、接收记录与复核决定。通知 PR 只新增一个指针文件，指向特定版本的账本，无需合并。
+原生 JavaScript 版在 `independent-research/` 分别保存队列、回执、发送意图和复核决定，详见[恢复与核验](docs/native.md)。双会话版私有仓库的 `.swarm/ledger.json` 保存任务、通知、接收记录与复核决定。通知 PR 只新增一个指针文件，指向特定版本的账本，无需合并。
 
 | 机制 | 实现 |
 | --- | --- |

@@ -48,7 +48,7 @@
         const folder = path.endsWith("?recursive=1")
           ? "results/" + data.node + "/" + data.id + "/" + (data.label ?? "first") : ".swarm"
         return {truncated: x.truncated, tree: x.tree.filter(f =>
-          f.path === folder || folder.startsWith(f.path + "/") || f.path.startsWith(folder + "/"))}
+          f.path === "independent-research" || f.path === folder || folder.startsWith(f.path + "/") || f.path.startsWith(folder + "/"))}
       }
       if (path.startsWith("/compare/")) return {status: x.status}
       if (path.startsWith("/git/commits/")) return {parents:x.parents, tree:x.tree}

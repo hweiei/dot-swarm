@@ -299,6 +299,8 @@ class Hub:
         root = self.api("/git/trees/" + tree)
         require(not root["truncated"], "incomplete root")
         if not any(x["path"] == ".swarm" for x in root["tree"]):
+            require(not any(x["path"] == "independent-research" for x in root["tree"]),
+                    "possible native workspace detected; check swarm.js before writing")
             return initial()
         state = self.read(pin, LEDGER)
         require(state["version"] == 1, "unknown version")
@@ -434,6 +436,12 @@ def publish(hub, pin, state, data, apply):
                 and isinstance(v, str) for k, v in files.items()), "expected flat text files")
     require(files["README.md"].strip() and sum(len(s) for s in files.values()) <= 1500000,
             "empty README or oversized bundle")
+    for name, text in files.items():
+        require(not re.search(r"\x00|-----BEGIN [^-]*PRIVATE KEY|github_pat_|gh[pousr]_\w{30,}|"
+                              r"sk-[\w-]{42,}|authorization:\s*bearer\s|https?://[^/\s:]+:[^/\s]+@|"
+                              r"AKIA[A-Z0-9]{16}", text, re.I), "unsafe evidence file " + name)
+        if name.endswith(".json"):
+            json.loads(text)
     label = data.get("label", "first")
     require(re.fullmatch(ID, label), "invalid bundle label")
     folder = f'results/{data["node"]}/{data["id"]}/{label}'
