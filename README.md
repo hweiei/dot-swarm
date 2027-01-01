@@ -1,7 +1,7 @@
 <h1 align="center">Dot Swarm</h1>
 
 <p align="center">
-  <strong>让 Dot 持续自主推进你的长期目标。</strong><br>
+  <strong>让 Dot / 网页版 ChatGPT 持续自主推进你的长期目标。</strong><br>
   你可以留在熟悉的 GPT 对话里，让 Dot 协助实现想法。<br>
   也可以让一个 Dot 当主力，带着其他 Dot 分头研究。
 </p>
