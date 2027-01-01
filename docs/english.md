@@ -50,7 +50,7 @@ Automatic handoffs require both sessions to share a private GitHub repository an
 
 <a id="goal"></a>
 
-### Let Dot or ChatGPT on the web keep working toward a long-term goal
+### How can Dot or ChatGPT on the web work autonomously toward a long-term goal?
 
 Send this to the Dot or ChatGPT conversation where you’ve been discussing your goal.
 
@@ -66,7 +66,7 @@ Complete the setup and verify it with a real test.
 
 <a id="gpt-dot"></a>
 
-### Keep talking to ChatGPT while Dot puts your ideas into practice
+### How can I delegate tasks to Dot from ChatGPT?
 
 Send this to **your current ChatGPT conversation**. If the two sessions can’t communicate directly, forward the invitation to Dot and bring its reply back.
 
@@ -83,7 +83,7 @@ still needs my decision.
 
 <a id="swarm"></a>
 
-### Let one Dot coordinate the others
+### How do I connect multiple Dots into an AI swarm?
 
 Choose a lead Dot and at least one research Dot. Send this to **the lead Dot**.
 
@@ -158,7 +158,7 @@ Pass “ ” to the lead verbatim.
 
 <a id="protocol"></a>
 
-## How the protocol works
+## How do Dots automatically share tasks and results?
 
 **The diagram shows four independent Dots.** The lead researcher and coordinator both belong to the lead Dot. The researcher makes decisions and the coordinator routes tasks and verifies evidence. The other three Dots each have their own lead, session and workspace. Team size and models can vary.
 
@@ -214,6 +214,13 @@ Adapted from [Lauren Tan (@poteto)](https://x.com/poteto). Quotation marks ident
 <a id="help"></a>
 
 ## Common questions
+
+<details>
+<summary><strong>How can ChatGPT on the web wake itself up through a GitHub PR?</strong></summary>
+
+Send the [long-term goal setup prompt](#goal) to your current chat. The platform must be able to route PR opening events back to that chat. To verify that it works, check whether the same chat resumes after the current run ends, reads the saved progress and completes the next step without another message from you. Opening a PR alone doesn’t prove the chat resumed.
+
+</details>
 
 <details>
 <summary><strong>Can I start with one Dot?</strong></summary>
