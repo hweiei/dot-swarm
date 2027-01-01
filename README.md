@@ -6,6 +6,12 @@
 </p>
 
 <p align="center">
+  <a href="https://raw.githubusercontent.com/hweiei/dot-swarm/main/docs/assets/dot-swarm.mp4"><img src="docs/assets/dot-swarm-preview.gif" width="1000" alt="播放 32 秒宣传片《只说一次，分头行动》 · Dot Swarm"></a>
+  <br>
+  <a href="https://raw.githubusercontent.com/hweiei/dot-swarm/main/docs/assets/dot-swarm.mp4"><strong>▶ 观看宣传片</strong></a>　·　32 秒　·　<a href="docs/assets/dot-swarm.mp4">MP4 原片</a>
+</p>
+
+<p align="center">
   <a href="#protocol"><code>让 Dot 自动推进长期目标 · Automate long-term goals with Dot</code></a>
   <a href="DEPLOY.md"><code>多 Dot 协作 · Dots working together</code></a>
   <a href="docs/dots.md"><code>多智能体 · Multi-agent AI</code></a>
