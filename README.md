@@ -1,8 +1,8 @@
 <h1 align="center">Dot Swarm</h1>
 
 <p align="center">
-  <strong>让一个 Dot 和一个普通 ChatGPT 会话，接力推进你的长期目标。</strong><br>
-  你只跟主 Dot 说目标。它安排下一步、复核成果，普通会话负责独立研究。
+  <strong>只和主力对话，让多个 ChatGPT 会话或 Dot 并行研究。</strong><br>
+  主力分工，研究员独立求解。通过 GitHub Pull Request（PR）事件双向唤醒已有会话。
 </p>
 
 <p align="center">
@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="#duo"><code>一个 Dot + 一个普通会话 · Duo</code></a>
+  <a href="#protocol"><code>让 Dot 自动推进长期目标 · Automate long-term goals with Dot</code></a>
   <a href="DEPLOY.md"><code>多 Dot 协作 · Dots working together</code></a>
   <a href="docs/dots.md"><code>多智能体 · Multi-agent AI</code></a>
 </p>
@@ -26,40 +26,7 @@
   <a href="docs/english.md">English</a>
 </p>
 
-<a id="duo"></a>
-
-## 一个 Dot 就能开始
-
-比如你想持续改进一个搜索工具。普通会话发现「重名时会选错人」，把能复现问题的例子交给主 Dot。主 Dot 核实后，就能把下一轮任务定为「修复重名问题，再测速度」。每一轮的证据和决定都留在私有仓库里，换会话也能接着做。
-
-**把下面这段发给主 Dot。**
-
-```text
-请担任主力，把我指定的一个普通 ChatGPT 会话接成研究助手。
-你是 A，普通会话是 B。请按下面的指南检查权限并试跑一次。
-https://github.com/hweiei/dot-swarm/blob/main/docs/session-setup.md
-
-能直接联系 B 就自行对接，否则给我一段可以原样转发的话。
-请核实 B 确实收到了任务，你也确实收到了成果并完成复核。
-接通后，和我确认长期目标、可自主推进的范围、预算与停止条件。
-在约定范围内，每次收到成果就复核并决定下一步，保存进度供下次接续。
-```
-
-如果需要转发，把主 Dot 给你的消息发给普通会话，再把回复原样发回主 Dot。
-
-> **能否自动接力，取决于两端的实际能力。** 双方都要能使用同一个 GitHub 私库，平台也要能将新建 Pull Request（PR）事件送进各自的已有会话。缺少唤醒能力时，进度仍可保存，下一轮需要手动接续。[怎样确认接通？](#check)
-
-## 选一种适合你的分工
-
-| 你手上有 | 怎么用 |
-| --- | --- |
-| **Solo** · 只有一个 Dot | 让它独立推进，记录进度。无需配置跨会话通信。 |
-| **Duo** · 一个 Dot 和一个普通会话 | [复制上面的提示词](#duo)，让 Dot 管目标，普通会话独立求解。 |
-| **Swarm** · 一个主 Dot 和多个研究 Dot | [接入多个节点](#start)，让不同研究员同时尝试不同解法。 |
-
-没有 Dot？也可以[用两个普通会话试跑](docs/sessions.md)。
-
-### 多个研究 Dot 如何协作
+**[从两个普通会话开始 →](docs/sessions.md)** 把第一句话发给 A，再转发两次。需要双方能使用 GitHub 私库，并支持把新 PR 事件送进已有会话。具体能力由助手检查。
 
 <p align="center">
   <picture>
@@ -107,11 +74,9 @@ https://github.com/hweiei/dot-swarm/blob/main/docs/session-setup.md
 
 ## 首次接入
 
-**一个 Dot 和一个普通会话**　[把接入提示词发给主 Dot](#duo)。
+**普通会话**　[复制第一句话给 A](docs/sessions.md)，让 A 带你接入 B。
 
-**两个普通会话**　[复制第一句话给 A](docs/sessions.md)，让 A 带你接入 B。
-
-**多个 Dot**　准备一个主 Dot 和至少一个研究 Dot。把下面这段发给主 Dot。
+**使用 Dot**　准备一个主 Dot 和至少一个研究 Dot。把下面这段发给主 Dot。
 
 ```text
 请把我指定的 Dot 接成研究蜂群，由本 Dot 担任中枢。按这份指南完成部署和验证。
@@ -205,7 +170,7 @@ https://github.com/hweiei/dot-swarm/blob/main/DEPLOY.md
 <details>
 <summary><strong>只有一个 Dot，可以用吗？</strong></summary>
 
-可以。想找一个独立研究助手时，先试[一个 Dot 搭配一个普通 ChatGPT 会话](#duo)。如果只有 Dot 自己，它也可以单独工作，但没有第二个会话接收任务。
+可用[两个普通会话](docs/sessions.md)协作，前提是各自支持所需的原生事件和工具。Ultra 和 Luna 是一个 Dot 内的模型分工，具体可用模型由平台决定。
 
 </details>
 
