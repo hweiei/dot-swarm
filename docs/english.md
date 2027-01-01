@@ -1,18 +1,39 @@
 <h1 align="center">Dot Swarm</h1>
 
 <p align="center">
-  <strong>Talk to one lead. Let independent ChatGPT chats or Dots research in parallel.</strong><br>
-  The lead divides the work. GitHub pull request (PR) events wake workers and bring findings back for review.
+  <strong>Let Dot or ChatGPT on the web keep working toward your long-term goals on its own.</strong><br>
+  Stay in your usual ChatGPT conversation and let Dot put your ideas into practice.<br>
+  Or let one Dot lead a team of Dots working in parallel.
 </p>
 
 <p align="center">
-  <a href="#chats"><strong>Two-chat quick start</strong></a> ·
+  <a href="https://raw.githubusercontent.com/hweiei/dot-swarm/main/docs/assets/dot-swarm.mp4"><img src="assets/dot-swarm-preview.gif" width="1000" alt="Watch the 32-second Dot Swarm demo in Chinese"></a>
+  <br>
+  <a href="https://raw.githubusercontent.com/hweiei/dot-swarm/main/docs/assets/dot-swarm.mp4"><strong>▶ Watch the demo</strong></a> · 32 seconds · <a href="assets/dot-swarm.mp4">MP4</a>
+</p>
+
+<p align="center">
+  <a href="#start"><strong>First setup</strong></a> ·
+  <a href="#goal">Long-term goals</a> ·
+  <a href="#gpt-dot">ChatGPT + Dot</a> ·
+  <a href="#swarm">Multiple Dots</a> ·
   <a href="#ultra-luna">Everyday use</a> ·
-  <a href="#start">First setup</a> ·
   <a href="#protocol">Protocol</a> ·
   <a href="#tips">Prompt techniques</a> ·
   <a href="../README.md">简体中文</a>
 </p>
+
+## How do you want to work?
+
+| Choose a setup | How it works | Get started |
+| --- | --- | --- |
+| Stay in one conversation | Dot or ChatGPT saves progress, chooses the next step based on results and checks back when you need to make a decision. | [Set a long-term goal](#goal) |
+| Talk to ChatGPT and work with Dot | You and ChatGPT plan together. Dot implements and tests the idea, then sends results back to your chat. | [Connect your chat to Dot](#gpt-dot) |
+| Put one Dot in charge | The lead Dot divides the work among research Dots and reviews findings as they arrive. | [Connect a swarm](#swarm) |
+
+Only have two ordinary ChatGPT chats? [Try the two-chat setup](#chats).
+
+Automatic handoffs require both sessions to share a private GitHub repository and receive events when a pull request (PR) opens. Whether a single session can keep working after you leave depends on the platform’s background execution capabilities and the permissions you grant.
 
 <p align="center">
   <picture>
@@ -23,55 +44,48 @@
 
 **Follow blue arrows down for assignments and green arrows up for results.** One task PR can wake three research Dots. As soon as one has a finding, it commits evidence and opens a result PR. The lead can review it and change course while the other Dots keep working.
 
-<a id="ultra-luna"></a>
-
-## Everyday use
-
-New team? [Connect your Dots](#start) first. Existing teams can start here.
-
-**1. Ask the lead to draft the next prompt.** Add your goal if the lead doesn’t have it yet.
-
-```text
-Lead, use our prompt techniques to write the next research prompt for the swarm.
-```
-
-The lead uses prior findings and the [ten techniques](#tips) to draft one prompt. No work is dispatched yet.
-
-**2. Send the full prompt back to the lead.** The lead divides the work. The coordinator dispatches one batch and routes results back for review.
-
-<details>
-<summary><strong>Still need to assign Ultra or Luna?</strong></summary>
-
-Paste the prompt between the quotation marks below and send it to the coordinating Dot. Fill only missing roles.
-
-```text
-If there is no lead, assign GPT-6.2 Astra Ultra as lead.
-If there is no supporting agent, assign GPT-6 Luna Low for light support.
-Pass “ ” to the lead verbatim.
-```
-
-**Each Dot manages its own research session.** The task PR addresses a worker by ID. In the [Ultra and Luna setup](dots.md#worker-roles), that Dot hands the research to its own Ultra agent and uses Luna for light support. Model availability depends on each host.
-
-</details>
-
-<a id="chats"></a>
-
-## Start with two ordinary ChatGPT chats
-
-Use your usual chat as A and another as B. Send this to A.
-
-```text
-Connect my second ChatGPT chat B for one trial. Follow this guide and reply in English.
-https://github.com/hweiei/dot-swarm/blob/main/docs/session-setup.md
-```
-
-Forward the block from A to B and send B’s reply back to A unchanged. Both need private GitHub access and a host that routes authenticated PR-opened events to existing chats. Once ongoing collaboration is authorized and verified, send your goals to A.
-
 <a id="start"></a>
 
 ## First setup
 
-For ordinary chats use the [two-chat quick start](#chats). For a Dot team, choose a lead Dot and at least one independent research Dot. Both hosts must be able to wake existing sessions on GitHub PR-opened events. Send this to the lead only if you are setting up a new connection.
+<a id="goal"></a>
+
+### Let Dot or ChatGPT on the web keep working toward a long-term goal
+
+Send this to the Dot or ChatGPT conversation where you’ve been discussing your goal.
+
+```text
+Please set up Dot Swarm so you can work autonomously toward my long-term goals.
+https://github.com/hweiei/dot-swarm
+
+Enable this conversation to wake itself up through GitHub PRs and keep
+working toward the goals I give you without me having to say “continue.”
+
+Complete the setup and verify it with a real test.
+```
+
+<a id="gpt-dot"></a>
+
+### Keep talking to ChatGPT while Dot puts your ideas into practice
+
+Send this to **your current ChatGPT conversation**. If the two sessions can’t communicate directly, forward the invitation to Dot and bring its reply back.
+
+```text
+I want to keep planning with you here and have my chosen Dot implement
+and test our ideas. You’re session A and my existing Dot is session B.
+Follow this guide to check and connect both sessions.
+https://github.com/hweiei/dot-swarm/blob/main/docs/session-setup.md
+
+Verify that Dot receives assignments and that results come back to this chat.
+Review the results against our goal and tell me what’s done and what
+still needs my decision.
+```
+
+<a id="swarm"></a>
+
+### Let one Dot coordinate the others
+
+Choose a lead Dot and at least one research Dot. Send this to **the lead Dot**.
 
 ```text
 Connect the independent Dots I choose. Use this Dot as the coordinator.
@@ -83,6 +97,19 @@ Ask for missing details or permissions together. Verify that a task PR
 wakes the worker and a result PR wakes the coordinator for review.
 Use existing records where possible. Report what is verified and any gaps.
 ```
+
+<a id="chats"></a>
+
+### Start with two ordinary ChatGPT chats
+
+Use your usual chat as A and another as B. Send this to A.
+
+```text
+Connect my second ChatGPT chat B for one trial. Follow this guide and reply in English.
+https://github.com/hweiei/dot-swarm/blob/main/docs/session-setup.md
+```
+
+Forward the block from A to B and send B’s reply back to A unchanged. Both need private GitHub access and a host that routes authenticated PR-opened events to existing chats. Once ongoing collaboration is authorized and verified, send your goals to A.
 
 <a id="check"></a>
 
@@ -99,6 +126,33 @@ The coordinator checks both ends of the same assignment. Existing verified conne
 | Evidence revision and review | The lead has reviewed this finding. |
 
 If either event record is missing, report that part of the route as unverified. Leave notification PRs unmerged.
+
+</details>
+
+<a id="ultra-luna"></a>
+
+## Everyday use
+
+**Ask the lead to draft the next prompt.** Add your goal if the lead doesn’t have it yet.
+
+```text
+Lead, use our prompt techniques to write the next research prompt for the swarm.
+```
+
+The lead uses prior findings and the [ten prompt techniques](#tips) to draft a prompt you can copy. Once you’ve reviewed it, **send the full prompt back to the lead**. Only then does the lead divide the work. The coordinator sends all assignments at once, and each Dot works independently and returns its results automatically.
+
+<details>
+<summary><strong>Still need to assign Ultra or Luna?</strong></summary>
+
+Paste the prompt between the quotation marks below and send it to the coordinating Dot. Fill only missing roles.
+
+```text
+If there is no lead, assign GPT-6.2 Astra Ultra as lead.
+If there is no supporting agent, assign GPT-6 Luna Low for light support.
+Pass “ ” to the lead verbatim.
+```
+
+**Each Dot manages its own research session.** The task PR addresses a worker by ID. In the [Ultra and Luna setup](dots.md#worker-roles), that Dot hands the research to its own Ultra agent and uses Luna for light support. Model availability depends on each host.
 
 </details>
 
@@ -164,7 +218,7 @@ Adapted from [Lauren Tan (@poteto)](https://x.com/poteto). Quotation marks ident
 <details>
 <summary><strong>Can I start with one Dot?</strong></summary>
 
-Two ordinary chats can also participate if both support the required tools and event routing. Ultra and Luna are roles within one Dot. Available models depend on the host.
+Yes. [Give Dot a long-term goal](#goal) or [stay in ChatGPT and let Dot handle the work](#gpt-dot). Add more Dots when you want to explore several ideas in parallel.
 
 </details>
 
