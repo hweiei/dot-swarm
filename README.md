@@ -1,8 +1,9 @@
 <h1 align="center">Dot Swarm</h1>
 
 <p align="center">
-  <strong>只和主力对话，让多个 ChatGPT 会话或 Dot 并行研究。</strong><br>
-  主力分工，研究员独立求解。通过 GitHub Pull Request（PR）事件双向唤醒已有会话。
+  <strong>让 Dot 持续自主推进你的长期目标。</strong><br>
+  你可以留在熟悉的 GPT 对话里，让 Dot 协助实现想法。<br>
+  也可以让一个 Dot 当主力，带着其他 Dot 分头研究。
 </p>
 
 <p align="center">
@@ -12,21 +13,26 @@
 </p>
 
 <p align="center">
-  <a href="#protocol"><code>让 Dot 自动推进长期目标 · Automate long-term goals with Dot</code></a>
-  <a href="DEPLOY.md"><code>多 Dot 协作 · Dots working together</code></a>
-  <a href="docs/dots.md"><code>多智能体 · Multi-agent AI</code></a>
-</p>
-
-<p align="center">
-  <a href="docs/sessions.md"><strong>两个普通会话试跑</strong></a>　·　
+  <a href="#goal"><strong>长期目标</strong></a>　·　
+  <a href="#gpt-dot">GPT 对话 + Dot</a>　·　
+  <a href="#swarm">多 Dot 蜂群</a>　·　
   <a href="#ultra-luna">日常使用</a>　·　
-  <a href="#start">首次接入</a>　·　
   <a href="#protocol">运行原理</a>　·　
   <a href="#tips">我们的小技巧</a>　·　
   <a href="docs/english.md">English</a>
 </p>
 
-**[从两个普通会话开始 →](docs/sessions.md)** 把第一句话发给 A，再转发两次。需要双方能使用 GitHub 私库，并支持把新 PR 事件送进已有会话。具体能力由助手检查。
+## 你想怎样推进目标？
+
+| 工作方式 | 谁来做什么 | 从这里开始 |
+| --- | --- | --- |
+| 让 Dot 持续跟进 | Dot 保存进度，根据每轮成果决定下一步，遇到需要你拍板的事再回来问你。 | [把目标交给 Dot](#goal) |
+| 继续和 GPT 讨论 | GPT 跟你一起定方案，Dot 动手实现、测试，把结果带回原对话。 | [发给当前 GPT 会话](#gpt-dot) |
+| 让 Dot 带队 | 主 Dot 拆解任务，其他 Dot 并行探索。谁先有发现，主力就先复核。 | [发给主 Dot](#swarm) |
+
+只有两个普通 ChatGPT 会话？也可以[从这里试跑](docs/sessions.md)。
+
+跨会话自动接力需要双方能访问同一个 GitHub 私有仓库，并支持通过新建 Pull Request（PR）事件唤醒已有会话。单个 Dot 能否在你离开后继续工作，取决于所在平台的后台执行能力和授权。
 
 <p align="center">
   <picture>
@@ -74,9 +80,42 @@
 
 ## 首次接入
 
-**普通会话**　[复制第一句话给 A](docs/sessions.md)，让 A 带你接入 B。
+<a id="goal"></a>
 
-**使用 Dot**　准备一个主 Dot 和至少一个研究 Dot。把下面这段发给主 Dot。
+### 把长期目标交给 Dot
+
+把下面这段发给 Dot，最后补上你想做成的事。单个 Dot 可以先独立推进，无需先搭建蜂群。
+
+```text
+请持续推进下面的长期目标。先和我确认完成标准、可自主执行的范围和预算，
+再检查你能否在我离开后继续工作，告诉我哪些情况下需要我回来。
+
+在约定范围内，每轮根据实际结果决定下一步，保存关键成果和未完成事项。
+能自己验证的问题直接验证。需要我做决定、预算用完或目标达成时再告诉我。
+
+我的目标是……
+```
+
+<a id="gpt-dot"></a>
+
+### 继续和 GPT 对话，让 Dot 协助实现
+
+把下面这段发给**你正在使用的普通 GPT 会话**。如果两边无法直接联系，按提示把邀请转给 Dot，再把回复带回来。
+
+```text
+我想继续在这里和你讨论方案，让我指定的 Dot 负责实现与验证。
+请你担任会话 A，把已有的 Dot 作为 B，按这份指南检查并接通双方。
+https://github.com/hweiei/dot-swarm/blob/main/docs/session-setup.md
+
+请核实任务能送到 Dot，成果能回到当前对话。接通后由你复核结果，
+结合我们聊过的目标告诉我做成了什么、还需要决定什么。
+```
+
+<a id="swarm"></a>
+
+### 让一个主 Dot 调度其他 Dot
+
+准备一个主 Dot 和至少一个研究 Dot。把下面这段发给**主 Dot**。
 
 ```text
 请把我指定的 Dot 接成研究蜂群，由本 Dot 担任中枢。按这份指南完成部署和验证。
@@ -170,7 +209,7 @@ https://github.com/hweiei/dot-swarm/blob/main/DEPLOY.md
 <details>
 <summary><strong>只有一个 Dot，可以用吗？</strong></summary>
 
-可用[两个普通会话](docs/sessions.md)协作，前提是各自支持所需的原生事件和工具。Ultra 和 Luna 是一个 Dot 内的模型分工，具体可用模型由平台决定。
+可以。[直接把长期目标交给 Dot](#goal)，或[继续和 GPT 对话，让 Dot 协助执行](#gpt-dot)。需要多个研究员并行探索时，再接入其他 Dot。
 
 </details>
 
