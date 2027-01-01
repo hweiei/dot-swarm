@@ -49,7 +49,7 @@
 
 <a id="goal"></a>
 
-### 让 Dot 或网页版 ChatGPT 持续推进长期目标
+### 如何让 Dot 或网页版 ChatGPT 自主推进长期目标？
 
 把下面这段发给正在和你讨论目标的 Dot 或 ChatGPT 会话。
 
@@ -65,7 +65,7 @@ https://github.com/hweiei/dot-swarm
 
 <a id="gpt-dot"></a>
 
-### 继续和 GPT 对话，让 Dot 协助实现
+### 如何让 ChatGPT 把任务交给 Dot 执行？
 
 把下面这段发给**你正在使用的普通 GPT 会话**。如果两边无法直接联系，按提示把邀请转给 Dot，再把回复带回来。
 
@@ -80,7 +80,7 @@ https://github.com/hweiei/dot-swarm/blob/main/docs/session-setup.md
 
 <a id="swarm"></a>
 
-### 让一个主 Dot 调度其他 Dot
+### 如何让多个 Dot 组成 AI 蜂群？
 
 准备一个主 Dot 和至少一个研究 Dot。把下面这段发给**主 Dot**。
 
@@ -139,7 +139,7 @@ https://github.com/hweiei/dot-swarm/blob/main/DEPLOY.md
 
 <a id="protocol"></a>
 
-## 蜂群怎么运行？
+## 多 Dot 协作时，任务和成果如何自动传递？
 
 **图中有四个独立的 Dot。** 顶部的总主力和调度中枢都在主 Dot 内。总主力负责研究和决策，中枢负责传递任务、核验证据。下方三个科研 Dot 各有自己的主力、会话和实验环境。节点数量和模型分工可以调整。
 
@@ -198,6 +198,13 @@ https://github.com/hweiei/dot-swarm/blob/main/DEPLOY.md
 <a id="help"></a>
 
 ## 常见问题
+
+<details>
+<summary><strong>如何让网页版 ChatGPT 通过 GitHub PR 自动唤醒自己？</strong></summary>
+
+把[长期目标部署提示词](#goal)发给当前会话。前提是平台能把新建 PR 的事件送回这个会话。验证时，等本轮结束后，看同一会话能否在你没有发消息的情况下读回进度、完成下一步。仅创建 PR 还不能证明自唤醒成功。
+
+</details>
 
 <details>
 <summary><strong>只有一个 Dot，可以用吗？</strong></summary>
